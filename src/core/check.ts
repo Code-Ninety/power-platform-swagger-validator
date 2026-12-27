@@ -1,4 +1,5 @@
 import { readConnector } from './connector.ts';
+import { checkDynamic } from './dynamic.ts';
 import { checkFields } from './fields.ts';
 import type { Finding } from './finding.ts';
 import { JsonError, type JsonFile, parseJson } from './json.ts';
@@ -24,6 +25,7 @@ export const GROUPS: readonly RuleGroup[] = [
   checkSchemas,
   checkOperations,
   checkWebhooks,
+  checkDynamic,
 ];
 
 /** Checks the text of an `apiDefinition.swagger.json`. An empty list means that no checked rule is broken. */

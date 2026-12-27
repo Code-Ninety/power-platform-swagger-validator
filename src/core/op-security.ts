@@ -70,7 +70,14 @@ function checkScopes(
       'OAuthSecurityRequirementValueMustBeScopeName',
       item,
       `${quote(scope)} is not a scope of ${quote(name)}.`,
-      'Add it to "scopes" of the definition, or remove it here.',
+      scopeFix([...(scopes?.keys() ?? [])]),
     );
   }
+}
+
+function scopeFix(known: readonly string[]): string {
+  const add = 'add it to "scopes" of the definition';
+  return known.length === 0
+    ? `Remove it here, or ${add}.`
+    : `Use ${choice(known.slice(0, 5))}, or ${add}.`;
 }

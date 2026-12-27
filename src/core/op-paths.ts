@@ -146,10 +146,12 @@ function checkUsed(
   report(
     'OperationMissingPathParameter',
     operation.node,
-    `The path names ${quote(missing)}, but the operation has no such path parameter.`,
+    `The path names ${quote(missing)}, but ${called(operation)} has no such path parameter.`,
     `Add a parameter ${quote(missing)} with "in": "path".`,
   );
 }
+
+const called = ({ id }: Operation) => (id === undefined ? 'the operation' : quote(id));
 
 interface Shape {
   operation: Operation;
@@ -165,10 +167,10 @@ function checkCollisions(operations: readonly Operation[], report: Report): void
     if (others.some((other) => alike(other.segments, segments, both))) {
       duplicate(operation, report);
     }
-    const similar = others.some(
+    const similar = others.find(
       (other) => alike(other.segments, segments, one) && !alike(other.segments, segments, both),
     );
-    if (similar) partial(operation, report);
+    if (similar !== undefined) partial(operation, similar.operation.path, report);
     others.push({ operation, segments });
     earlier.set(key, others);
   }
@@ -194,11 +196,11 @@ function duplicate({ node, path }: Operation, report: Report): void {
   );
 }
 
-function partial({ node, path }: Operation, report: Report): void {
+function partial({ node, path }: Operation, earlier: string, report: Report): void {
   report(
     'PartialDuplicateOperationPath',
     node,
-    `The path ${quote(path)} can match the same request as an earlier one.`,
+    `The path ${quote(path)} can match the same request as ${quote(earlier)}.`,
     'Make the paths differ in a fixed segment.',
   );
 }

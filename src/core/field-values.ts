@@ -33,6 +33,12 @@ export function checkValues(kind: Kind, node: ObjectNode, tools: Tools): void {
   if (SIMPLE_KINDS.has(kind)) checkEnum(node, tools);
 }
 
+const PLAIN: Record<string, RegExp> = {
+  integer: /^-?\d{1,20}$/,
+  number: /^-?\d{1,20}(\.\d{1,20})?$/,
+  boolean: /^(true|false)$/,
+};
+
 function checkListed(kind: Kind, node: ObjectNode, tools: Tools): void {
   if (kind === 'requirement') return;
   for (const [name, allowed] of Object.entries(ENUMS[kind] ?? {})) {
@@ -108,7 +114,7 @@ function checkTyped(node: ObjectNode, type: string, report: Report): void {
       'DefaultValueMustMatchType',
       preset,
       `The default is of type ${typeOf(preset)}, but the type here is ${type}.`,
-      `Write a default of type ${type}, or remove it.`,
+      defaultFix(preset, type),
     );
   }
   for (const value of items(member(node, 'enum'))) {
@@ -120,6 +126,15 @@ function checkTyped(node: ObjectNode, type: string, report: Report): void {
       `Write a value of type ${type}.`,
     );
   }
+}
+
+/** A number or a boolean in quotes is meant without them. */
+function defaultFix(preset: JsonNode, type: string): string {
+  const text = textOf(preset);
+  if (text === undefined || !(PLAIN[type]?.test(text) ?? false)) {
+    return `Write a default of type ${type}, or remove it.`;
+  }
+  return `Write ${text} without the quotes.`;
 }
 
 function checkDisplayNames(
