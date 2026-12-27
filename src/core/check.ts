@@ -2,9 +2,11 @@ import { readConnector } from './connector.ts';
 import { checkFields } from './fields.ts';
 import type { Finding } from './finding.ts';
 import { JsonError, type JsonFile, parseJson } from './json.ts';
+import { checkOperations } from './operations.ts';
 import { collector, finish, isRuleName, type Problem } from './problems.ts';
 import type { RuleGroup } from './report.ts';
 import { checkSchemas } from './schemas.ts';
+import { checkWebhooks } from './webhooks.ts';
 
 export interface CheckOptions {
   /** Names of rules to leave out. */
@@ -17,7 +19,12 @@ export const MAX_LENGTH = 10_000_000;
 export const MAX_FINDINGS = 1000;
 
 /** The groups that are written, in the order of MODULES.md. */
-export const GROUPS: readonly RuleGroup[] = [checkFields, checkSchemas];
+export const GROUPS: readonly RuleGroup[] = [
+  checkFields,
+  checkSchemas,
+  checkOperations,
+  checkWebhooks,
+];
 
 /** Checks the text of an `apiDefinition.swagger.json`. An empty list means that no checked rule is broken. */
 export function check(text: string, options: CheckOptions = {}): Finding[] {
