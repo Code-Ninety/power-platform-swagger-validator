@@ -14,11 +14,16 @@
       <h1>Power Platform swagger validator</h1>
       <p>Checks a custom connector file against Microsoft's named rules. The file stays in this page; nothing is sent.</p>
       <label for="text">Your apiDefinition.swagger.json</label>
-      <textarea id="text" rows="10" spellcheck="false"></textarea>
+      <textarea id="text" rows="14" spellcheck="false" autocomplete="off" wrap="off"></textarea>
       <label for="file">Or open a file</label>
-      <input id="file" type="file" />
+      <input id="file" type="file" accept=".json,application/json" />
       <p id="summary" role="status"></p>
       <ol id="findings"></ol>
+      <details>
+        <summary id="open-count">Rules that are not checked</summary>
+        <dl id="open-rules"></dl>
+      </details>
+      <p class="note">A clean answer is no promise that Microsoft accepts the file. This tool is not made or endorsed by Microsoft.</p>
     </main>
     <!-- SCRIPT -->
   </body>

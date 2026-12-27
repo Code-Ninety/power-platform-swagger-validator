@@ -1,12 +1,20 @@
 :root {
   color-scheme: light dark;
+  --ink: light-dark(#17202a, #e8edf2);
+  --paper: light-dark(#f7f5f0, #12161b);
+  --card: light-dark(#fff, #1b2129);
+  --edge: light-dark(#d8d3c8, #333d49);
+  --error: light-dark(#a5231d, #ff9a90);
+  --warning: light-dark(#7a5200, #f0c36a);
   font:
     1rem / 1.5 system-ui,
     sans-serif;
+  color: var(--ink);
+  background: var(--paper);
 }
 
 main {
-  max-width: 45rem;
+  max-width: 48rem;
   margin: 2rem auto;
   padding: 0 1rem;
 }
@@ -20,7 +28,79 @@ label {
 textarea {
   box-sizing: border-box;
   width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--card);
+  color: inherit;
   font:
-    0.95rem / 1.5 ui-monospace,
+    0.9rem / 1.5 ui-monospace,
     monospace;
+}
+
+#summary {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#findings {
+  padding: 0;
+  list-style: none;
+}
+
+#findings li {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--edge);
+  border-left: 0.4rem solid var(--error);
+  border-radius: 6px;
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+
+#findings li.warning {
+  border-left-color: var(--warning);
+}
+
+#findings p {
+  margin: 0.25rem 0 0;
+}
+
+.level {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.warning .level {
+  color: var(--warning);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  margin-right: 0.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--paper);
+  color: inherit;
+  font:
+    0.85rem ui-monospace,
+    monospace;
+  cursor: pointer;
+}
+
+dt {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+dd {
+  margin: 0;
+}
+
+.note {
+  font-size: 0.9rem;
 }
