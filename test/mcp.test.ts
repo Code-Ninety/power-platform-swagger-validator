@@ -101,6 +101,16 @@ describe('revision 2026-07-28', () => {
     });
   });
 
+  test('survives a version nested 200,000 levels deep', async () => {
+    const deep = `${'['.repeat(200_000)}${']'.repeat(200_000)}`;
+    const line = `{"id":1,"method":"x","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":${deep}}}}\n`;
+    const answers: string[] = [];
+    for await (const one of answerLines(Readable.from([Buffer.from(line)]), server())) {
+      answers.push(one);
+    }
+    expect(answers.map((one) => JSON.parse(one).error.code)).toEqual([-32022]);
+  });
+
   test('does not answer notifications', () => {
     expect(server()({ jsonrpc: '2.0', method: 'notifications/cancelled' })).toBeUndefined();
   });
