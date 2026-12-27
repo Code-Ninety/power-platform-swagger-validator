@@ -7,25 +7,30 @@ import { choice, quote } from './words.ts';
 
 export function checkSecurity(connector: Connector, report: Report): void {
   const definitions = asObject(member(connector.root, 'securityDefinitions'));
+  const known = entries(definitions).map(([name]) => name);
   const holders = [connector.root, ...connector.operations.map((operation) => operation.node)];
   for (const holder of holders) {
     for (const requirement of items(member(holder, 'security'))) {
       for (const [name, value] of asObject(requirement)?.members ?? []) {
-        checkRequirement(definitions, name, value, report);
+        checkRequirement({ definitions, known }, name, value, report);
       }
     }
   }
 }
 
+interface Defined {
+  definitions: ObjectNode | undefined;
+  known: readonly string[];
+}
+
 function checkRequirement(
-  definitions: ObjectNode | undefined,
+  { definitions, known }: Defined,
   name: string,
   value: JsonNode,
   report: Report,
 ): void {
   const definition = asObject(definitions?.members.get(name));
   if (definition === undefined) {
-    const known = entries(definitions).map(([key]) => key);
     report(
       'SecurityRequirementMustBeDefined',
       value,
@@ -63,6 +68,7 @@ function checkScopes(
   report: Report,
 ): void {
   const scopes = asObject(member(definition, 'scopes'))?.members;
+  const fix = scopeFix([...(scopes?.keys() ?? [])]);
   for (const item of wanted) {
     const scope = textOf(item);
     if (scope === undefined || scopes?.has(scope)) continue;
@@ -70,7 +76,7 @@ function checkScopes(
       'OAuthSecurityRequirementValueMustBeScopeName',
       item,
       `${quote(scope)} is not a scope of ${quote(name)}.`,
-      scopeFix([...(scopes?.keys() ?? [])]),
+      fix,
     );
   }
 }

@@ -5,7 +5,7 @@ import { asObject, member, textOf } from './nodes.ts';
 import { target } from './references.ts';
 import type { Report } from './report.ts';
 import type { Kind } from './shapes.ts';
-import { quote, type suggester } from './words.ts';
+import { quote, type suggester, whole } from './words.ts';
 
 const SHELVES = {
   parameter: { shelf: 'parameters', word: 'Parameter' },
@@ -50,7 +50,7 @@ function checkTarget(value: JsonNode, shelf: Shelf, word: string, tools: Tools):
     `The reference ${quote(reference)} leads nowhere.`,
     meant === undefined
       ? `Add it to ${quote(shelf)}, or point to an entry that is there.`
-      : `Write ${quote(`${start}${meant}`)}, or add the missing entry.`,
+      : `Write ${whole(`${start}${meant}`)}, or add the missing entry.`,
   );
 }
 

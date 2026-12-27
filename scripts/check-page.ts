@@ -35,8 +35,10 @@ try {
   );
   // The button marks the line in the text.
   await findings.getByRole('button', { name: /^Line \d+$/ }).click();
+  // Without DOM types here, the function names the three things it reads.
   const marked = await field.evaluate(
-    'field => field.value.slice(field.selectionStart, field.selectionEnd)',
+    (area: { value: string; selectionStart: number; selectionEnd: number }) =>
+      area.value.slice(area.selectionStart, area.selectionEnd),
   );
   assert.equal(marked, '  "basePath": "v1",');
   await page.getByLabel('Or open a file').setInputFiles({

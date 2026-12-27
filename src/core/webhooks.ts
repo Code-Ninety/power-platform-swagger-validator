@@ -1,9 +1,12 @@
 // Webhooks: which operations are one, and where the notification URL may stand.
 import type { Connector, Operation } from './connector.ts';
+import { isBody } from './dynamic-names.ts';
 import type { JsonNode, ObjectNode } from './json.ts';
 import { isTrue, member, textOf } from './nodes.ts';
 import { isMarked, type Marked, markedReader } from './notification-urls.ts';
+import { MOST_OPERATIONS } from './operations.ts';
 import type { Report, RuleGroup } from './report.ts';
+import { reachedFrom } from './schema-walk.ts';
 
 interface Webhook {
   urls: boolean;
@@ -13,15 +16,14 @@ interface Webhook {
 
 export const checkWebhooks: RuleGroup = (connector, report) => {
   const marked = markedReader(connector);
+  const operations = connector.operations.slice(0, MOST_OPERATIONS);
   const known = new Map<Operation, Webhook>();
-  for (const operation of connector.operations) {
-    known.set(operation, classify(operation, marked, report));
-  }
+  for (const operation of operations) known.set(operation, classify(operation, marked, report));
   for (const [operation, kind] of known) {
     checkWebhook(operation, kind, report);
     checkNotification(connector, operation, kind, known, report);
   }
-  checkPositions(connector, report);
+  checkPositions(connector, operations, report);
 };
 
 function classify(
@@ -31,7 +33,7 @@ function classify(
 ): Webhook {
   let urls = false;
   for (const parameter of operation.parameters) {
-    if (textOf(member(parameter, 'in')) !== 'body') continue;
+    if (!isBody(parameter)) continue;
     urls ||= isMarked(parameter);
     for (const property of marked(parameter)) {
       urls = true;
@@ -120,7 +122,8 @@ function checkNotification(
   }
   const id = member(notification, 'operationId');
   const target = connector.byId.get(textOf(id) ?? '');
-  if (id === undefined || target === undefined || known.get(target)?.webhook) return;
+  const kind = target === undefined ? undefined : known.get(target);
+  if (id === undefined || kind === undefined || kind.webhook) return;
   report(
     'NotificationOperationMustBeWebhook',
     id,
@@ -130,30 +133,29 @@ function checkNotification(
 }
 
 /** The mark means something only in the body of a request. */
-function checkPositions(connector: Connector, report: Report): void {
-  const input = inputSchemas(connector, report);
-  const done = new Set<object>();
-  const answers = connector.operations.flatMap((operation) => [...operation.responses.values()]);
-  for (const answer of answers) {
-    const reached = connector.schemasFrom(member(answer, 'schema'));
-    if (done.has(reached)) continue;
-    done.add(reached);
-    for (const { schema } of reached) if (!input.has(schema)) notAllowed(schema, report);
+function checkPositions(
+  { follow }: Connector,
+  operations: readonly Operation[],
+  report: Report,
+): void {
+  const parameters = operations.flatMap((operation) => operation.parameters);
+  const bodies = parameters.filter(isBody);
+  for (const parameter of parameters) {
+    if (!isBody(parameter)) notAllowed(parameter, report);
+  }
+  const answers = operations.flatMap((operation) => [...operation.responses.values()]);
+  const input = new Set(schemasOf(follow, bodies));
+  for (const schema of schemasOf(follow, answers)) {
+    if (!input.has(schema)) notAllowed(schema, report);
   }
 }
 
-/** The schemas of all bodies; the other parameters are judged on the way. */
-function inputSchemas(connector: Connector, report: Report): Set<ObjectNode> {
-  const input = new Set<ObjectNode>();
-  for (const parameter of connector.operations.flatMap((operation) => operation.parameters)) {
-    if (textOf(member(parameter, 'in')) !== 'body') {
-      notAllowed(parameter, report);
-      continue;
-    }
-    for (const { schema } of connector.schemasFrom(member(parameter, 'schema'))) input.add(schema);
-  }
-  return input;
-}
+/** Every schema behind the `schema` of these parameters or answers. */
+const schemasOf = (follow: Connector['follow'], holders: readonly ObjectNode[]): ObjectNode[] =>
+  reachedFrom(
+    follow,
+    holders.map((holder) => member(holder, 'schema')),
+  ).map(({ schema }) => schema);
 
 function notAllowed(node: ObjectNode, report: Report): void {
   const mark = member(node, 'x-ms-notification-url');

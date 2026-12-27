@@ -2,6 +2,7 @@ import type { JsonNode, ObjectNode } from './json.ts';
 import { asObject, entries, items, member, textOf } from './nodes.ts';
 import { follower } from './references.ts';
 import { pathWalker, reachedFrom } from './schema-walk.ts';
+import { type Count, stepCounter } from './steps.ts';
 
 export const METHODS = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch'] as const;
 export type Method = (typeof METHODS)[number];
@@ -42,10 +43,13 @@ export interface Connector {
    * and once as a part of it. Members of `allOf` are the whole value too.
    */
   schemasFrom(schema: JsonNode | undefined): readonly { schema: ObjectNode; top: boolean }[];
+  /** Counts work that does not go through `follow`. Throws `TooLargeError` when it is too much. */
+  readonly count: Count;
 }
 
 export function readConnector(root: ObjectNode): Connector {
-  const follow = follower(root);
+  const count = stepCounter();
+  const follow = follower(root, count);
   const operations = readOperations(follow, member(root, 'paths'));
   const byId = new Map<string, Operation>();
   for (const operation of operations) {
@@ -59,7 +63,15 @@ export function readConnector(root: ObjectNode): Connector {
     reached.set(start, found);
     return found;
   };
-  return { root, operations, byId, follow, schemaAt: pathWalker(follow), schemasFrom };
+  return {
+    root,
+    operations,
+    byId,
+    follow,
+    schemaAt: pathWalker(follow, count),
+    schemasFrom,
+    count,
+  };
 }
 
 type Follow = Connector['follow'];

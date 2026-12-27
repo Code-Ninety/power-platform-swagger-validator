@@ -5,7 +5,7 @@ import type { Report } from './report.ts';
 import { BODY_KEYS, type Kind, SHAPES, type Value } from './shapes.ts';
 import { typeOf } from './values.ts';
 import { children } from './walk.ts';
-import { quote, type suggester } from './words.ts';
+import { quote, type suggester, whole } from './words.ts';
 
 export interface Tools {
   report: Report;
@@ -50,8 +50,8 @@ function unknownKey(kind: Exclude<Kind, 'requirement'>, value: JsonNode, tools: 
   const meant = tools.nearest(name, SHAPES[kind].keys());
   const fix =
     meant === undefined
-      ? `Remove it, or write it as an extension, ${quote(`x-${name}`)}.`
-      : `Write ${quote(meant)}, or remove the key.`;
+      ? `Remove it, or write it as an extension, ${whole(`x-${name}`)}.`
+      : `Write ${whole(meant)}, or remove the key.`;
   tools.report('ExtensionNameNotValid', value, `OpenAPI 2.0 has no key ${quote(name)} here.`, fix);
 }
 

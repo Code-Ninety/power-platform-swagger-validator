@@ -3,7 +3,8 @@ import type { Connector } from './connector.ts';
 import type { JsonNode, ObjectNode } from './json.ts';
 import { asArray, asObject, items, member, textOf } from './nodes.ts';
 import type { Report } from './report.ts';
-import { checkOptionalInternal } from './schema-parameters.ts';
+import { isInternalWithDefault, reportOptionalInternal } from './schema-parameters.ts';
+import { holderOf, outermost, requiredBy } from './schema-walk.ts';
 import { quote } from './words.ts';
 
 export function checkArray(node: ObjectNode, report: Report): void {
@@ -20,8 +21,11 @@ export function checkSchema(connector: Connector, node: ObjectNode, report: Repo
   checkRequiredList(node, report);
   checkDiscriminator(connector, node, report);
   checkEditor(node, report);
-  checkInternalProperties(node, report);
+  checkInternalProperties(connector, node, report);
 }
+
+/** The parts of an `allOf` describe one value together: what this one lacks may stand in another. */
+const isPartial = (node: ObjectNode) => node.members.has('allOf') || holderOf(node) !== undefined;
 
 function checkRequiredList(node: ObjectNode, report: Report): void {
   const list = asArray(member(node, 'required'));
@@ -43,7 +47,7 @@ function checkRequiredList(node: ObjectNode, report: Report): void {
       `Only an object can have "required", and this is of type ${quote(type)}.`,
       'Remove "required".',
     );
-  } else if (!node.members.has('allOf')) checkDefined(node, list.items, report);
+  } else if (!isPartial(node)) checkDefined(node, list.items, report);
 }
 
 function checkDefined(node: ObjectNode, names: readonly JsonNode[], report: Report): void {
@@ -63,7 +67,7 @@ function checkDefined(node: ObjectNode, names: readonly JsonNode[], report: Repo
 function checkDiscriminator(connector: Connector, node: ObjectNode, report: Report): void {
   const discriminator = member(node, 'discriminator');
   const name = textOf(discriminator);
-  if (discriminator === undefined || name === undefined || node.members.has('allOf')) return;
+  if (discriminator === undefined || name === undefined || isPartial(node)) return;
   const property = member(member(node, 'properties'), name);
   const type = textOf(member(connector.follow(property, 'definitions'), 'type'));
   const required = items(member(node, 'required')).some((item) => textOf(item) === name);
@@ -91,12 +95,12 @@ function checkEditor(node: ObjectNode, report: Report): void {
   );
 }
 
-function checkInternalProperties(node: ObjectNode, report: Report): void {
+function checkInternalProperties(connector: Connector, node: ObjectNode, report: Report): void {
   const properties = asObject(member(node, 'properties'));
-  if (properties === undefined) return;
-  const required = new Set(items(member(node, 'required')).map(textOf));
-  for (const [name, value] of properties.members) {
-    const property = asObject(value);
-    if (property !== undefined) checkOptionalInternal(property, required.has(name), report);
+  const risky = [...(properties?.members.values() ?? [])].filter(isInternalWithDefault);
+  if (risky.length === 0) return;
+  const required = requiredBy(connector.follow, outermost(node));
+  for (const property of risky) {
+    if (!required.has(String(property.name))) reportOptionalInternal(property, report);
   }
 }

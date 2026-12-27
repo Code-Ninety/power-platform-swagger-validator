@@ -1,8 +1,8 @@
 // The properties marked `x-ms-notification-url` in the body of a request.
 import type { Connector } from './connector.ts';
-import type { ObjectNode } from './json.ts';
-import { asObject, isTrue, items, member, textOf } from './nodes.ts';
-import { innerSchemas } from './schema-walk.ts';
+import type { JsonNode, ObjectNode } from './json.ts';
+import { isTrue, member, textOf } from './nodes.ts';
+import { innerSchemas, requiredBy } from './schema-walk.ts';
 
 export interface Marked {
   schema: ObjectNode;
@@ -16,9 +16,12 @@ export const isMarked = (node: ObjectNode) => isTrue(member(node, 'x-ms-notifica
 const isInternal = (node: ObjectNode) => textOf(member(node, 'x-ms-visibility')) === 'internal';
 
 interface Step {
-  node: ReturnType<typeof member>;
+  node: JsonNode | undefined;
+  /** Every step to here is required. */
   required: boolean;
   internal: boolean;
+  /** For a part of an `allOf`: what the whole value requires. */
+  names?: Set<string>;
 }
 
 export function markedReader(connector: Connector): (parameter: ObjectNode) => Marked[] {
@@ -36,47 +39,56 @@ export function markedReader(connector: Connector): (parameter: ObjectNode) => M
 }
 
 function walkFrom(connector: Connector, start: ObjectNode, internal: boolean): Marked[] {
+  const { follow } = connector;
   const found: Marked[] = [];
-  const visited = new Map<ObjectNode, number>();
+  const visited = new Visited();
+  const namesOf = requiredReader(connector);
   const open: Step[] = [{ node: start, required: true, internal }];
   for (let step = open.pop(); step !== undefined; step = open.pop()) {
-    const schema = connector.follow(step.node, 'definitions');
+    const { required } = step;
+    const schema = follow(step.node, 'definitions');
     if (schema === undefined) continue;
     const hidden = step.internal || isInternal(schema);
-    const bit = 1 << ((step.required ? 2 : 0) + (hidden ? 1 : 0));
-    const before = visited.get(schema) ?? 0;
-    if (before & bit) continue;
-    visited.set(schema, before | bit);
-    if (isMarked(schema)) found.push({ schema, required: step.required, internal: hidden });
-    open.push(...stepsFrom(connector, schema, step.required, hidden).reverse());
+    const names = step.names ?? namesOf(schema);
+    if (visited.again(schema, names, 2 * Number(required) + Number(hidden))) continue;
+    if (isMarked(schema)) found.push({ schema, required, internal: hidden });
+    for (const next of stepsFrom(schema, names, required, hidden)) open.push(next);
   }
   return found;
 }
 
+function requiredReader({ follow }: Connector): (schema: ObjectNode) => Set<string> {
+  const known = new Map<ObjectNode, Set<string>>();
+  return (schema) => {
+    const names = known.get(schema) ?? requiredBy(follow, schema);
+    known.set(schema, names);
+    return names;
+  };
+}
+
+/** A schema is judged once for each value it is a part of, and each answer to the two questions. */
+class Visited {
+  readonly #seen = new Map<ObjectNode, Map<Set<string>, number>>();
+
+  again(schema: ObjectNode, names: Set<string>, answers: number): boolean {
+    const known = this.#seen.get(schema) ?? new Map<Set<string>, number>();
+    this.#seen.set(schema, known);
+    const before = known.get(names) ?? 0;
+    known.set(names, before | (1 << answers));
+    return (before & (1 << answers)) !== 0;
+  }
+}
+
 function stepsFrom(
-  connector: Connector,
   schema: ObjectNode,
+  names: Set<string>,
   required: boolean,
   internal: boolean,
 ): Step[] {
-  const needed = requiredNames(connector, schema);
-  const properties = asObject(member(schema, 'properties'));
+  const properties = member(schema, 'properties');
   return innerSchemas(schema).map(({ node, whole }) => {
-    const property = node.parent === properties;
-    const kept = whole || !property || needed.has(String(node.name));
+    if (whole) return { node, required, internal, names };
+    const kept = node.parent !== properties || names.has(String(node.name));
     return { node, required: required && kept, internal };
   });
-}
-
-/** The names a schema requires, those of its `allOf` included. */
-function requiredNames(connector: Connector, schema: ObjectNode): Set<string> {
-  const parts = [
-    schema,
-    ...items(member(schema, 'allOf')).flatMap(
-      (part) => connector.follow(part, 'definitions') ?? [],
-    ),
-  ];
-  return new Set(
-    parts.flatMap((part) => items(member(part, 'required')).map((name) => textOf(name) ?? '')),
-  );
 }

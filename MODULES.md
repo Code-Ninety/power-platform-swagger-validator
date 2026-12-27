@@ -28,18 +28,18 @@ Module 3 puts `checkFields` into `GROUPS` in `check.ts`; each later module adds 
 - `ArrayDuplicateValue`: `enum`, `required`, `schemes`, `consumes`, `produces`, `security` and the tags of an operation; at every repetition. Values are equal when their JSON is, whatever the order of keys.
 - `MimeTypeNotValid`: not `type/subtype`, with or without parameters. The four types the page lists cannot be meant as the only ones: published connectors use 62. `ConnectionIdParameterNotAllowed`: exactly `connectionId`.
 - `HostNameNotValid`: letters, digits, `-._~`, percent-encoding or an address in brackets, and a port. `UrlNotValid`: only keys called `url`; scheme, `://`, a host, no blanks. `ContactEmailNotValid`: ASCII, one `@`, a domain with a dot.
-- `PatternShouldBeValidRegularExpression`: what `new RegExp` refuses. Microsoft runs .NET, so a pattern with `(?` before anything but `:`, `=`, `!` or `<`, or with `\z`, `\Z`, `\A`, `\G` or `\p`, is not judged.
+- `PatternShouldBeValidRegularExpression`: what `new RegExp` refuses. Microsoft runs .NET, so a pattern with `(?` before anything but `:`, `=`, `!`, `<=` or `<!` (group names follow other rules there), or with `\z`, `\Z`, `\A`, `\G` or `\p`, is not judged.
 - `DefaultValueMustMatchType` and `InvalidEnumValue` need a `type` that OpenAPI knows. `SecuritySchemePropertyRequired`: `name`, `in` for `apiKey`; `flow` and its addresses for `oauth2`; not `scopes`, which Microsoft's schema does not ask for. `SchemeNotSupported` is `ws` and `wss`, `SchemeNotValid` everything else but `http` and `https`.
 - Contents of `example`, `examples`, `default` and `enum` are data and never judged.
 
 **4. Schemas.**
 - Every schema is judged once, where it is written, also one that nothing uses.
-- `...ReferenceNotValid`: does not start with `#/definitions/` (or `parameters`, `responses`), or holds a `~` without 0 or 1. `AdditionalPropertyNotAllowedAdjacentToRef`: every other key beside a `$ref`, `x-` keys included.
+- `...ReferenceNotValid`: does not start with `#/definitions/` (or `parameters`, `responses`), or holds a `~` without 0 or 1. A name in a reference may be written as it is or with `%20` and the like. `AdditionalPropertyNotAllowedAdjacentToRef`: every other key beside a `$ref`, `x-` keys included.
 - `ParameterRefLoopNotAllowed`, `ResponseRefLoopNotAllowed`: an entry of `parameters` or `responses` that is itself a `$ref`. For definitions the page's two sentences differ, so only bare references that lead back to themselves are `SchemaRefLoopNotAllowed`.
 - `RequiredLoopInSchemaNotAllowed`: a definition that reaches itself through required properties and `allOf` only, at each definition of the circle. Lists end a circle.
-- `RequiredPropertyDefinitionMissing`: not when the schema has `allOf`. `RequiredPropertyNotOnObject`: only when a `type` is there. The same for `DiscriminatorMustBeARequiredStringProperty` and `allOf`.
+- The parts of an `allOf` describe one value: `RequiredPropertyDefinitionMissing` is not judged when the schema has `allOf` or is written in one. `RequiredPropertyNotOnObject`: only when a `type` is there. The same for `DiscriminatorMustBeARequiredStringProperty` and `allOf`.
 - `InvalidStringBinaryProperty`: in input, below the top. `SchemaTypeFileNotValid`: anywhere but at the top of an answer. `RequiredReadOnlyPropertyNotAllowedAsInput`: in input, at the property.
-- `InternalPropertyWithDefaultOptional`: parameters and properties. `QueryParameterEncodingNotSupported`: anything but `single`.
+- `InternalPropertyWithDefaultOptional`: parameters and properties; for a property the whole `allOf` it is written in may require it. `QueryParameterEncodingNotSupported`: anything but `single`.
 - `InvalidCustomEditorExtensionDictionaryValue`: `type` is there and not `object`, or `additionalProperties` is `false`.
 
 **5. Operations and webhooks.**
@@ -51,10 +51,11 @@ Module 3 puts `checkFields` into `GROUPS` in `check.ts`; each later module adds 
 - `OperationSummaryTooLong`: 120 characters or more. `StringBinaryNotSupportedForFormUrlEncoded`: form data, when `application/x-www-form-urlencoded` is one of the types in `consumes`, its own or the file's.
 - Families: in the order of the file. The third active operation, the second with `Production`, the second without a revision. `OperationRevisionEmpty`: a family without a revision.
 - Webhook: an operation with `x-ms-notification-url: true` in its input, or with `x-ms-trigger` in a path with `x-ms-notification-content`. The content may stand at the path or at the operation.
-- `NotificationUrlNotRequired`: every step inside the schema is in `required`. The `required` of the body parameter itself does not count: 36 published connectors leave it out. `NotificationUrlNotInternal`: the property, a schema above it or the parameter is `internal`. Visit a schema once for each pair (required so far, internal so far).
+- `NotificationUrlNotRequired`: every step inside the schema is in `required`, of the schema itself or of any part of the same `allOf`. The `required` of the body parameter itself does not count: 36 published connectors leave it out. `NotificationUrlNotInternal`: the property, a schema above it or the parameter is `internal`. Visit a schema once for each value it is a part of and each pair (required so far, internal so far).
 - `NotificationUrlNotAllowedInThisPosition`: parameters that are no body, and answers; not when the same schema is also input.
 
-**6. Dynamic.** The five extensions `x-ms-dynamic-values`, `-list`, `-schema`, `-properties`, `-tree` (its `open` and `browse`), found on every parameter and every schema of input and answers, judged for each operation that uses them, reported once. Those in `x-ms-notification-content` are not judged: no operation calls them.
+**6. Dynamic.** `DynamicExtensionDefinitionNotAllowedInParameter`: any of the five in a body parameter itself, and nothing more about it.
+The five extensions `x-ms-dynamic-values`, `-list`, `-schema`, `-properties`, `-tree` (its `open` and `browse`), found on every parameter and every schema of input and answers, judged for each operation that uses them, reported once. Those in `x-ms-notification-content` are not judged: no operation calls them.
 - The source is the operation that uses the extension, the target the one it calls. A name in a call: a parameter; `parameter/path/in/body`; in the old extensions also a property of the body. A dot in a source name may be meant as a slash: not judged when not found. A body that is not described hides everything: not judged.
 - `OperationIdNotFound`: also `testConnection`, `file-picker`, `x-ms-notification` and `simulate`. Not `replacement`, which may name another connector.
 - `...AmbiguousReferences`: `{ "parameter": "x" }` in an old extension, without its new twin beside it, where `x` is a parameter and a property at the top of the body. `...NonParameterReferences`: `x` is no parameter but such a property, or holds a slash.

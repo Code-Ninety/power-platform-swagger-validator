@@ -8,7 +8,7 @@ import type { ObjectNode } from './json.ts';
 import { asObject, member, textOf } from './nodes.ts';
 import { MOST_OPERATIONS } from './operations.ts';
 import type { Report, RuleGroup } from './report.ts';
-import { quote, suggester } from './words.ts';
+import { quote, suggester, whole } from './words.ts';
 
 const EXTENSIONS = [
   ['x-ms-dynamic-values', 'values'],
@@ -33,16 +33,11 @@ function checkField(
   context: Context,
   ids: readonly string[],
 ): void {
-  const body = isParameter(source, field) && isBody(field);
   for (const [kind, node] of callsOn(field)) {
-    // In a body parameter itself these two may not stand at all.
-    if (body && (kind === 'schema' || kind === 'properties')) continue;
     checkCall(kind, node, source, field, context, ids);
   }
-  if (!body) checkValuePath(field, context.report);
+  checkValuePath(field, context.report);
 }
-
-const isParameter = ({ parameters }: Operation, node: ObjectNode) => parameters.includes(node);
 
 /** The parameters and schemas of an operation that carry an extension. */
 function carrierReader(connector: Connector): (operation: Operation) => ObjectNode[] {
@@ -50,7 +45,8 @@ function carrierReader(connector: Connector): (operation: Operation) => ObjectNo
   const carries = (node: ObjectNode) =>
     node.members.has('x-ms-dynamic-tree') || EXTENSIONS.some(([name]) => node.members.has(name));
   return ({ parameters, responses }) => {
-    const found = parameters.filter(carries);
+    // In a body parameter itself the extensions may not stand at all.
+    const found = parameters.filter((parameter) => !isBody(parameter) && carries(parameter));
     const holders = [...parameters.filter(isBody), ...responses.values()];
     for (const holder of holders) {
       const reached = connector.schemasFrom(member(holder, 'schema'));
@@ -110,7 +106,7 @@ function checkId(
     'OperationIdNotFound',
     value,
     `There is no operation with the id ${quote(id)}.`,
-    meant === undefined ? 'Name an operation of this file.' : `Write ${quote(meant)}.`,
+    meant === undefined ? 'Name an operation of this file.' : `Write ${whole(meant)}.`,
   );
   return undefined;
 }
@@ -156,6 +152,6 @@ function checkValuePath(field: ObjectNode, report: Report): void {
     'DynamicPropertiesItemValuePathMismatch',
     properties,
     'The "itemValuePath" does not agree with the "value-path" beside it.',
-    expected === '' ? 'Remove "itemValuePath".' : `Write ${quote(expected)} as "itemValuePath".`,
+    expected === '' ? 'Remove "itemValuePath".' : `Write ${whole(expected)} as "itemValuePath".`,
   );
 }

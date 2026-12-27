@@ -12,7 +12,7 @@ import type { JsonNode, ObjectNode } from './json.ts';
 import { asObject, isTrue, member, textOf } from './nodes.ts';
 import type { Report } from './report.ts';
 import { fits, typeOf } from './values.ts';
-import { quote, type suggester } from './words.ts';
+import { quote, type suggester, whole } from './words.ts';
 
 export interface Context {
   connector: Connector;
@@ -50,13 +50,14 @@ function nameNotFound(
   operation: Operation,
   context: Context,
 ): void {
+  context.connector.count(operation.parameters.length);
   const known = operation.parameters.map(nameOf);
   const meant = context.nearest(name, known);
   context.report(
     'OperationParameterNameNotFound',
     at,
     `${quote(operation.id ?? call.source.path)} has no parameter ${quote(name)}.`,
-    meant === undefined ? 'Name a parameter that it has.' : `Write ${quote(meant)}.`,
+    meant === undefined ? 'Name a parameter that it has.' : `Write ${whole(meant)}.`,
   );
 }
 
@@ -164,6 +165,7 @@ function checkMissing(call: Call, names: readonly string[], context: Context): v
   const reaches = (name: string) =>
     names.some((given) => given === name || given.startsWith(`${name}/`));
   const missing = call.target.parameters.find((parameter) => {
+    connector.count(names.length + 1);
     if (!isTrue(member(parameter, 'required')) || parameter.members.has('default')) return false;
     if (reaches(nameOf(parameter))) return false;
     if (textOf(member(parameter, 'in')) !== 'body' || !isOld(call.kind)) return true;
@@ -174,6 +176,6 @@ function checkMissing(call: Call, names: readonly string[], context: Context): v
     'OperationMissingRequiredProperty',
     call.node,
     `${quote(call.target.id)} requires ${quote(nameOf(missing))}, which is not handed over.`,
-    `Add ${quote(nameOf(missing))} to "parameters".`,
+    `Add ${whole(nameOf(missing))} to "parameters".`,
   );
 }

@@ -42,6 +42,7 @@ export function lookUp(
   name: string,
   properties: boolean,
 ): Found {
+  connector.count(operation.parameters.length);
   const parameter = operation.parameters.find((one) => nameOf(one) === name);
   if (parameter !== undefined) {
     return described(parameter, isTrue(member(parameter, 'required')), false);
@@ -77,6 +78,7 @@ function inBody(connector: Connector, body: ObjectNode, path: string[]): Found {
 
 /** A property at the top of the body. */
 export function isBodyProperty(connector: Connector, operation: Operation, name: string): boolean {
+  connector.count(operation.parameters.length);
   return operation.parameters.filter(isBody).some((body) => {
     const found = connector.schemaAt(member(body, 'schema'), name);
     return typeof found !== 'string';

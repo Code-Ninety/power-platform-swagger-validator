@@ -4,7 +4,7 @@ import { items, member, textOf } from './nodes.ts';
 import type { Report } from './report.ts';
 import type { Kind } from './shapes.ts';
 import { repeated } from './values.ts';
-import { quote } from './words.ts';
+import { quote, whole } from './words.ts';
 
 const HOST = /^(?:\[[0-9A-Fa-f:.]+\]|(?:[A-Za-z0-9._~-]|%[0-9A-Fa-f]{2})+)(?::\d+)?$/;
 const URL_START = /^[A-Za-z][A-Za-z0-9+.-]*:\/\/[^\s/?#]/;
@@ -13,7 +13,7 @@ const MIME = /^[^\s/;]+\/[^\s/;]+[ \t]*(?:;|$)/;
 const PRINTABLE = /^[!-~]+$/;
 const LABEL = /^[A-Za-z0-9-]+$/;
 /** What .NET knows and JavaScript does not. */
-const DOTNET = /\(\?(?![:=!<])|\\[zZAGp]/;
+const DOTNET = /\(\?(?![:=!]|<[=!])|\\[zZAGp]/;
 const LONGEST_PATTERN = 10_000;
 
 type Check = (value: JsonNode, text: string, report: Report) => void;
@@ -34,7 +34,7 @@ const basePath: Check = (value, text, report) => {
     'BasePathNotValid',
     value,
     `The base path ${quote(text)} does not start with a slash.`,
-    `Write ${quote(`/${text}`)}.`,
+    `Write ${whole(`/${text}`)}.`,
   );
 };
 

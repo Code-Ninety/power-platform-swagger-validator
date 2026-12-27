@@ -66,7 +66,7 @@ function checkExclusive(
   report(
     `Exclusive${bound}Requires${bound}`,
     value,
-    `The "exclusive${bound}" is true, but there is no ${quote(limit)}.`,
+    `There is an "exclusive${bound}" here, but no ${quote(limit)}.`,
     `Add ${quote(limit)}, or remove "exclusive${bound}".`,
   );
 }

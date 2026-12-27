@@ -9,6 +9,7 @@ const OWN: ReadonlyMap<string, Level> = new Map([
   ['json-syntax', 'error'],
   ['too-deep', 'error'],
   ['not-a-connector', 'error'],
+  ['too-large', 'error'],
   ['duplicate-key', 'warning'],
 ]);
 const LISTED = new Map(RULES.map((rule) => [rule.name, rule]));
@@ -26,20 +27,46 @@ export interface Problem {
   node?: JsonNode;
 }
 
-export function collector(): { problems: Map<string, Problem>; report: Report } {
-  const problems = new Map<string, Problem>();
-  const report: Report = (rule, node, message, fix) => {
-    const offset = node.nameStart ?? node.start;
-    const key = `${rule} ${offset} ${node.start}`;
-    if (!problems.has(key)) problems.set(key, { rule, message, fix, offset, node });
-  };
-  return { problems, report };
-}
+const inOrder = (a: Problem, b: Problem) =>
+  a.offset - b.offset || (a.rule < b.rule ? -1 : Number(a.rule > b.rule));
 
-export function finish(text: string, problems: Problem[], limit: number): Finding[] {
-  const at = lineCounter(text);
-  problems.sort((a, b) => a.offset - b.offset || (a.rule < b.rule ? -1 : Number(a.rule > b.rule)));
-  return problems.slice(0, limit).map((problem) => toFinding(problem, at));
+/** Keeps the first `limit` problems in the order of the file, however many are reported. */
+export class Problems {
+  readonly #kept = new Map<string, Problem>();
+  readonly #ignored: ReadonlySet<string>;
+  readonly #limit: number;
+  /** Nothing behind this offset can be one of the first any more. */
+  #last = Number.POSITIVE_INFINITY;
+
+  constructor(ignored: ReadonlySet<string>, limit: number) {
+    this.#ignored = ignored;
+    this.#limit = limit;
+  }
+
+  add(problem: Problem): void {
+    const { rule, offset, node } = problem;
+    if (offset > this.#last || this.#ignored.has(rule)) return;
+    const key = `${rule} ${offset} ${node?.start}`;
+    if (this.#kept.has(key)) return;
+    this.#kept.set(key, problem);
+    if (this.#kept.size >= 2 * this.#limit) this.#drop();
+  }
+
+  readonly report: Report = (rule, node, message, fix) => {
+    this.add({ rule, message, fix, offset: node.nameStart ?? node.start, node });
+  };
+
+  #drop(): void {
+    const all = [...this.#kept].sort(([, a], [, b]) => inOrder(a, b));
+    for (const [key] of all.slice(this.#limit)) this.#kept.delete(key);
+    this.#last = all[this.#limit - 1]?.[1].offset ?? this.#last;
+  }
+
+  findings(text: string): Finding[] {
+    const at = lineCounter(text);
+    const first = [...this.#kept.values()].sort(inOrder).slice(0, this.#limit);
+    return first.map((problem) => toFinding(problem, at));
+  }
 }
 
 function toFinding(problem: Problem, at: ReturnType<typeof lineCounter>): Finding {
