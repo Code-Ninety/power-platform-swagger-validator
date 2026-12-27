@@ -9,6 +9,8 @@ export interface Surroundings {
   version: string;
   /** Reads a file, or standard input for `-`. */
   read(path: string): Promise<string>;
+  /** The page for the browser: one HTML file that needs no other. */
+  page(): string;
   out(text: string): void;
   err(text: string): void;
   /** Answers MCP messages on standard input until it closes. */
@@ -16,6 +18,7 @@ export interface Surroundings {
 }
 
 export const HELP = `Usage: power-platform-swagger-validator [options] <apiDefinition.swagger.json>...
+       power-platform-swagger-validator --page > checker.html
        power-platform-swagger-validator mcp
 
 Checks Power Platform custom connector files against the rules Microsoft names
@@ -26,6 +29,7 @@ Options:
   --strict         warnings count as well
   --json           print the findings as JSON
   --rules          list all of Microsoft's rules, and why some are not checked
+  --page           write the checker as a page for the browser, one HTML file
   -h, --help       show this text
   -v, --version    show the version
 
@@ -41,6 +45,7 @@ interface Flags {
   strict: boolean;
   json: boolean;
   rules: boolean;
+  page: boolean;
   help: boolean;
   version: boolean;
 }
@@ -69,6 +74,11 @@ async function inspect(args: string[], around: Surroundings): Promise<number> {
   const answer = flags.help ? HELP : flags.version ? `${around.version}\n` : undefined;
   if (answer !== undefined || flags.rules) {
     around.out(answer ?? ruleList());
+    return 0;
+  }
+  if (flags.page) {
+    if (args.length > 1) throw new RangeError('--page stands alone.');
+    around.out(around.page());
     return 0;
   }
   if (paths.length === 0) {
@@ -111,6 +121,7 @@ function readArguments(args: string[]): { flags: Flags; paths: string[] } {
       strict: { type: 'boolean', default: false },
       json: { type: 'boolean', default: false },
       rules: { type: 'boolean', default: false },
+      page: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
       version: { type: 'boolean', short: 'v', default: false },
     },

@@ -38,6 +38,7 @@ try {
   assert.match(dirty.stdout, /^-:\d+:3: error BasePathNotValid: /);
   assert.equal(command(['--version']).stdout, `${version}\n`);
   assert.equal(command(['no-such-file']).status, 2);
+  assert.equal(command(['--page']).stdout, readFileSync('dist-page/index.html', 'utf8'));
 
   // MCP server: one request in, one answer out, and it ends when its input closes.
   const _meta = {
@@ -49,7 +50,7 @@ try {
   assert.equal(mcp.status, 0);
   assert.deepEqual(JSON.parse(mcp.stdout).result.supportedVersions, ['2026-07-28']);
 
-  console.log(`${packed.filename}: library, types, command and MCP server work`);
+  console.log(`${packed.filename}: library, types, command, page and MCP server work`);
 } finally {
   rmSync(folder, { recursive: true, force: true });
 }

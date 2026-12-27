@@ -36,7 +36,7 @@ and at the end `1 error, 0 warnings in 1 file. 138 of Microsoft's 174 rules are 
 
 **MCP.** One tool, `check_connector`: `{ text, ignore? }` gives `{ valid, findings }`; `valid` means no error. Its description says "138 of the 174 rules".
 
-**Page.** A text field "Your apiDefinition.swagger.json", "Or open a file", a status line ("1 error, 0 warnings", "No errors, no warnings"), the findings with a link to the rule and a button "Line 31" that marks the line, and a closed list "36 rules are not checked" with the reasons. `scripts/check-page.ts` uses it like a reader.
+**Page.** `--page` writes it as one HTML file. A text field "Your apiDefinition.swagger.json", "Or open a file", a status line ("1 error, 0 warnings", "No errors, no warnings"), the findings with a link to the rule and a button "Line 31" that marks the line, and a closed list "36 rules are not checked" with the reasons. `scripts/check-page.ts` uses it like a reader.
 
 ## Hostile input
 
