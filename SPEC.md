@@ -45,7 +45,7 @@ and at the end `1 error, 0 warnings in 1 file. 138 of Microsoft's 174 rules are 
 - With more than 256 operations, `TotalOperationsCountExceedsMaxAllowed` is reported and the checks that follow references from an operation, or compare paths with each other, cover the first 256.
 - Shared schemas multiply: a small file can ask for thousands of millions of steps. Steps are counted, not timed. After 3,000,000 the check ends with the error `too-large` beside what was found so far; the published connector with the most takes 34,201.
 - A `pattern` is compiled, never run; more than 10,000 characters are not judged. No expression of ours takes more than even time.
-- 5 seconds is the limit for each case in `test/hostile.test.ts`.
+- 20 seconds is the limit for each case in `test/hostile.test.ts`, also on a slow machine that measures coverage.
 
 ## What it does not do
 

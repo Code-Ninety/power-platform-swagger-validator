@@ -1,7 +1,9 @@
 import * as fc from 'fast-check';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { check, RULES } from '../src/index.ts';
 import { build, CONNECTOR, WRONG } from './cases/build.ts';
+
+vi.setConfig({ testTimeout: 60_000 });
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 

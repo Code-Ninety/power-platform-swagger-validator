@@ -11,7 +11,7 @@ export default defineConfig({
       // The page needs a browser: covered by `npm run test:page`.
       exclude: ['src/bin.ts', 'src/page/**'],
       reporter: ['text'],
-      thresholds: { lines: 95, branches: 95, functions: 95, statements: 95 },
+      thresholds: { lines: 97, branches: 97, functions: 97, statements: 97 },
     },
   },
 });
