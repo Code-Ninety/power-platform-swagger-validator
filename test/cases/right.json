@@ -674,5 +674,1012 @@
       "/paths/~1parcels/post/tags": ["Parcels"],
       "/paths/~1depots/get/tags": ["Else"]
     }
+  },
+  {
+    "why": "a number may be handed an integer, as it stands or by reference",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "n",
+              "in": "query",
+              "type": "number"
+            },
+            {
+              "name": "m",
+              "in": "query",
+              "type": "number"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "n": {
+            "value": 5
+          },
+          "m": {
+            "parameterReference": "top"
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "a file may be handed anything",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "f",
+              "in": "formData",
+              "type": "file"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "f": {
+            "value": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "values without a type cannot disagree",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {}
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {}
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/post/parameters/0/schema": {
+        "type": "object",
+        "properties": {
+          "a": {},
+          "b": {
+            "type": "string",
+            "x-ms-dynamic-list": {
+              "operationId": "Target",
+              "parameters": {
+                "body": {
+                  "parameterReference": "body/a"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "an argument that says nothing is not judged",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "n",
+              "in": "query",
+              "type": "integer"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "n": {}
+        }
+      }
+    }
+  },
+  {
+    "why": "a body that is not described hides what is in it",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {
+                "type": "object"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "body/a": {
+            "value": 5
+          },
+          "b": {
+            "value": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "a call without parameters is one without arguments",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "n",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target"
+      }
+    }
+  },
+  {
+    "why": "part of a required body, or in the old extensions a property of it, is handed over",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {
+                "type": "object",
+                "required": ["size"],
+                "properties": {
+                  "size": {
+                    "type": "integer"
+                  },
+                  "deep": {
+                    "type": "object",
+                    "properties": {
+                      "a": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": true
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "body/size": {
+            "value": 5
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values": {
+        "operationId": "Target",
+        "parameters": {
+          "size": 5
+        }
+      }
+    }
+  },
+  {
+    "why": "a required parameter with a default needs no value",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "n",
+              "in": "query",
+              "type": "string",
+              "required": true,
+              "default": "a"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {}
+      }
+    }
+  },
+  {
+    "why": "an optional source is enough where the target has a default or is optional",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "n",
+              "in": "query",
+              "type": "string",
+              "required": true,
+              "default": "a"
+            },
+            {
+              "name": "m",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "n": {
+            "parameterReference": "more"
+          },
+          "m": {
+            "parameterReference": "more"
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "more",
+        "in": "query",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "why": "a source with a default always has a value",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "n",
+              "in": "query",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "n": {
+            "parameterReference": "state"
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "what an answer looks like may only be known at run time",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {},
+                        "deep": {
+                          "type": "object",
+                          "properties": {
+                            "a": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "x-ms-dynamic-schema": {
+                  "operationId": "GetFields",
+                  "parameters": {
+                    "kind": "a",
+                    "version": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "itemsPath": "none",
+        "itemValuePath": "key"
+      }
+    }
+  },
+  {
+    "why": "the same with the newer extension",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {},
+                        "deep": {
+                          "type": "object",
+                          "properties": {
+                            "a": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "x-ms-dynamic-properties": {
+                  "operationId": "GetFields",
+                  "parameters": {
+                    "kind": {
+                      "value": "a"
+                    },
+                    "version": {
+                      "value": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "itemsPath": "none",
+        "itemValuePath": "key"
+      }
+    }
+  },
+  {
+    "why": "an answer without a schema, or of a schema that says nothing, is not judged",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {}
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "itemsPath": "a",
+        "itemValuePath": "key"
+      },
+      "/paths/~1other": {
+        "get": {
+          "operationId": "Other",
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "a": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values": {
+        "operationId": "Other",
+        "value-collection": "a",
+        "value-path": "b"
+      }
+    }
+  },
+  {
+    "why": "a built-in operation is none of this file",
+    "set": {
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values": {
+        "builtInOperation": "AzureResourceManager",
+        "operationId": "Elsewhere",
+        "parameters": {}
+      }
+    }
+  },
+  {
+    "why": "paths that go two steps down",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "a": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {},
+                            "deep": {
+                              "type": "object",
+                              "properties": {
+                                "a": {}
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "itemsPath": "a/value",
+        "itemValuePath": "deep/a",
+        "itemTitlePath": "id"
+      }
+    }
+  },
+  {
+    "why": "values of another type have a rule of their own, or none",
+    "set": {
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "ListDepots",
+        "itemsPath": "value",
+        "itemValuePath": 7,
+        "parameters": 7
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-tree": 7
+    }
+  },
+  {
+    "why": "both names of the next link that Microsoft gives",
+    "set": {
+      "/paths/~1parcels/get/x-ms-pageable": {
+        "nextLinkName": "nextLink"
+      },
+      "/paths/~1depots/get/x-ms-pageable": {
+        "nextLinkName": "@odata.nextLink"
+      }
+    }
+  },
+  {
+    "why": "a discriminator that is a required string, also behind a reference",
+    "set": {
+      "/definitions/Kind": {
+        "type": "string"
+      },
+      "/definitions/Extra": {
+        "type": "object",
+        "discriminator": "kind",
+        "required": ["id", "kind"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/definitions/Kind"
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "a dictionary without a type, and one that is closed to nobody",
+    "set": {
+      "/definitions/Extra": {
+        "x-ms-editor": "dictionary"
+      },
+      "/definitions/More": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "x-ms-editor": "dictionary"
+      },
+      "/definitions/Code": {
+        "type": "string",
+        "x-ms-editor": "code"
+      }
+    }
+  },
+  {
+    "why": "a parameter in the body parameter itself may be internal, and so everything below it",
+    "set": {
+      "/paths/~1hooks/post/parameters/0/x-ms-visibility": "internal",
+      "/paths/~1hooks/post/parameters/0/schema/properties/target": {
+        "type": "string",
+        "x-ms-notification-url": true
+      }
+    }
+  },
+  {
+    "why": "a schema that is input as well may be an answer with the notification URL",
+    "set": {
+      "/definitions/Target": {
+        "type": "object",
+        "required": ["to"],
+        "properties": {
+          "to": {
+            "type": "string",
+            "x-ms-visibility": "internal",
+            "x-ms-notification-url": true
+          }
+        }
+      },
+      "/paths/~1hooks/post/parameters/0/schema": {
+        "$ref": "#/definitions/Target"
+      },
+      "/paths/~1hooks/post/responses/201/schema": {
+        "$ref": "#/definitions/Target"
+      }
+    }
+  },
+  {
+    "why": "the mark can be switched off",
+    "set": {
+      "/definitions/Depot/properties/name/x-ms-notification-url": false
+    }
+  },
+  {
+    "why": "a family counts only operations that are not deprecated",
+    "set": {
+      "/paths/~1depots/get/x-ms-api-annotation": {
+        "family": "GetParcel",
+        "revision": 2,
+        "status": "Production"
+      },
+      "/paths/~1depots/get/deprecated": true
+    }
+  },
+  {
+    "why": "MIME types are compared without parameters and capitals",
+    "set": {
+      "/paths/~1depots/get/produces": ["Application/JSON; charset=utf-8"],
+      "/paths/~1depots/get/responses/200/examples": {
+        "application/json ;v=1": {}
+      }
+    }
+  },
+  {
+    "why": "a parameter of a path without operations is not judged",
+    "set": {
+      "/paths/~1empty": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "x-ms-url-encoding": "single"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "why": "values of another type have a rule of their own",
+    "set": {
+      "/paths/~1depots/get/x-ms-api-annotation": {
+        "family": 7,
+        "revision": "a",
+        "status": "Preview"
+      },
+      "/definitions/Extra": {
+        "x-ms-editor": 7
+      }
+    }
+  },
+  {
+    "why": "a segment that is only partly a variable is not one that takes everything",
+    "set": {
+      "/paths/~1files~1{id}.json": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "x-ms-url-encoding": "single"
+          }
+        ],
+        "get": {
+          "operationId": "A",
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1files~1a{id}": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "x-ms-url-encoding": "single"
+          }
+        ],
+        "get": {
+          "operationId": "B",
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1files~1all": {
+        "get": {
+          "operationId": "C",
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "a schema without a described part may hold anything",
+    "set": {
+      "/definitions/Extra": {
+        "allOf": [
+          {
+            "$ref": "#/definitions/Depot"
+          },
+          {
+            "additionalProperties": true
+          }
+        ]
+      },
+      "/paths/~1depots/get/responses/200/schema": {
+        "$ref": "#/definitions/Extra"
+      }
+    }
+  },
+  {
+    "why": "every format of a list, and every place of a key",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "q0",
+        "in": "query",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "csv"
+      },
+      "/paths/~1parcels/get/parameters/4": {
+        "name": "q1",
+        "in": "query",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "ssv"
+      },
+      "/paths/~1parcels/get/parameters/5": {
+        "name": "q2",
+        "in": "query",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "tsv"
+      },
+      "/paths/~1parcels/get/parameters/6": {
+        "name": "q3",
+        "in": "query",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "pipes"
+      },
+      "/paths/~1parcels/get/parameters/7": {
+        "name": "q4",
+        "in": "query",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "multi"
+      },
+      "/securityDefinitions/more": {
+        "type": "apiKey",
+        "name": "a",
+        "in": "query",
+        "description": "a"
+      },
+      "/securityDefinitions/basic": {
+        "type": "basic",
+        "description": "a"
+      }
+    }
+  },
+  {
+    "why": "hosts with a port, an address or an escaped sign",
+    "set": {
+      "/host": "[2001:db8::1]:8080"
+    }
+  },
+  {
+    "why": "an escaped sign in a host",
+    "set": {
+      "/host": "a%2Db.example:443"
+    }
+  },
+  {
+    "why": "MIME types with parameters and blanks",
+    "set": {
+      "/consumes": ["application/json ; charset=utf-8", "text/plain;a=b"]
+    }
+  },
+  {
+    "why": "equal limits, zero, and a multiple of more than zero",
+    "set": {
+      "/definitions/Extra": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1,
+        "multipleOf": 0.5,
+        "exclusiveMaximum": true,
+        "exclusiveMinimum": true
+      },
+      "/definitions/More": {
+        "type": "array",
+        "items": {},
+        "minItems": 0,
+        "maxItems": 0
+      }
+    }
+  },
+  {
+    "why": "form data may be empty as well, and nobody has to say no",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/allowEmptyValue": true,
+      "/paths/~1parcels~1{id}/patch/parameters/0/allowEmptyValue": false
+    }
+  },
+  {
+    "why": "what JavaScript does not know is not judged",
+    "set": {
+      "/definitions/Extra": {
+        "type": "string",
+        "pattern": "\\A(?i)[a-z(+\\z"
+      },
+      "/definitions/More": {
+        "type": "string",
+        "pattern": "((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((("
+      }
+    }
+  },
+  {
+    "why": "no type is judged where there is none, or none that is known here",
+    "set": {
+      "/definitions/Extra": {
+        "default": 7,
+        "enum": [1, "a"]
+      },
+      "/definitions/File": {
+        "default": 7
+      }
+    }
+  },
+  {
+    "why": "an entry of the display names may leave out the value",
+    "set": {
+      "/paths/~1parcels/get/parameters/1/x-ms-enum-values": [
+        {
+          "displayName": "Open"
+        },
+        "done"
+      ]
+    }
   }
 ]
