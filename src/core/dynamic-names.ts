@@ -8,6 +8,8 @@ export interface Named {
   /** Required, or with a default: a value is always there. */
   given: boolean;
   required: boolean;
+  /** Has a default of its own. */
+  preset: boolean;
   internal: boolean;
 }
 
@@ -24,6 +26,7 @@ function described(node: ObjectNode, required: boolean, internal: boolean): Name
   const found = {
     given: required || node.members.has('default'),
     required,
+    preset: node.members.has('default'),
     internal: internal || isInternal(node),
   };
   return type === undefined ? found : { ...found, type };

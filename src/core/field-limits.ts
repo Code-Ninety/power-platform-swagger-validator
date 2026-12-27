@@ -1,6 +1,6 @@
 // Limits that contradict each other or cannot be.
 import type { JsonNode, ObjectNode } from './json.ts';
-import { isTrue, member, numberOf } from './nodes.ts';
+import { member, numberOf } from './nodes.ts';
 import type { Report } from './report.ts';
 import { quote } from './words.ts';
 
@@ -61,7 +61,8 @@ function checkExclusive(
   report: Report,
 ): void {
   const limit = bound.toLowerCase();
-  if (!isTrue(value) || node.members.has(limit)) return;
+  // The page speaks of the keyword being there, whatever its value.
+  if (node.members.has(limit)) return;
   report(
     `Exclusive${bound}Requires${bound}`,
     value,
