@@ -6,6 +6,7 @@ import { describe, expect, test } from 'vitest';
 import { answerLines } from '../src/mcp/lines.ts';
 import { createServer, type Tool } from '../src/mcp/server.ts';
 import { tools } from '../src/mcp/tools.ts';
+import { build } from './cases/build.ts';
 
 const CAPABILITIES = 'io.modelcontextprotocol/clientCapabilities';
 const broken: Tool = {
@@ -42,21 +43,36 @@ describe('revision 2026-07-28', () => {
     });
   });
 
-  test('calls a tool', () => {
-    const structuredContent = {
-      findings: [{ line: 1, column: 2, message: 'Blank at line end' }],
-    };
-    expect(call('check_text', { text: 'a ' })).toMatchObject({
-      result: { resultType: 'complete', isError: false, structuredContent },
+  test('checks a connector', () => {
+    const text = build({ set: { '/basePath': 'v1' } });
+    const findings = [{ rule: 'BasePathNotValid', level: 'error', pointer: '/basePath' }];
+    expect(call('check_connector', { text })).toMatchObject({
+      result: { isError: false, structuredContent: { valid: false, findings } },
     });
+    expect(call('check_connector', { text, ignore: ['BasePathNotValid'] })).toMatchObject({
+      result: { structuredContent: { valid: true, findings: [] } },
+    });
+  });
+
+  test('a warning does not make a connector invalid', () => {
+    const text = build({ remove: ['/parameters/ParcelId/x-ms-url-encoding'] });
+    expect(call('check_connector', { text })).toMatchObject({
+      result: { structuredContent: { valid: true, findings: [{ level: 'warning' }] } },
+    });
+  });
+
+  test('says in its description what is not checked', () => {
+    expect(tools[0]?.description).toContain('138 of the 174 rules');
   });
 
   test.each([
     [{}, '"text" must be a string'],
-    [{ text: 'a', more: 1 }, 'Unknown argument: more'],
-    [{ text: ' '.repeat(5_000_001) }, 'must not be longer'],
+    [{ text: '{}', more: 1 }, 'Unknown argument: more'],
+    [{ text: '{}', ignore: 'a' }, '"ignore" must be a list of strings'],
+    [{ text: '{}', ignore: ['a'] }, 'There is no rule "a".'],
+    [{ text: ' '.repeat(10_000_001) }, 'must not be longer'],
   ])('tells the model what is wrong with its arguments', (args, expected) => {
-    expect(call('check_text', args)).toMatchObject({
+    expect(call('check_connector', args)).toMatchObject({
       result: { isError: true, content: [{ text: expect.stringContaining(expected) }] },
     });
   });
@@ -68,7 +84,7 @@ describe('revision 2026-07-28', () => {
     ['unknown method', ask('ping'), -32601],
     ['unknown tool', call('nothing', {}), -32602],
     ['tool name that is no text', call({ toString: 1 }, {}), -32602],
-    ['arguments that are no object', call('check_text', []), -32602],
+    ['arguments that are no object', call('check_connector', []), -32602],
     ['params that are no object', server()({ id: 1, method: 'x', params: [] }), -32602],
     ['no method', server()({ id: 1 }), -32600],
     ['wrong id', server()({ id: null, method: 'ping' }), -32600],
@@ -153,9 +169,9 @@ describe('the official client', () => {
     await client.connect(new StdioClientTransport(command));
     try {
       expect(client.getNegotiatedProtocolVersion()).toBe(revision);
-      expect((await client.listTools()).tools.map(({ name }) => name)).toEqual(['check_text']);
-      const result = await client.callTool({ name: 'check_text', arguments: { text: 'a ' } });
-      expect(result.structuredContent).toMatchObject({ findings: [{ line: 1, column: 2 }] });
+      expect((await client.listTools()).tools.map(({ name }) => name)).toEqual(['check_connector']);
+      const result = await client.callTool({ name: 'check_connector', arguments: { text: '[]' } });
+      expect(result.structuredContent).toMatchObject({ findings: [{ rule: 'not-a-connector' }] });
     } finally {
       await client.close();
     }

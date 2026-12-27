@@ -4,16 +4,16 @@ body:
   - type: textarea
     id: input
     attributes:
-      label: Input
-      description: The smallest input that shows the problem. Remove anything private.
-      render: text
+      label: The part of apiDefinition.swagger.json that shows it
+      description: As small as possible. Remove hosts, keys and anything else that is private.
+      render: json
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
       label: What happened, and what you expected
-      description: If a specification says so, name the section.
+      description: If Microsoft's own validator said something else, copy its message.
     validations:
       required: true
   - type: input

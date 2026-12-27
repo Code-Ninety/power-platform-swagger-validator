@@ -1,0 +1,468 @@
+[
+  {
+    "why": "a deprecated operation may name its replacement",
+    "set": {
+      "/paths/~1parcels~1{id}/get/x-ms-api-annotation/replacement": {
+        "api": "parcels",
+        "operationId": "GetParcelV2"
+      },
+      "/paths/~1parcels~1{id}/get/deprecated": true
+    }
+  },
+  {
+    "why": "two active revisions of a family are allowed",
+    "set": {
+      "/paths/~1depots/get/x-ms-api-annotation": {
+        "family": "GetParcel",
+        "revision": 2,
+        "status": "Preview"
+      }
+    }
+  },
+  {
+    "why": "a schema may contain itself when the property is optional",
+    "set": {
+      "/definitions/NewParcel/properties/next": {
+        "$ref": "#/definitions/NewParcel"
+      }
+    }
+  },
+  {
+    "why": "a required list of itself can be empty, but an optional step ends the loop",
+    "set": {
+      "/definitions/A": {
+        "type": "object",
+        "required": ["b"],
+        "properties": {
+          "b": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "$ref": "#/definitions/A"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "extensions Microsoft added later are not judged",
+    "set": {
+      "/x-ms-openai-manifest": {
+        "a": 1
+      },
+      "/paths/~1parcels/get/x-ms-agentic-protocol": "mcp-streamable-1.0",
+      "/info/x-ms-keywords": ["a"]
+    }
+  },
+  {
+    "why": "an integer is a number, and 5.0 is an integer",
+    "set": {
+      "/definitions/Parcel/properties/weight/default": 5,
+      "/paths/~1parcels/get/parameters/2/default": 5.0
+    }
+  },
+  {
+    "why": "content of examples, defaults and enums is data",
+    "set": {
+      "/definitions/NewParcel/properties/depot": {
+        "type": "object",
+        "example": {
+          "$ref": "#/nowhere",
+          "type": "file",
+          "required": []
+        },
+        "default": {
+          "x-ms-notification-url": true,
+          "$ref": 1
+        }
+      }
+    }
+  },
+  {
+    "why": "properties may be called like keywords",
+    "set": {
+      "/definitions/NewParcel/properties/required": {
+        "type": "boolean"
+      },
+      "/definitions/NewParcel/properties/type": {
+        "type": "string"
+      },
+      "/definitions/NewParcel/properties/x-ms-dynamic-values": {
+        "type": "string"
+      },
+      "/definitions/NewParcel/properties/$ref": {
+        "type": "string"
+      },
+      "/definitions/NewParcel/properties/default": {
+        "type": "string"
+      }
+    }
+  },
+  {
+    "why": "names are escaped in references",
+    "set": {
+      "/definitions/a~1b~0c": {
+        "type": "object"
+      },
+      "/definitions/NewParcel/properties/depot/$ref": "#/definitions/a~1b~0c"
+    }
+  },
+  {
+    "why": "names may be those of built-in objects",
+    "set": {
+      "/definitions/constructor": {
+        "type": "object",
+        "properties": {
+          "__proto__": {
+            "type": "string"
+          },
+          "toString": {
+            "type": "string"
+          }
+        },
+        "required": ["toString"]
+      },
+      "/definitions/NewParcel/properties/depot/$ref": "#/definitions/constructor"
+    }
+  },
+  {
+    "why": "a required property may come from allOf",
+    "set": {
+      "/definitions/Extra": {
+        "allOf": [
+          {
+            "$ref": "#/definitions/Depot"
+          }
+        ],
+        "required": ["name", "id"]
+      }
+    }
+  },
+  {
+    "why": "a file can be the whole answer",
+    "set": {
+      "/paths/~1parcels/post/responses/201/schema": {
+        "type": "file"
+      }
+    }
+  },
+  {
+    "why": "a body can be one binary",
+    "set": {
+      "/paths/~1parcels/post/parameters/0/schema": {
+        "type": "string",
+        "format": "binary"
+      }
+    }
+  },
+  {
+    "why": "binary inside an answer is not input",
+    "set": {
+      "/definitions/Parcel/properties/photo": {
+        "type": "string",
+        "format": "binary"
+      }
+    }
+  },
+  {
+    "why": "host with a port, base path of one slash",
+    "set": {
+      "/host": "api.parcels.example:8443",
+      "/basePath": "/"
+    }
+  },
+  {
+    "why": "MIME types with parameters and suffixes",
+    "set": {
+      "/produces": [
+        "application/json",
+        "application/json;odata.metadata=minimal",
+        "application/vnd.api+json; charset=utf-8",
+        "*/*"
+      ]
+    }
+  },
+  {
+    "why": "the same path with another method is no duplicate",
+    "set": {
+      "/paths/~1parcels~1{number}": {
+        "put": {
+          "operationId": "Replace",
+          "responses": {
+            "200": {
+              "description": "Ok.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "parameters": [
+            {
+              "name": "number",
+              "in": "path",
+              "type": "string",
+              "required": true,
+              "x-ms-url-encoding": "single"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "why": "path-level and own parameters: the own one wins",
+    "set": {
+      "/paths/~1parcels~1{id}/get/parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "x-ms-url-encoding": "single",
+          "x-ms-summary": "Id"
+        }
+      ]
+    }
+  },
+  {
+    "why": "same name in another place is another parameter",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "top",
+        "in": "header",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "why": "patterns with .NET syntax that JavaScript does not know",
+    "set": {
+      "/definitions/NewParcel/properties/to/pattern": "(?i)^[a-z]+\\z"
+    }
+  },
+  {
+    "why": "a list from somewhere else than an operation",
+    "set": {
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values": {
+        "builtInOperation": "AadGraph.GetUsers"
+      }
+    }
+  },
+  {
+    "why": "a dynamic parameter that is not required may be left out",
+    "set": {
+      "/paths/~1depots/get/parameters": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  {
+    "why": "a required parameter with a default may be left out",
+    "set": {
+      "/paths/~1depots/get/parameters": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "default": "north"
+        }
+      ]
+    }
+  },
+  {
+    "why": "body properties named with a dot",
+    "set": {
+      "/paths/~1depots/get/parameters": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "/paths/~1hooks/post/parameters/0/schema/properties/config": {
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string"
+          },
+          "depot": {
+            "type": "string",
+            "x-ms-dynamic-values": {
+              "operationId": "ListDepots",
+              "parameters": {
+                "region": {
+                  "parameter": "config.zone"
+                }
+              },
+              "value-collection": "value",
+              "value-path": "id"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "an answer that is not described is not judged",
+    "set": {
+      "/paths/~1depots/get/responses/200/schema": {
+        "type": "object"
+      }
+    }
+  },
+  {
+    "why": "an answer with a dynamic schema is not judged",
+    "set": {
+      "/paths/~1depots/get/responses/200/schema": {
+        "type": "object",
+        "x-ms-dynamic-schema": {
+          "operationId": "GetFields",
+          "parameters": {
+            "kind": "a",
+            "version": 1
+          },
+          "value-path": "schema"
+        }
+      }
+    }
+  },
+  {
+    "why": "both old and new list, the new one with paths",
+    "set": {
+      "/paths/~1fields~1{kind}/get/responses/200/schema": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels~1{id}/patch/parameters/1": {
+        "name": "fields",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string",
+              "x-ms-dynamic-values": {
+                "operationId": "GetFields",
+                "parameters": {
+                  "kind": {
+                    "parameter": "kind"
+                  },
+                  "version": 2
+                },
+                "value-collection": "schema",
+                "value-path": "a"
+              },
+              "x-ms-dynamic-list": {
+                "operationId": "GetFields",
+                "itemsPath": "schema",
+                "itemValuePath": "a",
+                "parameters": {
+                  "kind": {
+                    "parameterReference": "fields/kind"
+                  },
+                  "version": {
+                    "value": 2
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "the hook parameter itself need not be required",
+    "set": {
+      "/paths/~1hooks/post/parameters/0/required": false
+    }
+  },
+  {
+    "why": "a parent that is internal is enough for the notification URL",
+    "set": {
+      "/paths/~1hooks/post/parameters/0/schema": {
+        "type": "object",
+        "required": ["config"],
+        "properties": {
+          "config": {
+            "type": "object",
+            "x-ms-visibility": "internal",
+            "required": ["url"],
+            "properties": {
+              "url": {
+                "type": "string",
+                "x-ms-notification-url": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "summary of 119 characters",
+    "set": {
+      "/paths/~1parcels/get/summary": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "why": "extension keys in every place",
+    "set": {
+      "/x-a": 1,
+      "/info/x-a": 1,
+      "/paths/x-a": 1,
+      "/paths/~1parcels/x-a": 1,
+      "/paths/~1parcels/get/x-a": 1,
+      "/paths/~1parcels/get/responses/x-a": 1,
+      "/paths/~1parcels/get/parameters/2/x-a": 1,
+      "/definitions/NewParcel/x-a": 1,
+      "/securityDefinitions/key/x-a": 1,
+      "/tags/0/x-a": 1
+    }
+  },
+  {
+    "why": "no security at all",
+    "remove": ["/security", "/securityDefinitions"],
+    "set": {
+      "/paths/~1labels/post/security": []
+    }
+  },
+  {
+    "why": "only what must be there",
+    "remove": [
+      "/host",
+      "/basePath",
+      "/schemes",
+      "/consumes",
+      "/produces",
+      "/tags",
+      "/x-ms-capabilities",
+      "/info/contact",
+      "/info/description",
+      "/info/x-ms-api-annotation"
+    ]
+  }
+]

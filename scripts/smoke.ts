@@ -23,16 +23,19 @@ try {
   // Library, and its types as a strict user sees them.
   writeFileSync(
     join(folder, 'use.ts'),
-    `import { check } from '${name}';\nconst line: number | undefined = check('a \\n')[0]?.line;\nif (line !== 1) throw new Error('wrong answer');\n`,
+    `import { check } from '${name}';\nconst rule: string | undefined = check('[]')[0]?.rule;\nif (rule !== 'not-a-connector') throw new Error('wrong answer');\n`,
   );
   const strict = ['--strict', '--module', 'nodenext', '--target', 'es2023', '--types', ''];
   execFileSync(process.execPath, [tsc, ...strict, 'use.ts'], { cwd: folder, stdio: 'inherit' });
   execFileSync(process.execPath, ['use.js'], { cwd: folder, stdio: 'inherit' });
 
   // Command: exit codes, output, standard input.
-  const [clean, dirty] = [command(['-'], 'a\n'), command(['-'], 'a \n')];
-  assert.deepEqual([clean.status, clean.stdout], [0, '']);
-  assert.deepEqual([dirty.status, dirty.stdout], [1, '-:1:2: Blank at line end\n']);
+  const right = readFileSync('test/cases/connector.json', 'utf8');
+  const [clean, dirty] = [command(['-'], right), command(['-'], right.replace('"/v1"', '"v1"'))];
+  assert.equal(clean.status, 0);
+  assert.match(clean.stdout, /^0 errors, 0 warnings in 1 file\./);
+  assert.equal(dirty.status, 1);
+  assert.match(dirty.stdout, /^-:\d+:3: error BasePathNotValid: /);
   assert.equal(command(['--version']).stdout, `${version}\n`);
   assert.equal(command(['no-such-file']).status, 2);
 

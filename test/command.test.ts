@@ -1,8 +1,18 @@
 import { describe, expect, test } from 'vitest';
 import { HELP, run } from '../src/command.ts';
+import { RULES } from '../src/index.ts';
 import { readText } from '../src/read.ts';
+import { build } from './cases/build.ts';
 
-const files: Record<string, string> = { 'clean.txt': 'a\n', 'dirty.txt': 'a \n' };
+const FINDING = /^wrong\.json:\d+:3: error BasePathNotValid: .*"v1".*\.$/;
+const FIX = /^ {2}fix: .*"\/v1".*\.$/;
+const SUMMARY = "138 of Microsoft's 174 rules are checked; --rules names the others.\n";
+const files: Record<string, string> = {
+  'clean.json': build(),
+  'wrong.json': build({ set: { '/basePath': 'v1' } }),
+  'warned.json': build({ remove: ['/parameters/ParcelId/x-ms-url-encoding'] }),
+};
+files['-'] = files['wrong.json'] ?? '';
 
 async function command(...args: string[]) {
   let [out, err, served] = ['', '', false];
@@ -27,19 +37,63 @@ async function command(...args: string[]) {
 }
 
 describe('command', () => {
-  test('answers 0 when nothing is found', async () => {
-    expect(await command('clean.txt')).toMatchObject({ code: 0, out: '', err: '' });
+  test('a right file', async () => {
+    expect(await command('clean.json')).toEqual({
+      code: 0,
+      out: `0 errors, 0 warnings in 1 file. ${SUMMARY}`,
+      err: '',
+      served: false,
+    });
   });
 
-  test('answers 1 and names the place', async () => {
-    const { code, out } = await command('clean.txt', 'dirty.txt');
-    expect([code, out]).toEqual([1, 'dirty.txt:1:2: Blank at line end\n']);
+  test('a wrong file: the place, the rule and the repair', async () => {
+    const { code, out } = await command('wrong.json');
+    const [finding, fix, summary] = out.split('\n');
+    expect(code).toBe(1);
+    expect(finding).toMatch(FINDING);
+    expect(fix).toMatch(FIX);
+    expect(`${summary}\n`).toBe(`1 error, 0 warnings in 1 file. ${SUMMARY}`);
+  });
+
+  test('a warning alone is no failure, unless --strict', async () => {
+    const { code, out } = await command('warned.json');
+    expect(code).toBe(0);
+    expect(out).toContain(': warning PathParameterMissingEncoding: ');
+    expect(out).toContain('0 errors, 1 warning in 1 file.');
+    expect((await command('--strict', 'warned.json')).code).toBe(1);
+    expect((await command('--strict', 'clean.json')).code).toBe(0);
+  });
+
+  test('several files, and standard input', async () => {
+    const { code, out } = await command('clean.json', 'warned.json', '-');
+    expect(code).toBe(1);
+    expect(out).toContain('\n-:');
+    expect(out).toContain('1 error, 1 warning in 3 files.');
+  });
+
+  test('leaves rules out', async () => {
+    const { code } = await command('--ignore', 'BasePathNotValid', '--ignore=TagRedefined', '-');
+    expect(code).toBe(0);
   });
 
   test('prints JSON', async () => {
-    const { code, out } = await command('--json', 'dirty.txt');
-    const findings = [{ line: 1, column: 2, message: 'Blank at line end' }];
-    expect([code, JSON.parse(out)]).toEqual([1, [{ path: 'dirty.txt', findings }]]);
+    const { code, out } = await command('--json', 'clean.json', 'wrong.json');
+    const finding = { rule: 'BasePathNotValid', level: 'error', pointer: '/basePath' };
+    expect(code).toBe(1);
+    expect(JSON.parse(out)).toMatchObject([
+      { path: 'clean.json', findings: [] },
+      { path: 'wrong.json', findings: [finding] },
+    ]);
+  });
+
+  test('lists every rule', async () => {
+    const { code, out } = await command('--rules');
+    const lines = out.trimEnd().split('\n');
+    expect(code).toBe(0);
+    expect(lines).toHaveLength(RULES.length);
+    expect(lines).toContain('error        BasePathNotValid');
+    expect(lines).toContain('warning      PathParameterMissingEncoding');
+    expect(lines).toContain('not checked  SchemaTooDeep: The page does not give the limit.');
   });
 
   test.each([
@@ -51,8 +105,9 @@ describe('command', () => {
 
   test.each([
     [[], 'Usage:'],
-    [['gone.txt'], 'power-platform-swagger-validator: No such file: gone.txt'],
+    [['gone.json'], 'power-platform-swagger-validator: No such file: gone.json'],
     [['--wrong'], "power-platform-swagger-validator: Unknown option '--wrong'"],
+    [['--ignore', 'Base', 'clean.json'], 'There is no rule "Base".'],
   ])('answers 2 for %j', async (args, expected) => {
     const { code, out, err } = await command(...args);
     expect([code, out]).toEqual([2, '']);
