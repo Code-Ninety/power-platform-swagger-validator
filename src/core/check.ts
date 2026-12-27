@@ -1,4 +1,8 @@
+import { readConnector } from './connector.ts';
+import { checkFields } from './fields.ts';
 import type { Finding } from './finding.ts';
+import { JsonError, type JsonFile, parseJson } from './json.ts';
+import { collector, finish, isRuleName, type Problem } from './problems.ts';
 import type { RuleGroup } from './report.ts';
 
 export interface CheckOptions {
@@ -12,9 +16,69 @@ export const MAX_LENGTH = 10_000_000;
 export const MAX_FINDINGS = 1000;
 
 /** The groups that are written, in the order of MODULES.md. */
-export const GROUPS: readonly RuleGroup[] = [];
+export const GROUPS: readonly RuleGroup[] = [checkFields];
 
 /** Checks the text of an `apiDefinition.swagger.json`. An empty list means that no checked rule is broken. */
-export function check(_text: string, _options: CheckOptions = {}): Finding[] {
-  throw new Error('Not written yet.');
+export function check(text: string, options: CheckOptions = {}): Finding[] {
+  if (text.length > MAX_LENGTH) {
+    throw new RangeError(`The text is longer than ${MAX_LENGTH} characters.`);
+  }
+  const ignored = new Set(options.ignore);
+  for (const name of ignored) {
+    if (!isRuleName(name)) throw new RangeError(`There is no rule "${name}".`);
+  }
+  const problems = problemsOf(text).filter(({ rule }) => !ignored.has(rule));
+  return finish(text, problems, MAX_FINDINGS);
+}
+
+const KNOWN_KEYS = ['swagger', 'openapi', 'info', 'paths'];
+
+function problemsOf(text: string): Problem[] {
+  let file: JsonFile;
+  try {
+    file = parseJson(text);
+  } catch (error) {
+    if (error instanceof JsonError) return [unread(error)];
+    throw error;
+  }
+  const { root, repeated } = file;
+  const { problems, report } = collector();
+  if (root.kind !== 'object' || !KNOWN_KEYS.some((key) => root.members.has(key))) {
+    report(
+      'not-a-connector',
+      root,
+      'This is not the definition of a connector.',
+      'Choose the file "apiDefinition.swagger.json".',
+    );
+    return [...problems.values()];
+  }
+  const openapi = root.members.get('openapi');
+  if (openapi !== undefined && !root.members.has('swagger')) {
+    report(
+      'SpecificationVersionIncorrect',
+      openapi,
+      'The file is OpenAPI 3, but connectors take only OpenAPI 2.0.',
+      'Convert the definition to OpenAPI 2.0, with "swagger": "2.0".',
+    );
+    return [...problems.values()];
+  }
+  for (const node of repeated) {
+    report(
+      'duplicate-key',
+      node,
+      'A key stands twice in one object; only the last one counts.',
+      'Remove one of the two.',
+    );
+  }
+  const connector = readConnector(root);
+  for (const group of GROUPS) group(connector, report);
+  return [...problems.values()];
+}
+
+function unread({ rule, message, offset }: JsonError): Problem {
+  const fix =
+    rule === 'too-deep'
+      ? 'Move repeated parts into "definitions" and point to them with "$ref".'
+      : 'Correct the text at this place; comments and trailing commas are not allowed.';
+  return { rule, message, fix, offset };
 }
