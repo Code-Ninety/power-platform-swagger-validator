@@ -19,11 +19,13 @@ export function innerSchemas(schema: ObjectNode): { node: JsonNode; whole: boole
   return found;
 }
 
-export function reachedFrom(follow: Follow, start: JsonNode | undefined): Reached[] {
+/** Every schema reached from any of the starts; a schema is taken once as a whole and once as a part. */
+export function reachedFrom(follow: Follow, starts: readonly (JsonNode | undefined)[]): Reached[] {
   const found: Reached[] = [];
   const whole = new Set<ObjectNode>();
   const part = new Set<ObjectNode>();
-  const open: { node: JsonNode | undefined; top: boolean }[] = [{ node: start, top: true }];
+  // Backwards, so that they are taken in the order of the file.
+  const open = starts.map((node) => ({ node, top: true })).reverse();
   for (let next = open.pop(); next !== undefined; next = open.pop()) {
     const { top } = next;
     const schema = follow(next.node, 'definitions');
@@ -31,7 +33,6 @@ export function reachedFrom(follow: Follow, start: JsonNode | undefined): Reache
     if (schema === undefined || seen.has(schema)) continue;
     seen.add(schema);
     found.push({ schema, top });
-    // Backwards, so that they are taken in the order of the file.
     for (const inner of innerSchemas(schema).reverse()) {
       open.push({ node: inner.node, top: top && inner.whole });
     }
