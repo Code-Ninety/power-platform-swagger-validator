@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { HELP, run } from '../src/command.ts';
 import { MAX_LENGTH, RULES } from '../src/index.ts';
@@ -13,6 +14,7 @@ const files: Record<string, string> = {
   'wrong.json': build({ set: { '/basePath': 'v1' } }),
   'warned.json': build({ remove: ['/parameters/ParcelId/x-ms-url-encoding'] }),
 };
+files['apiDefinition.swagger.json'] = readFileSync('examples/apiDefinition.swagger.json', 'utf8');
 files['-'] = files['wrong.json'] ?? '';
 files['a\n::error::b\u001b[2J.json'] = files['-'];
 files['long.json'] = ' '.repeat(MAX_LENGTH + 1);
@@ -26,6 +28,7 @@ async function command(...args: string[]) {
       if (text === undefined) throw new Error('No such file');
       return text;
     },
+    page: () => '<!doctype html>the page\n',
     out: (text) => {
       out += text;
     },
@@ -56,6 +59,12 @@ describe('command', () => {
     expect(finding).toMatch(FINDING);
     expect(fix).toMatch(FIX);
     expect(`${summary}\n`).toBe(`1 error, 0 warnings in 1 file. ${SUMMARY}`);
+  });
+
+  test('the example on the first page has the output printed there', async () => {
+    const { out } = await command('apiDefinition.swagger.json');
+    const page = readFileSync('README.md', 'utf8').replaceAll('\r\n', '\n');
+    expect(page).toContain(`\`\`\`text\n${out}\`\`\``);
   });
 
   test('a warning alone is no failure, unless --strict', async () => {
@@ -128,6 +137,14 @@ describe('command', () => {
   test('a file name cannot add lines to the output', async () => {
     const { out } = await command('a\n::error::b\u001b[2J.json');
     expect(out.split('\n')[0]).toMatch(ODD_NAME);
+  });
+
+  test('--page writes the browser page, and nothing beside it', async () => {
+    const page = { code: 0, out: '<!doctype html>the page\n', err: '', served: false };
+    expect(await command('--page')).toEqual(page);
+    const { code, out, err } = await command('--page', 'clean.json');
+    expect([code, out]).toEqual([2, '']);
+    expect(err).toContain('--page stands alone.');
   });
 
   test('starts the server', async () => {

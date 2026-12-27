@@ -43,7 +43,6 @@ Where only the place differs, SPEC.md decides: `"required": false` is reported a
 - 319 changed places of the code survive the mutation run (see below). Most are guards that the type checker asks for or shortcuts that save time only. The set limit was 100 and is now 90.
 - The whole mutation run has not been made in one go, only file by file. CI has a job of its own for it, which has never run.
 - Linux, Windows and Node 22 and 26 have not been tried; CI covers them. The workflow files were not checked with actionlint or zizmor, which are not installed here; CI runs its workflow check.
-- A README is still missing. It belongs to the next step.
 - With several files, one that cannot be read ends the run with code 2, and the findings of the others are not printed.
 
 ## Numbers
@@ -53,7 +52,7 @@ Where only the place differs, SPEC.md decides: `"required": false` is reported a
 | `npm run check` | passes: linter, types, 639 tests, coverage, build, size, installed package, page |
 | `npm run coverage` | lines 99.81, branches 97.86, functions 99.71, statements 99.54 per cent |
 | `npx stryker run --mutate src/core/<file>.ts`, 38 files of `src/core` (not the lists `rules.ts` and `shapes.ts`, nor the two files of types) | 4,162 changes, 3,843 noticed, 92.3 per cent |
-| `npm run size` | package 49,936 bytes, unpacked 184,182, page 24,371 gzipped, no runtime dependencies |
+| `npm run size` | package 49,936 bytes, unpacked 184,182 (76,837 and 270,799 since the page is in it), page 24,371 gzipped, no runtime dependencies |
 | `npm run published` | 1,219 connectors as expected, 17 not strict JSON in UTF-8, 198 with an error, slowest 53 ms |
 | `npm run names` | 174 rules on the page, 174 here; 138 checked |
 | `npm audit`, `npm audit signatures` | 0 known holes, 254 signatures verified |
