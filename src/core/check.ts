@@ -1,36 +1,20 @@
-/** One thing found in the text. Lines and columns start at 1; columns count UTF-16 units. */
-export interface Finding {
-  line: number;
-  column: number;
-  message: string;
+import type { Finding } from './finding.ts';
+import type { RuleGroup } from './report.ts';
+
+export interface CheckOptions {
+  /** Names of rules to leave out. */
+  ignore?: readonly string[];
 }
 
-/** The longest text that is read, in UTF-16 units. */
-export const MAX_LENGTH = 5_000_000;
+/** The longest text that is read, in UTF-16 units. The longest published connector has 2.3 million. */
+export const MAX_LENGTH = 10_000_000;
+/** The first thousand findings are returned. The published connector with the most has 463. */
+export const MAX_FINDINGS = 1000;
 
-/** Finds blanks at the end of lines. */
-export function check(text: string): Finding[] {
-  if (text.length > MAX_LENGTH) {
-    throw new RangeError(`The text is longer than ${MAX_LENGTH} characters.`);
-  }
-  const findings: Finding[] = [];
-  let line = 1;
-  let column = 1;
-  let blanksFrom = 0;
-  for (const unit of `${text}\n`) {
-    if (unit === '\n') {
-      if (blanksFrom > 0) findings.push({ line, column: blanksFrom, message: 'Blank at line end' });
-      line += 1;
-      column = 1;
-      blanksFrom = 0;
-      continue;
-    }
-    if (unit === ' ' || unit === '\t') {
-      if (blanksFrom === 0) blanksFrom = column;
-    } else if (unit !== '\r') {
-      blanksFrom = 0;
-    }
-    column += unit.length;
-  }
-  return findings;
+/** The groups that are written, in the order of MODULES.md. */
+export const GROUPS: readonly RuleGroup[] = [];
+
+/** Checks the text of an `apiDefinition.swagger.json`. An empty list means that no checked rule is broken. */
+export function check(_text: string, _options: CheckOptions = {}): Finding[] {
+  throw new Error('Not written yet.');
 }

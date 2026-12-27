@@ -16,6 +16,7 @@
         "useLiteralKeys": "off"
       },
       "correctness": { "noUnusedImports": "error", "noUnusedVariables": "error" },
+      "nursery": { "noFloatingPromises": "error" },
       "performance": { "noBarrelFile": "off", "useTopLevelRegex": "error" },
       "style": {
         "noNonNullAssertion": "error",

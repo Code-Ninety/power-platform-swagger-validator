@@ -1,0 +1,1693 @@
+[
+  {
+    "rule": "ApiAnnotationExtensionReplacementInfoForNonDeprecatedOperations",
+    "set": {
+      "/paths/~1parcels~1{id}/get/x-ms-api-annotation/replacement": {
+        "api": "parcels",
+        "operationId": "GetParcelV2"
+      }
+    },
+    "at": ["/paths/~1parcels~1{id}/get/x-ms-api-annotation/replacement"]
+  },
+  {
+    "rule": "ApiAnnotationExtensionReplacementInfoMissingApiProperty",
+    "set": {
+      "/paths/~1parcels~1{id}/get/x-ms-api-annotation/replacement": {
+        "operationId": "X"
+      },
+      "/paths/~1parcels~1{id}/get/deprecated": true
+    },
+    "at": ["/paths/~1parcels~1{id}/get/x-ms-api-annotation/replacement"]
+  },
+  {
+    "rule": "ApiAnnotationExtensionReplacementInfoMissingOperationIdProperty",
+    "set": {
+      "/paths/~1parcels~1{id}/get/x-ms-api-annotation/replacement": {
+        "api": "parcels"
+      },
+      "/paths/~1parcels~1{id}/get/deprecated": true
+    },
+    "at": ["/paths/~1parcels~1{id}/get/x-ms-api-annotation/replacement"]
+  },
+  {
+    "rule": "ArrayDuplicateValue",
+    "set": {
+      "/produces": ["application/json", "application/json"]
+    },
+    "at": ["/produces/1"]
+  },
+  {
+    "rule": "ArrayDuplicateValue",
+    "set": {
+      "/paths/~1parcels/get/parameters/1/enum": ["open", "done", "open"]
+    },
+    "at": ["/paths/~1parcels/get/parameters/1/enum/2"]
+  },
+  {
+    "rule": "ArrayDuplicateValue",
+    "set": {
+      "/definitions/NewParcel/required": ["to", "to"]
+    },
+    "at": ["/definitions/NewParcel/required/1"]
+  },
+  {
+    "rule": "ArrayDuplicateValue",
+    "set": {
+      "/security": [
+        {
+          "login": ["read"]
+        },
+        {
+          "login": ["read"]
+        }
+      ]
+    },
+    "at": ["/security/1"]
+  },
+  {
+    "rule": "BodyOrFormDataParameterInFetchOperationNotAllowed",
+    "set": {
+      "/paths/~1depots/get/parameters": [
+        {
+          "name": "q",
+          "in": "body",
+          "schema": {
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "at": ["/paths/~1depots/get/parameters/0"]
+  },
+  {
+    "rule": "ConnectionIdParameterNotAllowed",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/name": "connectionId"
+    },
+    "at": ["/paths/~1parcels/get/parameters/2/name"]
+  },
+  {
+    "rule": "DuplicateEnumValuesInExtension",
+    "set": {
+      "/paths/~1parcels/get/parameters/1/x-ms-enum-values/2": {
+        "value": "open",
+        "displayName": "Again"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/1/x-ms-enum-values/2/value"]
+  },
+  {
+    "rule": "DuplicateOperationPath",
+    "set": {
+      "/paths/~1parcels~1{number}": {
+        "get": {
+          "operationId": "GetByNumber",
+          "responses": {
+            "200": {
+              "description": "Ok.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "parameters": [
+            {
+              "name": "number",
+              "in": "path",
+              "type": "string",
+              "required": true,
+              "x-ms-url-encoding": "single"
+            }
+          ]
+        }
+      }
+    },
+    "at": ["/paths/~1parcels~1{number}/get"]
+  },
+  {
+    "rule": "DynamicExtensionDefinitionNotAllowedInParameter",
+    "set": {
+      "/paths/~1parcels/post/parameters/0/x-ms-dynamic-schema": {
+        "operationId": "GetFields",
+        "parameters": {}
+      }
+    },
+    "at": ["/paths/~1parcels/post/parameters/0/x-ms-dynamic-schema"]
+  },
+  {
+    "rule": "DynamicListExtensionRequiredForAmbiguousReferences",
+    "set": {
+      "/paths/~1fields~1{kind}/get/responses/200/schema": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels~1{id}/patch/parameters/1": {
+        "name": "fields",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string",
+              "x-ms-dynamic-values": {
+                "operationId": "GetFields",
+                "parameters": {
+                  "kind": {
+                    "parameter": "kind"
+                  },
+                  "version": 2
+                },
+                "value-collection": "schema",
+                "value-path": "a"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels~1{id}/patch/parameters/1/schema/properties/model/x-ms-dynamic-values"]
+  },
+  {
+    "rule": "DynamicListExtensionRequiredForNonParameterReferences",
+    "set": {
+      "/paths/~1fields~1{kind}/get/responses/200/schema": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels~1{id}/patch/parameters/1": {
+        "name": "fields",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sort": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string",
+              "x-ms-dynamic-values": {
+                "operationId": "GetFields",
+                "parameters": {
+                  "kind": {
+                    "parameter": "sort"
+                  },
+                  "version": 2
+                },
+                "value-collection": "schema",
+                "value-path": "a"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels~1{id}/patch/parameters/1/schema/properties/model/x-ms-dynamic-values"]
+  },
+  {
+    "rule": "DynamicPropertiesExtensionRequiredForAmbiguousReferences",
+    "set": {
+      "/paths/~1parcels~1{id}/patch/parameters/1": {
+        "name": "fields",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "model": {
+              "type": "object",
+              "x-ms-dynamic-schema": {
+                "operationId": "GetFields",
+                "parameters": {
+                  "kind": {
+                    "parameter": "kind"
+                  },
+                  "version": 2
+                },
+                "value-path": "schema"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels~1{id}/patch/parameters/1/schema/properties/model/x-ms-dynamic-schema"]
+  },
+  {
+    "rule": "DynamicPropertiesExtensionRequiredForNonParameterReferences",
+    "set": {
+      "/paths/~1parcels~1{id}/patch/parameters/1": {
+        "name": "fields",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sort": {
+              "type": "string"
+            },
+            "model": {
+              "type": "object",
+              "x-ms-dynamic-schema": {
+                "operationId": "GetFields",
+                "parameters": {
+                  "kind": {
+                    "parameter": "sort"
+                  },
+                  "version": 2
+                },
+                "value-path": "schema"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels~1{id}/patch/parameters/1/schema/properties/model/x-ms-dynamic-schema"]
+  },
+  {
+    "rule": "DynamicPropertiesExtensionRequiredForPropertiesValuePath",
+    "remove": ["/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-properties"],
+    "at": ["/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-schema/value-path"]
+  },
+  {
+    "rule": "DynamicPropertiesItemValuePathMismatch",
+    "set": {
+      "/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-properties/itemValuePath": "schema/properties"
+    },
+    "at": ["/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-properties"]
+  },
+  {
+    "rule": "InvalidEnumValue",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/enum": [10, "20"]
+    },
+    "at": ["/paths/~1parcels/get/parameters/2/enum/1"]
+  },
+  {
+    "rule": "InvalidEnumValue",
+    "set": {
+      "/definitions/Parcel/properties/lost": {
+        "type": "boolean",
+        "enum": ["true", false]
+      }
+    },
+    "at": ["/definitions/Parcel/properties/lost/enum/0"]
+  },
+  {
+    "rule": "InvalidEnumValuesExtensionValue",
+    "set": {
+      "/paths/~1parcels/get/parameters/1/x-ms-enum-values/1/value": "delivered"
+    },
+    "at": ["/paths/~1parcels/get/parameters/1/x-ms-enum-values/1/value"]
+  },
+  {
+    "rule": "InvalidFormDataParameterName",
+    "set": {
+      "/paths/~1labels/post/parameters/1/name": "größe"
+    },
+    "at": ["/paths/~1labels/post/parameters/1/name"]
+  },
+  {
+    "rule": "InvalidNextLinkNameValue",
+    "set": {
+      "/paths/~1parcels/get/x-ms-pageable": {
+        "nextLinkName": "nextlink"
+      }
+    },
+    "at": ["/paths/~1parcels/get/x-ms-pageable/nextLinkName"]
+  },
+  {
+    "rule": "InvokedOperationShouldProduceArray",
+    "remove": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/value-collection"],
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values"]
+  },
+  {
+    "rule": "InvokedOperationShouldProduceArray",
+    "set": {
+      "/paths/~1depots/get/responses/200/schema/properties/value": {
+        "$ref": "#/definitions/Depot"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/value-collection"]
+  },
+  {
+    "rule": "InvokedOperationShouldProduceProperty",
+    "set": {
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/value-title": "title"
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/value-title"]
+  },
+  {
+    "rule": "InvokedOperationShouldProduceProperty",
+    "set": {
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/value-collection": "depots"
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/value-collection"]
+  },
+  {
+    "rule": "NotificationExtensionNotSupportedInWebhookOperation",
+    "set": {
+      "/paths/~1hooks/post/x-ms-notification": {
+        "operationId": "OnParcelMoved"
+      }
+    },
+    "at": ["/paths/~1hooks/post/x-ms-notification"]
+  },
+  {
+    "rule": "NotificationExtensionSupportedForTriggerOnly",
+    "set": {
+      "/paths/~1parcels/get/x-ms-notification": {
+        "operationId": "OnParcelMoved"
+      }
+    },
+    "at": ["/paths/~1parcels/get/x-ms-notification"]
+  },
+  {
+    "rule": "NotificationOperationMustBeWebhook",
+    "set": {
+      "/paths/~1parcels/get/x-ms-trigger": "batch",
+      "/paths/~1parcels/get/x-ms-notification": {
+        "operationId": "GetParcel"
+      }
+    },
+    "at": ["/paths/~1parcels/get/x-ms-notification/operationId"]
+  },
+  {
+    "rule": "OperationFamilyHasDuplicateRevisions",
+    "set": {
+      "/paths/~1parcels/get/x-ms-api-annotation": {
+        "family": "GetParcel",
+        "revision": 1
+      }
+    },
+    "at": ["/paths/~1parcels~1{id}/get/x-ms-api-annotation/revision"]
+  },
+  {
+    "rule": "OperationFamilyHasManyActiveOperations",
+    "set": {
+      "/paths/~1parcels/post/x-ms-api-annotation": {
+        "family": "GetParcel",
+        "revision": 2
+      },
+      "/paths/~1depots/get/x-ms-api-annotation": {
+        "family": "GetParcel",
+        "revision": 3
+      }
+    },
+    "at": ["/paths/~1depots/get/x-ms-api-annotation"]
+  },
+  {
+    "rule": "OperationFamilyHasManyActiveProductionOperations",
+    "set": {
+      "/paths/~1parcels/get/x-ms-api-annotation": {
+        "family": "GetParcel",
+        "revision": 2,
+        "status": "Production"
+      }
+    },
+    "at": ["/paths/~1parcels~1{id}/get/x-ms-api-annotation"]
+  },
+  {
+    "rule": "OperationFamilyHasManyEmptyRevisions",
+    "set": {
+      "/paths/~1parcels/post/x-ms-api-annotation": {
+        "family": "Other"
+      },
+      "/paths/~1depots/get/x-ms-api-annotation": {
+        "family": "Other"
+      }
+    },
+    "at": ["/paths/~1depots/get/x-ms-api-annotation"],
+    "also": [
+      ["OperationRevisionEmpty", "/paths/~1parcels/post/x-ms-api-annotation"],
+      ["OperationRevisionEmpty", "/paths/~1depots/get/x-ms-api-annotation"]
+    ]
+  },
+  {
+    "rule": "OperationHasManyResponsesWithSchema",
+    "set": {
+      "/paths/~1parcels~1{id}/get/responses/404": {
+        "description": "None.",
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    "at": ["/paths/~1parcels~1{id}/get"]
+  },
+  {
+    "rule": "OperationIdNotFound",
+    "set": {
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/operationId": "ListDepot"
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/operationId"]
+  },
+  {
+    "rule": "OperationIdNotFound",
+    "set": {
+      "/x-ms-capabilities/testConnection/operationId": "listDepots"
+    },
+    "at": ["/x-ms-capabilities/testConnection/operationId"]
+  },
+  {
+    "rule": "OperationIdNotFound",
+    "set": {
+      "/paths/~1hooks/post/x-ms-operation-context": {
+        "simulate": {
+          "operationId": "Newest",
+          "parameters": {}
+        }
+      }
+    },
+    "at": ["/paths/~1hooks/post/x-ms-operation-context/simulate/operationId"]
+  },
+  {
+    "rule": "OperationIdNotUnique",
+    "set": {
+      "/paths/~1parcels/post/operationId": "ListParcels"
+    },
+    "at": ["/paths/~1parcels/post/operationId"]
+  },
+  {
+    "rule": "OperationIdRequired",
+    "remove": ["/paths/~1labels/post/operationId"],
+    "at": ["/paths/~1labels/post"]
+  },
+  {
+    "rule": "OperationMissingPathParameter",
+    "set": {
+      "/paths/~1hooks~1{hook}/delete/parameters": []
+    },
+    "at": ["/paths/~1hooks~1{hook}/delete"]
+  },
+  {
+    "rule": "OperationMissingRequiredProperty",
+    "remove": [
+      "/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-schema/parameters/version"
+    ],
+    "at": ["/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-schema"]
+  },
+  {
+    "rule": "OperationMustHaveNotificationContentExtension",
+    "remove": ["/paths/~1hooks/x-ms-notification-content"],
+    "at": ["/paths/~1hooks/post"],
+    "also": [["SchemaDefinitionSetIncorrectly", "/paths/~1hooks/post"]]
+  },
+  {
+    "rule": "OperationMustHaveResponse",
+    "set": {
+      "/paths/~1hooks~1{hook}/delete/responses": {}
+    },
+    "at": ["/paths/~1hooks~1{hook}/delete"]
+  },
+  {
+    "rule": "OperationParameterNameNotFound",
+    "set": {
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/parameters": {
+        "region": "north"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/parameters/region"]
+  },
+  {
+    "rule": "OperationParameterNameNotFound",
+    "set": {
+      "/paths/~1depots/get/parameters": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/parameters": {
+        "region": {
+          "parameter": "zone"
+        }
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/parameters/region"]
+  },
+  {
+    "rule": "OperationParameterRequiredMismatch",
+    "set": {
+      "/paths/~1parcels~1{id}/patch/parameters/0/required": false
+    },
+    "at": [
+      "/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-properties/parameters/kind",
+      "/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-schema/parameters/kind"
+    ]
+  },
+  {
+    "rule": "OperationParametersContainDuplicateParameter",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "top",
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/3"]
+  },
+  {
+    "rule": "OperationParametersContainMultipleBodyParameters",
+    "set": {
+      "/paths/~1parcels/post/parameters/1": {
+        "name": "more",
+        "in": "body",
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    "at": ["/paths/~1parcels/post/parameters/1"]
+  },
+  {
+    "rule": "OperationParameterStaticTypeMismatch",
+    "set": {
+      "/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-schema/parameters/version": "2"
+    },
+    "at": [
+      "/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-schema/parameters/version"
+    ]
+  },
+  {
+    "rule": "OperationParameterTypeMismatch",
+    "set": {
+      "/paths/~1parcels~1{id}/patch/parameters/0/type": "integer"
+    },
+    "at": [
+      "/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-properties/parameters/kind",
+      "/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-schema/parameters/kind"
+    ]
+  },
+  {
+    "rule": "OperationPathContainsUnsupportedCharacters",
+    "set": {
+      "/paths/~1files~1*": {
+        "get": {
+          "operationId": "AnyFile",
+          "responses": {
+            "200": {
+              "description": "Ok.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1files~1*"]
+  },
+  {
+    "rule": "OperationPathMayNotContainQueryOrFragment",
+    "set": {
+      "/paths/~1find?exact=true": {
+        "get": {
+          "operationId": "Find",
+          "responses": {
+            "200": {
+              "description": "Ok.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1find?exact=true"]
+  },
+  {
+    "rule": "OperationPathMustStartWithSlash",
+    "set": {
+      "/paths/stock": {
+        "get": {
+          "operationId": "Stock",
+          "responses": {
+            "200": {
+              "description": "Ok.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/stock"]
+  },
+  {
+    "rule": "OperationPathTemplateNotValid",
+    "set": {
+      "/paths/~1stock~1{id": {
+        "get": {
+          "operationId": "Stock",
+          "responses": {
+            "200": {
+              "description": "Ok.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1stock~1{id"]
+  },
+  {
+    "rule": "OperationPathTemplateNotValid",
+    "set": {
+      "/paths/~1stock~1id}": {
+        "get": {
+          "operationId": "Stock",
+          "responses": {
+            "200": {
+              "description": "Ok.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1stock~1id}"]
+  },
+  {
+    "rule": "OperationPathVariablesContainDefaults",
+    "set": {
+      "/paths/~1stock~1{unit=kg}": {
+        "get": {
+          "operationId": "Stock",
+          "responses": {
+            "200": {
+              "description": "Ok.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "parameters": [
+            {
+              "name": "unit",
+              "in": "path",
+              "type": "string",
+              "required": true,
+              "x-ms-url-encoding": "single"
+            }
+          ]
+        }
+      }
+    },
+    "at": ["/paths/~1stock~1{unit=kg}"]
+  },
+  {
+    "rule": "OperationRevisionEmpty",
+    "set": {
+      "/paths/~1parcels/get/x-ms-api-annotation": {
+        "family": "ListParcels"
+      }
+    },
+    "at": ["/paths/~1parcels/get/x-ms-api-annotation"]
+  },
+  {
+    "rule": "OperationShouldHaveSuccessfulResponse",
+    "set": {
+      "/paths/~1hooks/post/responses": {
+        "default": {
+          "description": "Any."
+        }
+      }
+    },
+    "at": ["/paths/~1hooks/post"]
+  },
+  {
+    "rule": "OperationStatusAheadOfConnector",
+    "set": {
+      "/info/x-ms-api-annotation/status": "Preview"
+    },
+    "at": ["/paths/~1parcels~1{id}/get/x-ms-api-annotation/status"]
+  },
+  {
+    "rule": "OperationSummaryTooLong",
+    "set": {
+      "/paths/~1parcels/get/summary": "List aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "at": ["/paths/~1parcels/get/summary"]
+  },
+  {
+    "rule": "PartialDuplicateOperationPath",
+    "set": {
+      "/paths/~1parcels~1lost": {
+        "get": {
+          "operationId": "Lost",
+          "responses": {
+            "200": {
+              "description": "Ok.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels~1lost/get"]
+  },
+  {
+    "rule": "PathParameterMustBeRequired",
+    "remove": ["/paths/~1hooks~1{hook}/delete/parameters/0/required"],
+    "at": ["/paths/~1hooks~1{hook}/delete/parameters/0"]
+  },
+  {
+    "rule": "PathParameterNotDefinedInTemplate",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "page",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "x-ms-url-encoding": "single"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/3"]
+  },
+  {
+    "rule": "PathParametersContainDuplicateParameter",
+    "set": {
+      "/paths/~1parcels~1{id}/parameters/1": {
+        "name": "id",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "x-ms-url-encoding": "single"
+      }
+    },
+    "at": ["/paths/~1parcels~1{id}/parameters/1"]
+  },
+  {
+    "rule": "PathParametersContainMultipleBodyParameters",
+    "set": {
+      "/paths/~1notes": {
+        "parameters": [
+          {
+            "name": "a",
+            "in": "body",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "b",
+            "in": "body",
+            "schema": {
+              "type": "object"
+            }
+          }
+        ]
+      }
+    },
+    "at": ["/paths/~1notes/parameters/1"]
+  },
+  {
+    "rule": "PathRedefined",
+    "set": {
+      "/paths/~1Parcels": {
+        "delete": {
+          "operationId": "RemoveAll",
+          "responses": {
+            "200": {
+              "description": "Ok.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1Parcels"]
+  },
+  {
+    "rule": "SelectedItemValuePathNotAllowedInThisPosition",
+    "set": {
+      "/paths/~1depots/get/parameters": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "/definitions/Parcel/properties/id/x-ms-dynamic-tree": {
+        "open": {
+          "operationId": "ListDepots",
+          "itemsPath": "value",
+          "itemValuePath": "id",
+          "parameters": {
+            "region": {
+              "selectedItemValuePath": "id"
+            }
+          }
+        },
+        "browse": {
+          "operationId": "ListDepots",
+          "itemsPath": "value",
+          "itemValuePath": "id",
+          "parameters": {
+            "region": {
+              "selectedItemValuePath": "id"
+            }
+          }
+        }
+      }
+    },
+    "at": [
+      "/definitions/Parcel/properties/id/x-ms-dynamic-tree/open/parameters/region/selectedItemValuePath"
+    ]
+  },
+  {
+    "rule": "StringBinaryNotSupportedForFormUrlEncoded",
+    "set": {
+      "/paths/~1labels/post/consumes": ["application/x-www-form-urlencoded"],
+      "/paths/~1labels/post/parameters": [
+        {
+          "name": "a",
+          "in": "formData",
+          "type": "string"
+        },
+        {
+          "name": "b",
+          "in": "formData",
+          "type": "string",
+          "format": "binary"
+        }
+      ]
+    },
+    "at": ["/paths/~1labels/post/parameters/1"]
+  },
+  {
+    "rule": "WebhookOperationsMissingNotificationUrlProperty",
+    "remove": ["/paths/~1hooks/post/parameters/0/schema/properties/target/x-ms-notification-url"],
+    "at": ["/paths/~1hooks/post"]
+  },
+  {
+    "rule": "ArrayHasNoItems",
+    "remove": ["/definitions/NewParcel/properties/tags/items"],
+    "at": ["/definitions/NewParcel/properties/tags"]
+  },
+  {
+    "rule": "ArrayHasNoItems",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "ids",
+        "in": "query",
+        "type": "array"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/3"]
+  },
+  {
+    "rule": "RequiredPropertyArrayEmpty",
+    "set": {
+      "/definitions/Parcel/required": []
+    },
+    "at": ["/definitions/Parcel/required"]
+  },
+  {
+    "rule": "SchemesArrayEmpty",
+    "set": {
+      "/schemes": []
+    },
+    "at": ["/schemes"]
+  },
+  {
+    "rule": "PathItemRefNotSuppored",
+    "set": {
+      "/paths/~1more": {
+        "$ref": "#/paths/~1depots"
+      }
+    },
+    "at": ["/paths/~1more/$ref"]
+  },
+  {
+    "rule": "FileParameterMustBeInFormData",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "f",
+        "in": "query",
+        "type": "file"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/3/type"]
+  },
+  {
+    "rule": "ParameterListContainsFormDataAndBody",
+    "set": {
+      "/paths/~1parcels/post/parameters/1": {
+        "name": "note",
+        "in": "formData",
+        "type": "string"
+      }
+    },
+    "at": ["/paths/~1parcels/post"]
+  },
+  {
+    "rule": "ParameterReferenceNotFound",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": {
+        "$ref": "#/parameters/Page"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/3/$ref"]
+  },
+  {
+    "rule": "ParameterReferenceNotValid",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": {
+        "$ref": "#/definitions/Depot"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/3/$ref"]
+  },
+  {
+    "rule": "ParameterRefLoopNotAllowed",
+    "set": {
+      "/parameters/Same": {
+        "$ref": "#/parameters/ParcelId"
+      }
+    },
+    "at": ["/parameters/Same/$ref"]
+  },
+  {
+    "rule": "PathParameterMissingEncoding",
+    "remove": ["/paths/~1hooks~1{hook}/delete/parameters/0/x-ms-url-encoding"],
+    "at": ["/paths/~1hooks~1{hook}/delete/parameters/0"]
+  },
+  {
+    "rule": "QueryParameterEncodingNotSupported",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/x-ms-url-encoding": "double"
+    },
+    "at": ["/paths/~1parcels/get/parameters/2/x-ms-url-encoding"]
+  },
+  {
+    "rule": "ResponseRefLoopNotAllowed",
+    "set": {
+      "/responses/Gone": {
+        "$ref": "#/responses/NotFound"
+      }
+    },
+    "at": ["/responses/Gone/$ref"]
+  },
+  {
+    "rule": "SourcePropertyInternal",
+    "set": {
+      "/paths/~1parcels~1{id}/patch/parameters/0/x-ms-visibility": "internal",
+      "/paths/~1parcels~1{id}/patch/parameters/0/default": "a"
+    },
+    "at": [
+      "/paths/~1parcels~1{id}/patch/parameters/1/schema/x-ms-dynamic-properties/parameters/kind/parameterReference"
+    ]
+  },
+  {
+    "rule": "AdditionalPropertyNotAllowedAdjacentToRef",
+    "set": {
+      "/definitions/NewParcel/properties/depot/description": "Where it starts"
+    },
+    "at": ["/definitions/NewParcel/properties/depot/description"]
+  },
+  {
+    "rule": "AdditionalPropertyNotAllowedAdjacentToRef",
+    "set": {
+      "/paths/~1parcels~1{id}/get/responses/404/description": "x"
+    },
+    "at": ["/paths/~1parcels~1{id}/get/responses/404/description"]
+  },
+  {
+    "rule": "BasePathNotValid",
+    "set": {
+      "/basePath": "v1"
+    },
+    "at": ["/basePath"]
+  },
+  {
+    "rule": "BodyParameterPropertyNotValid",
+    "set": {
+      "/paths/~1parcels/post/parameters/0/type": "object"
+    },
+    "at": ["/paths/~1parcels/post/parameters/0/type"]
+  },
+  {
+    "rule": "ContactEmailNotValid",
+    "set": {
+      "/info/contact/email": "help"
+    },
+    "at": ["/info/contact/email"]
+  },
+  {
+    "rule": "ContactEmailNotValid",
+    "set": {
+      "/info/contact/email": "help@"
+    },
+    "at": ["/info/contact/email"]
+  },
+  {
+    "rule": "ContactEmailNotValid",
+    "set": {
+      "/info/contact/email": "help parcels@parcels.example"
+    },
+    "at": ["/info/contact/email"]
+  },
+  {
+    "rule": "DefaultValueMustMatchType",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/default": "10"
+    },
+    "at": ["/paths/~1parcels/get/parameters/2/default"]
+  },
+  {
+    "rule": "DefaultValueMustMatchType",
+    "set": {
+      "/definitions/Parcel/properties/weight/default": null
+    },
+    "at": ["/definitions/Parcel/properties/weight/default"]
+  },
+  {
+    "rule": "EnumMustContainAtLeastOneElement",
+    "set": {
+      "/definitions/NewParcel/properties/to/enum": []
+    },
+    "at": ["/definitions/NewParcel/properties/to/enum"]
+  },
+  {
+    "rule": "ExtensionNameNotValid",
+    "set": {
+      "/paths/~1parcels/get/ms-visibility": "internal"
+    },
+    "at": ["/paths/~1parcels/get/ms-visibility"]
+  },
+  {
+    "rule": "ExtensionNameNotValid",
+    "set": {
+      "/definitions/NewParcel/properties/to/nullable": true
+    },
+    "at": ["/definitions/NewParcel/properties/to/nullable"]
+  },
+  {
+    "rule": "HostNameNotValid",
+    "set": {
+      "/host": "https://api.parcels.example"
+    },
+    "at": ["/host"]
+  },
+  {
+    "rule": "HostNameNotValid",
+    "set": {
+      "/host": "api.parcels.example/v1"
+    },
+    "at": ["/host"]
+  },
+  {
+    "rule": "HostNameNotValid",
+    "set": {
+      "/host": "{host}.parcels.example"
+    },
+    "at": ["/host"]
+  },
+  {
+    "rule": "InternalPropertyWithDefaultOptional",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/x-ms-visibility": "internal",
+      "/paths/~1parcels/get/parameters/2/default": 10
+    },
+    "at": ["/paths/~1parcels/get/parameters/2"]
+  },
+  {
+    "rule": "InternalPropertyWithDefaultOptional",
+    "set": {
+      "/definitions/NewParcel/properties/source": {
+        "type": "string",
+        "x-ms-visibility": "internal",
+        "default": "flow"
+      }
+    },
+    "at": ["/definitions/NewParcel/properties/source"]
+  },
+  {
+    "rule": "InvalidStringBinaryProperty",
+    "set": {
+      "/definitions/NewParcel/properties/photo": {
+        "type": "string",
+        "format": "binary"
+      }
+    },
+    "at": ["/definitions/NewParcel/properties/photo"]
+  },
+  {
+    "rule": "JsonTypeIncorrect",
+    "set": {
+      "/info/version": 1.0
+    },
+    "at": ["/info/version"]
+  },
+  {
+    "rule": "JsonTypeIncorrect",
+    "set": {
+      "/paths/~1parcels/get/deprecated": "false"
+    },
+    "at": ["/paths/~1parcels/get/deprecated"]
+  },
+  {
+    "rule": "JsonTypeIncorrect",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/required": "true"
+    },
+    "at": ["/paths/~1parcels/get/parameters/2/required"]
+  },
+  {
+    "rule": "JsonTypeIncorrect",
+    "set": {
+      "/definitions/Extra": ["string"]
+    },
+    "at": ["/definitions/Extra"]
+  },
+  {
+    "rule": "JsonTypeIncorrect",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": "top"
+    },
+    "at": ["/paths/~1parcels/get/parameters/3"]
+  },
+  {
+    "rule": "JsonTypeIncorrect",
+    "set": {
+      "/definitions/NewParcel/properties/tags/items": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "at": ["/definitions/NewParcel/properties/tags/items"]
+  },
+  {
+    "rule": "JsonValueNotInEnum",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/in": "cookie"
+    },
+    "at": ["/paths/~1parcels/get/parameters/2/in"]
+  },
+  {
+    "rule": "JsonValueNotInEnum",
+    "set": {
+      "/paths/~1depots/get/x-ms-visibility": "Internal"
+    },
+    "at": ["/paths/~1depots/get/x-ms-visibility"]
+  },
+  {
+    "rule": "JsonValueNotInEnum",
+    "set": {
+      "/paths/~1hooks/post/x-ms-trigger": "poll"
+    },
+    "at": ["/paths/~1hooks/post/x-ms-trigger"]
+  },
+  {
+    "rule": "MimeTypeNotValid",
+    "set": {
+      "/consumes": ["json"]
+    },
+    "at": ["/consumes/0"]
+  },
+  {
+    "rule": "MissingEnumValuesDisplayName",
+    "remove": ["/paths/~1parcels/get/parameters/1/x-ms-enum-values/1/displayName"],
+    "at": ["/paths/~1parcels/get/parameters/1/x-ms-enum-values/1"]
+  },
+  {
+    "rule": "MultipleOfMustBeGreaterThanZero",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/multipleOf": 0
+    },
+    "at": ["/paths/~1parcels/get/parameters/2/multipleOf"]
+  },
+  {
+    "rule": "RequiredPropertyDefinitionMissing",
+    "set": {
+      "/definitions/NewParcel/required": ["to", "from"]
+    },
+    "at": ["/definitions/NewParcel/required/1"]
+  },
+  {
+    "rule": "RequiredPropertyMissing",
+    "remove": ["/info/title"],
+    "at": ["/info"]
+  },
+  {
+    "rule": "RequiredPropertyMissing",
+    "remove": ["/paths/~1parcels/post/responses/201/description"],
+    "at": ["/paths/~1parcels/post/responses/201"]
+  },
+  {
+    "rule": "RequiredPropertyMissing",
+    "remove": ["/paths/~1parcels/get/parameters/2/type"],
+    "at": ["/paths/~1parcels/get/parameters/2"]
+  },
+  {
+    "rule": "RequiredPropertyNotOnObject",
+    "set": {
+      "/definitions/NewParcel/properties/tags/required": ["a"]
+    },
+    "at": ["/definitions/NewParcel/properties/tags/required"]
+  },
+  {
+    "rule": "RequiredReadOnlyPropertyNotAllowedAsInput",
+    "set": {
+      "/definitions/NewParcel/properties/to/readOnly": true
+    },
+    "at": ["/definitions/NewParcel/properties/to"]
+  },
+  {
+    "rule": "SchemeNotValid",
+    "set": {
+      "/schemes": ["https", "ftp"]
+    },
+    "at": ["/schemes/1"]
+  },
+  {
+    "rule": "SecuritySchemePropertyNotValid",
+    "set": {
+      "/securityDefinitions/key/scopes": {}
+    },
+    "at": ["/securityDefinitions/key/scopes"]
+  },
+  {
+    "rule": "SecuritySchemePropertyRequired",
+    "remove": ["/securityDefinitions/login/tokenUrl"],
+    "at": ["/securityDefinitions/login"]
+  },
+  {
+    "rule": "SecuritySchemePropertyRequired",
+    "remove": ["/securityDefinitions/key/in"],
+    "at": ["/securityDefinitions/key"]
+  },
+  {
+    "rule": "SpecificationVersionIncorrect",
+    "set": {
+      "/swagger": 2.0
+    },
+    "at": ["/swagger"]
+  },
+  {
+    "rule": "SpecificationVersionIncorrect",
+    "remove": ["/swagger"],
+    "at": [""]
+  },
+  {
+    "rule": "TagRedefined",
+    "set": {
+      "/tags/1": {
+        "name": "Parcels"
+      }
+    },
+    "at": ["/tags/1/name"]
+  },
+  {
+    "rule": "UrlNotValid",
+    "set": {
+      "/info/contact/url": "www.parcels.example"
+    },
+    "at": ["/info/contact/url"]
+  },
+  {
+    "rule": "BodyParameterSchemaRequired",
+    "remove": ["/paths/~1parcels/post/parameters/0/schema"],
+    "at": ["/paths/~1parcels/post/parameters/0"]
+  },
+  {
+    "rule": "DefaultResponseHasSchema",
+    "set": {
+      "/paths/~1hooks/post/responses/default": {
+        "description": "Any.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "at": ["/paths/~1hooks/post/responses/default"]
+  },
+  {
+    "rule": "InvalidCustomEditorExtensionDictionaryValue",
+    "set": {
+      "/definitions/NewParcel/properties/to/x-ms-editor": "dictionary"
+    },
+    "at": ["/definitions/NewParcel/properties/to/x-ms-editor"]
+  },
+  {
+    "rule": "NonBodyParameterSchemaNotValid",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/schema": {
+        "type": "integer"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/2/schema"]
+  },
+  {
+    "rule": "RequiredLoopInSchemaNotAllowed",
+    "set": {
+      "/definitions/A": {
+        "type": "object",
+        "required": ["b"],
+        "properties": {
+          "b": {
+            "$ref": "#/definitions/B"
+          }
+        }
+      },
+      "/definitions/B": {
+        "type": "object",
+        "required": ["a"],
+        "properties": {
+          "a": {
+            "$ref": "#/definitions/A"
+          }
+        }
+      }
+    },
+    "at": ["/definitions/A", "/definitions/B"]
+  },
+  {
+    "rule": "ResponseExampleMustBeProducedByOperation",
+    "set": {
+      "/paths/~1parcels/get/responses/200/examples/text~1csv": "id"
+    },
+    "at": ["/paths/~1parcels/get/responses/200/examples/text~1csv"]
+  },
+  {
+    "rule": "ResponseHeadersAreNotUnique",
+    "set": {
+      "/paths/~1parcels/get/responses/200/headers/x-total": {
+        "type": "string"
+      }
+    },
+    "at": ["/paths/~1parcels/get/responses/200/headers/x-total"]
+  },
+  {
+    "rule": "ResponseMustBeDefaultOrHttpStatusCode",
+    "set": {
+      "/paths/~1parcels/get/responses/2XX": {
+        "description": "Any."
+      }
+    },
+    "at": ["/paths/~1parcels/get/responses/2XX"]
+  },
+  {
+    "rule": "ResponseMustBeDefaultOrHttpStatusCode",
+    "set": {
+      "/paths/~1parcels/get/responses/600": {
+        "description": "Any."
+      }
+    },
+    "at": ["/paths/~1parcels/get/responses/600"]
+  },
+  {
+    "rule": "ResponseReferenceNotFound",
+    "set": {
+      "/paths/~1parcels~1{id}/get/responses/404/$ref": "#/responses/Missing"
+    },
+    "at": ["/paths/~1parcels~1{id}/get/responses/404/$ref"]
+  },
+  {
+    "rule": "ResponseReferenceNotValid",
+    "set": {
+      "/paths/~1parcels~1{id}/get/responses/404/$ref": "NotFound"
+    },
+    "at": ["/paths/~1parcels~1{id}/get/responses/404/$ref"]
+  },
+  {
+    "rule": "SchemaDefinitionSetIncorrectly",
+    "set": {
+      "/paths/~1hooks~1{hook}/delete/responses": {
+        "204": {
+          "description": "Removed."
+        }
+      }
+    },
+    "at": ["/paths/~1hooks~1{hook}/delete"]
+  },
+  {
+    "rule": "SchemaReferenceNotFound",
+    "set": {
+      "/definitions/ParcelList/properties/value/items/$ref": "#/definitions/parcel"
+    },
+    "at": ["/definitions/ParcelList/properties/value/items/$ref"]
+  },
+  {
+    "rule": "SchemaReferenceNotValid",
+    "set": {
+      "/definitions/NewParcel/properties/depot/$ref": "#/components/schemas/Depot"
+    },
+    "at": ["/definitions/NewParcel/properties/depot/$ref"]
+  },
+  {
+    "rule": "SchemaRefLoopNotAllowed",
+    "set": {
+      "/definitions/A": {
+        "$ref": "#/definitions/B"
+      },
+      "/definitions/B": {
+        "$ref": "#/definitions/A"
+      }
+    },
+    "at": ["/definitions/A/$ref", "/definitions/B/$ref"]
+  },
+  {
+    "rule": "SchemaTypeFileNotValid",
+    "set": {
+      "/definitions/Parcel/properties/photo": {
+        "type": "file"
+      }
+    },
+    "at": ["/definitions/Parcel/properties/photo/type"]
+  },
+  {
+    "rule": "SchemeNotSupported",
+    "set": {
+      "/schemes": ["https", "wss"]
+    },
+    "at": ["/schemes/1"]
+  },
+  {
+    "rule": "OAuthSecurityRequirementValueMustBeScopeName",
+    "set": {
+      "/security/0/login": ["read", "write"]
+    },
+    "at": ["/security/0/login/1"]
+  },
+  {
+    "rule": "SecurityRequirementMustBeDefined",
+    "set": {
+      "/paths/~1labels/post/security": [
+        {
+          "Key": []
+        }
+      ]
+    },
+    "at": ["/paths/~1labels/post/security/0/Key"]
+  },
+  {
+    "rule": "SecurityRequirementMustHaveEmptyValue",
+    "set": {
+      "/paths/~1labels/post/security/0/key": ["read"]
+    },
+    "at": ["/paths/~1labels/post/security/0/key"]
+  },
+  {
+    "rule": "SecurityRequirementMustHaveValue",
+    "set": {
+      "/paths/~1labels/post/security/0/key": null
+    },
+    "at": ["/paths/~1labels/post/security/0/key"]
+  },
+  {
+    "rule": "NotificationUrlNotAllowedInThisPosition",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/x-ms-notification-url": true
+    },
+    "at": ["/paths/~1parcels/get/parameters/2/x-ms-notification-url"]
+  },
+  {
+    "rule": "NotificationUrlNotInternal",
+    "remove": ["/paths/~1hooks/post/parameters/0/schema/properties/target/x-ms-visibility"],
+    "at": ["/paths/~1hooks/post/parameters/0/schema/properties/target"]
+  },
+  {
+    "rule": "NotificationUrlNotRequired",
+    "remove": ["/paths/~1hooks/post/parameters/0/schema/required"],
+    "at": ["/paths/~1hooks/post/parameters/0/schema/properties/target"]
+  },
+  {
+    "rule": "NotificationUrlNotString",
+    "set": {
+      "/paths/~1hooks/post/parameters/0/schema/properties/target/type": "object"
+    },
+    "at": ["/paths/~1hooks/post/parameters/0/schema/properties/target"]
+  },
+  {
+    "rule": "AllowEmptyValueOnlyValidForQueryFormData",
+    "set": {
+      "/paths/~1hooks~1{hook}/delete/parameters/0/allowEmptyValue": true
+    },
+    "at": ["/paths/~1hooks~1{hook}/delete/parameters/0/allowEmptyValue"]
+  },
+  {
+    "rule": "DiscriminatorMustBeARequiredStringProperty",
+    "set": {
+      "/definitions/Depot/discriminator": "name"
+    },
+    "at": ["/definitions/Depot/discriminator"]
+  },
+  {
+    "rule": "ExclusiveMaximumRequiresMaximum",
+    "set": {
+      "/definitions/Parcel/properties/weight/exclusiveMaximum": true
+    },
+    "at": ["/definitions/Parcel/properties/weight/exclusiveMaximum"]
+  },
+  {
+    "rule": "ExclusiveMinimumRequiresMinimum",
+    "set": {
+      "/definitions/Extra": {
+        "type": "integer",
+        "exclusiveMinimum": true
+      }
+    },
+    "at": ["/definitions/Extra/exclusiveMinimum"]
+  },
+  {
+    "rule": "MaxItemsMustBeGreaterThanOrEqualToZero",
+    "remove": ["/definitions/NewParcel/properties/tags/minItems"],
+    "set": {
+      "/definitions/NewParcel/properties/tags/maxItems": -1
+    },
+    "at": ["/definitions/NewParcel/properties/tags/maxItems"]
+  },
+  {
+    "rule": "MaxLengthMustBeGreaterThanOrEqualToZero",
+    "set": {
+      "/definitions/Extra": {
+        "type": "string",
+        "maxLength": -1
+      }
+    },
+    "at": ["/definitions/Extra/maxLength"]
+  },
+  {
+    "rule": "MaxPropertiesMustBeGreaterThanOrEqualToZero",
+    "set": {
+      "/definitions/Extra": {
+        "type": "object",
+        "maxProperties": -2
+      }
+    },
+    "at": ["/definitions/Extra/maxProperties"]
+  },
+  {
+    "rule": "MinimumShouldBeLessThanOrEqualToMaximum",
+    "set": {
+      "/paths/~1parcels/get/parameters/2/minimum": 101
+    },
+    "at": ["/paths/~1parcels/get/parameters/2/minimum"]
+  },
+  {
+    "rule": "MinItemsMustBeGreaterThanOrEqualToZero",
+    "set": {
+      "/definitions/NewParcel/properties/tags/minItems": -1
+    },
+    "at": ["/definitions/NewParcel/properties/tags/minItems"]
+  },
+  {
+    "rule": "MinItemsShouldBeLessThanOrEqualToMaxItems",
+    "set": {
+      "/definitions/NewParcel/properties/tags/minItems": 11
+    },
+    "at": ["/definitions/NewParcel/properties/tags/minItems"]
+  },
+  {
+    "rule": "MinLengthMustBeGreaterThanOrEqualToZero",
+    "set": {
+      "/definitions/NewParcel/properties/to/minLength": -1
+    },
+    "at": ["/definitions/NewParcel/properties/to/minLength"]
+  },
+  {
+    "rule": "MinLengthShouldBeLessThanOrEqualToMaxLength",
+    "set": {
+      "/definitions/NewParcel/properties/to/minLength": 201
+    },
+    "at": ["/definitions/NewParcel/properties/to/minLength"]
+  },
+  {
+    "rule": "MinPropertiesMustBeGreaterThanOrEqualToZero",
+    "set": {
+      "/definitions/Extra": {
+        "type": "object",
+        "minProperties": -1
+      }
+    },
+    "at": ["/definitions/Extra/minProperties"]
+  },
+  {
+    "rule": "PatternShouldBeValidRegularExpression",
+    "set": {
+      "/definitions/NewParcel/properties/to/pattern": "^(a|b"
+    },
+    "at": ["/definitions/NewParcel/properties/to/pattern"]
+  },
+  {
+    "rule": "RequiredValueEmpty",
+    "set": {
+      "/info/version": ""
+    },
+    "at": ["/info/version"]
+  },
+  {
+    "rule": "RequiredValueEmpty",
+    "set": {
+      "/paths/~1parcels/get/responses/default/description": ""
+    },
+    "at": ["/paths/~1parcels/get/responses/default/description"]
+  }
+]

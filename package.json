@@ -40,6 +40,8 @@
     "size": "node scripts/size.ts",
     "smoke": "node scripts/smoke.ts",
     "test:page": "node scripts/check-page.ts",
+    "published": "node scripts/published.ts",
+    "names": "node scripts/names.ts",
     "check": "npm run lint && npm run types && npm run coverage && npm run build && npm run size && npm run smoke && npm run test:page",
     "prepack": "npm run build"
   },

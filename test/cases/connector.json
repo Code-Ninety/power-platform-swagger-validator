@@ -1,0 +1,287 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Parcel Desk",
+    "description": "Track parcels and book collections.",
+    "version": "1.0",
+    "contact": {
+      "name": "Parcel Desk",
+      "url": "https://parcels.example/help",
+      "email": "help@parcels.example"
+    },
+    "x-ms-api-annotation": { "status": "Production" }
+  },
+  "host": "api.parcels.example",
+  "basePath": "/v1",
+  "schemes": ["https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "paths": {
+    "/parcels": {
+      "get": {
+        "operationId": "ListParcels",
+        "summary": "List parcels",
+        "description": "Lists the parcels of a depot.",
+        "tags": ["Parcels"],
+        "parameters": [
+          {
+            "name": "depot",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "x-ms-summary": "Depot",
+            "x-ms-dynamic-values": {
+              "operationId": "ListDepots",
+              "parameters": {},
+              "value-collection": "value",
+              "value-path": "id",
+              "value-title": "name"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "type": "string",
+            "enum": ["open", "done"],
+            "default": "open",
+            "x-ms-enum-values": [
+              { "value": "open", "displayName": "Open" },
+              { "value": "done", "displayName": "Delivered" }
+            ]
+          },
+          {
+            "name": "top",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 100
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The parcels.",
+            "schema": { "$ref": "#/definitions/ParcelList" },
+            "headers": { "X-Total": { "type": "integer" } },
+            "examples": { "application/json": { "value": [] } }
+          },
+          "default": { "description": "Failed." }
+        }
+      },
+      "post": {
+        "operationId": "CreateParcel",
+        "summary": "Create a parcel",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": { "$ref": "#/definitions/NewParcel" }
+          }
+        ],
+        "responses": {
+          "201": { "description": "Created.", "schema": { "$ref": "#/definitions/Parcel" } }
+        }
+      }
+    },
+    "/parcels/{id}": {
+      "parameters": [{ "$ref": "#/parameters/ParcelId" }],
+      "get": {
+        "operationId": "GetParcel",
+        "summary": "Get a parcel",
+        "x-ms-api-annotation": { "family": "GetParcel", "revision": 1, "status": "Production" },
+        "responses": {
+          "200": { "description": "The parcel.", "schema": { "$ref": "#/definitions/Parcel" } },
+          "404": { "$ref": "#/responses/NotFound" }
+        }
+      },
+      "patch": {
+        "operationId": "UpdateParcel",
+        "summary": "Update a parcel",
+        "parameters": [
+          { "name": "kind", "in": "query", "type": "string", "required": true },
+          {
+            "name": "fields",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "x-ms-dynamic-schema": {
+                "operationId": "GetFields",
+                "parameters": { "kind": { "parameter": "kind" }, "version": 2 },
+                "value-path": "schema/properties"
+              },
+              "x-ms-dynamic-properties": {
+                "operationId": "GetFields",
+                "parameters": {
+                  "kind": { "parameterReference": "kind" },
+                  "version": { "value": 2 }
+                },
+                "itemValuePath": "schema"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Updated.", "schema": { "$ref": "#/definitions/Parcel" } }
+        }
+      }
+    },
+    "/depots": {
+      "get": {
+        "operationId": "ListDepots",
+        "x-ms-visibility": "internal",
+        "responses": {
+          "200": {
+            "description": "The depots.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "value": { "type": "array", "items": { "$ref": "#/definitions/Depot" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fields/{kind}": {
+      "get": {
+        "operationId": "GetFields",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "x-ms-url-encoding": "single"
+          },
+          { "name": "version", "in": "query", "type": "integer", "required": true }
+        ],
+        "responses": {
+          "200": {
+            "description": "The fields.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "schema": { "type": "object", "properties": { "properties": { "type": "object" } } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/labels": {
+      "post": {
+        "operationId": "UploadLabel",
+        "summary": "Upload a label",
+        "consumes": ["multipart/form-data"],
+        "parameters": [
+          { "name": "label", "in": "formData", "type": "file", "required": true },
+          { "name": "note", "in": "formData", "type": "string", "allowEmptyValue": true }
+        ],
+        "security": [{ "key": [] }],
+        "responses": { "200": { "description": "Saved.", "schema": { "type": "string" } } }
+      }
+    },
+    "/hooks": {
+      "x-ms-notification-content": {
+        "description": "A parcel that moved.",
+        "schema": { "$ref": "#/definitions/Parcel" }
+      },
+      "post": {
+        "operationId": "OnParcelMoved",
+        "summary": "When a parcel moves",
+        "x-ms-trigger": "single",
+        "parameters": [
+          {
+            "name": "hook",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": ["target"],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "x-ms-visibility": "internal",
+                  "x-ms-notification-url": true
+                },
+                "events": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        ],
+        "responses": { "201": { "description": "Registered." } }
+      }
+    },
+    "/hooks/{hook}": {
+      "delete": {
+        "operationId": "RemoveHook",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "hook",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "x-ms-url-encoding": "single"
+          }
+        ],
+        "responses": { "200": { "description": "Removed.", "schema": { "type": "string" } } }
+      }
+    }
+  },
+  "definitions": {
+    "ParcelList": {
+      "type": "object",
+      "properties": { "value": { "type": "array", "items": { "$ref": "#/definitions/Parcel" } } }
+    },
+    "Parcel": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "x-ms-summary": "Id" },
+        "weight": { "type": "number", "format": "double", "minimum": 0 },
+        "parts": { "type": "array", "items": { "$ref": "#/definitions/Parcel" } }
+      }
+    },
+    "NewParcel": {
+      "type": "object",
+      "required": ["to"],
+      "properties": {
+        "to": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^\\S" },
+        "depot": { "$ref": "#/definitions/Depot" },
+        "tags": { "type": "array", "items": { "type": "string" }, "minItems": 0, "maxItems": 10 }
+      }
+    },
+    "Depot": {
+      "type": "object",
+      "required": ["id"],
+      "properties": { "id": { "type": "string" }, "name": { "type": "string" } }
+    }
+  },
+  "parameters": {
+    "ParcelId": {
+      "name": "id",
+      "in": "path",
+      "type": "string",
+      "required": true,
+      "x-ms-summary": "Parcel",
+      "x-ms-url-encoding": "single"
+    }
+  },
+  "responses": { "NotFound": { "description": "No such parcel." } },
+  "securityDefinitions": {
+    "key": { "type": "apiKey", "name": "X-Key", "in": "header" },
+    "login": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://login.parcels.example/authorize",
+      "tokenUrl": "https://login.parcels.example/token",
+      "scopes": { "read": "Read parcels" }
+    }
+  },
+  "security": [{ "login": ["read"] }],
+  "tags": [{ "name": "Parcels" }],
+  "x-ms-capabilities": { "testConnection": { "operationId": "ListDepots" } }
+}
