@@ -21,11 +21,11 @@ const ENUMS: Partial<Record<Kind, Record<string, readonly string[]>>> = {
     flow: ['implicit', 'password', 'application', 'accessCode'],
   },
 };
-const EXTENSIONS: Record<string, readonly string[]> = {
+const EXTENSIONS: [string, readonly string[]][] = Object.entries({
   'x-ms-visibility': ['internal', 'important', 'advanced', 'none'],
   'x-ms-trigger': ['single', 'batch'],
   'x-ms-url-encoding': ['single', 'double'],
-};
+});
 
 export function checkValues(kind: Kind, node: ObjectNode, tools: Tools): void {
   checkListed(kind, node, tools);
@@ -34,8 +34,8 @@ export function checkValues(kind: Kind, node: ObjectNode, tools: Tools): void {
 }
 
 const PLAIN: Record<string, RegExp> = {
-  integer: /^-?\d{1,20}$/,
-  number: /^-?\d{1,20}(\.\d{1,20})?$/,
+  integer: /^-?(0|[1-9]\d{0,20})$/,
+  number: /^-?(0|[1-9]\d{0,20})(\.\d{1,20})?$/,
   boolean: /^(true|false)$/,
 };
 
@@ -45,7 +45,7 @@ function checkListed(kind: Kind, node: ObjectNode, tools: Tools): void {
     for (const one of texts(member(node, name))) oneOf(name, one, allowed, tools);
   }
   if (kind === 'securityScheme') checkKeyPlace(node, tools);
-  for (const [name, allowed] of Object.entries(EXTENSIONS)) {
+  for (const [name, allowed] of EXTENSIONS) {
     const value = member(node, name);
     if (value !== undefined) oneOf(name, value, allowed, tools);
   }

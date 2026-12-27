@@ -11,6 +11,7 @@ export function checkOld(call: Call, context: Context): void {
   for (const value of asObject(member(call.node, 'parameters'))?.members.values() ?? []) {
     const name = textOf(member(asObject(value), 'parameter'));
     if (name === undefined) continue;
+    context.connector.count(call.source.parameters.length);
     const parameter = call.source.parameters.some((one) => nameOf(one) === name);
     const property = isBodyProperty(context.connector, call.source, name);
     if (parameter && property) {

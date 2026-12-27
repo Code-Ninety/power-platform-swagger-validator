@@ -1,17 +1,26 @@
 // Rules on parameters and answers where they are written.
-import type { ObjectNode } from './json.ts';
+import type { JsonNode, ObjectNode } from './json.ts';
 import { asObject, entries, isTrue, member, textOf } from './nodes.ts';
 import type { Report } from './report.ts';
 import { quote } from './words.ts';
 
 const NOT_ASCII = /[^ -~]/;
+const DYNAMIC = [
+  'x-ms-dynamic-values',
+  'x-ms-dynamic-list',
+  'x-ms-dynamic-schema',
+  'x-ms-dynamic-properties',
+  'x-ms-dynamic-tree',
+];
 const STATUS = /^[1-5]\d\d$/;
 
 export function checkParameter(node: ObjectNode, report: Report): void {
   const place = textOf(member(node, 'in'));
   if (place === undefined) return;
   checkFile(node, place, report);
-  checkOptionalInternal(node, isTrue(member(node, 'required')), report);
+  if (isInternalWithDefault(node) && !isTrue(member(node, 'required'))) {
+    reportOptionalInternal(node, report);
+  }
   if (place === 'body') checkBody(node, report);
   else checkPlain(node, report);
   if (place === 'path') checkPath(node, report);
@@ -19,9 +28,13 @@ export function checkParameter(node: ObjectNode, report: Report): void {
   else if (place === 'formData') checkFormName(node, report);
 }
 
-export function checkOptionalInternal(node: ObjectNode, required: boolean, report: Report): void {
-  if (required || textOf(member(node, 'x-ms-visibility')) !== 'internal') return;
-  if (!node.members.has('default')) return;
+export function isInternalWithDefault(node: JsonNode): boolean {
+  return (
+    textOf(member(node, 'x-ms-visibility')) === 'internal' && member(node, 'default') !== undefined
+  );
+}
+
+export function reportOptionalInternal(node: JsonNode, report: Report): void {
   report(
     'InternalPropertyWithDefaultOptional',
     node,
@@ -50,7 +63,7 @@ function checkBody(node: ObjectNode, report: Report): void {
       'Add a "schema" that describes the body.',
     );
   }
-  for (const name of ['x-ms-dynamic-schema', 'x-ms-dynamic-properties']) {
+  for (const name of DYNAMIC) {
     const value = member(node, name);
     if (value === undefined) continue;
     report(

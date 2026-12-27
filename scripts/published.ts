@@ -32,15 +32,18 @@ if (!existsSync(`${folder}/LICENSE`)) {
 assert.equal(git('rev-parse', 'HEAD').toString().trim(), expected.commit);
 
 const names = new Set(RULES.map(({ name }) => name));
-// Those of independent publishers are left out: published.json does not hold them.
 const files = globSync('**/*.swagger.json', { cwd: folder })
   .map((file) => file.replaceAll('\\', '/'))
-  .filter((file) => !file.startsWith('templates/') && !file.startsWith('independent-'))
+  .filter((file) => !file.startsWith('templates/'))
   .sort();
 const found: Expected = { ...expected, definitions: files.length, notJson: [], findings: {} };
 let slowest = 0;
 for (const file of files) {
-  const text = readFileSync(`${folder}/${file}`, 'utf8');
+  const text = utf8(readFileSync(`${folder}/${file}`));
+  if (text === undefined) {
+    found.notJson.push(file);
+    continue;
+  }
   const start = performance.now();
   const findings = check(text);
   slowest = Math.max(slowest, performance.now() - start);
@@ -71,6 +74,14 @@ const failing = Object.values(found.findings).filter((counts) =>
   Object.keys(counts).some((rule) => errors.has(rule)),
 );
 console.log(
-  `${files.length} published connectors: ${found.notJson.length} not strict JSON, ${failing.length} with an error, slowest ${Math.round(slowest)} ms`,
+  `${files.length} published connectors: ${found.notJson.length} not strict JSON in UTF-8, ${failing.length} with an error, slowest ${Math.round(slowest)} ms`,
 );
 assert.deepEqual(found, expected);
+
+function utf8(bytes: Uint8Array): string | undefined {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return undefined;
+  }
+}

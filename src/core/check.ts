@@ -2,11 +2,12 @@ import { readConnector } from './connector.ts';
 import { checkDynamic } from './dynamic.ts';
 import { checkFields } from './fields.ts';
 import type { Finding } from './finding.ts';
-import { JsonError, type JsonFile, parseJson } from './json.ts';
+import { JsonError, type JsonFile, type ObjectNode, parseJson } from './json.ts';
 import { checkOperations } from './operations.ts';
-import { collector, finish, isRuleName, type Problem } from './problems.ts';
-import type { RuleGroup } from './report.ts';
+import { isRuleName, type Problem, Problems } from './problems.ts';
+import type { Report, RuleGroup } from './report.ts';
 import { checkSchemas } from './schemas.ts';
+import { TooLargeError } from './steps.ts';
 import { checkWebhooks } from './webhooks.ts';
 
 export interface CheckOptions {
@@ -37,22 +38,24 @@ export function check(text: string, options: CheckOptions = {}): Finding[] {
   for (const name of ignored) {
     if (!isRuleName(name)) throw new RangeError(`There is no rule "${name}".`);
   }
-  const problems = problemsOf(text).filter(({ rule }) => !ignored.has(rule));
-  return finish(text, problems, MAX_FINDINGS);
+  const problems = new Problems(ignored, MAX_FINDINGS);
+  inspect(text, problems);
+  return problems.findings(text);
 }
 
 const KNOWN_KEYS = ['swagger', 'openapi', 'info', 'paths'];
 
-function problemsOf(text: string): Problem[] {
+function inspect(text: string, problems: Problems): void {
   let file: JsonFile;
   try {
     file = parseJson(text);
   } catch (error) {
-    if (error instanceof JsonError) return [unread(error)];
-    throw error;
+    if (!(error instanceof JsonError)) throw error;
+    problems.add(unread(error));
+    return;
   }
   const { root, repeated } = file;
-  const { problems, report } = collector();
+  const { report } = problems;
   if (root.kind !== 'object' || !KNOWN_KEYS.some((key) => root.members.has(key))) {
     report(
       'not-a-connector',
@@ -60,7 +63,7 @@ function problemsOf(text: string): Problem[] {
       'This is not the definition of a connector.',
       'Choose the file "apiDefinition.swagger.json".',
     );
-    return [...problems.values()];
+    return;
   }
   const openapi = root.members.get('openapi');
   if (openapi !== undefined && !root.members.has('swagger')) {
@@ -70,7 +73,7 @@ function problemsOf(text: string): Problem[] {
       'The file is OpenAPI 3, but connectors take only OpenAPI 2.0.',
       'Convert the definition to OpenAPI 2.0, with "swagger": "2.0".',
     );
-    return [...problems.values()];
+    return;
   }
   for (const node of repeated) {
     report(
@@ -80,9 +83,22 @@ function problemsOf(text: string): Problem[] {
       'Remove one of the two.',
     );
   }
-  const connector = readConnector(root);
-  for (const group of GROUPS) group(connector, report);
-  return [...problems.values()];
+  checkGroups(root, report);
+}
+
+function checkGroups(root: ObjectNode, report: Report): void {
+  try {
+    const connector = readConnector(root);
+    for (const group of GROUPS) group(connector, report);
+  } catch (error) {
+    if (!(error instanceof TooLargeError)) throw error;
+    report(
+      'too-large',
+      root,
+      'The references in this file lead to too many schemas, so not every rule was checked.',
+      'Split the connector, or let fewer operations share large schemas.',
+    );
+  }
 }
 
 function unread({ rule, message, offset }: JsonError): Problem {

@@ -2,6 +2,7 @@ import { parseArgs } from 'node:util';
 import { check } from './core/check.ts';
 import type { Finding } from './core/finding.ts';
 import { RULES, type Rule } from './core/rules.ts';
+import { visible } from './core/words.ts';
 
 /** What the command needs from the outside, so that tests can stand in for the process. */
 export interface Surroundings {
@@ -79,13 +80,26 @@ async function inspect(args: string[], around: Surroundings): Promise<number> {
   check('{}', { ignore });
   const checked: Checked[] = [];
   for (const path of paths) {
-    checked.push({ path, findings: check(await around.read(path), { ignore }) });
+    checked.push({ path, findings: await inspectFile(path, ignore, around) });
   }
   around.out(flags.json ? `${JSON.stringify(checked, undefined, 2)}\n` : report(checked));
   const failing = checked.some(({ findings }) =>
     findings.some(({ level }) => flags.strict || level === 'error'),
   );
   return failing ? 1 : 0;
+}
+
+async function inspectFile(
+  path: string,
+  ignore: string[],
+  around: Surroundings,
+): Promise<Finding[]> {
+  try {
+    return check(await around.read(path), { ignore });
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`${visible(path)}: ${reason}`, { cause: error });
+  }
 }
 
 function readArguments(args: string[]): { flags: Flags; paths: string[] } {
@@ -118,7 +132,10 @@ function report(checked: readonly Checked[]): string {
   let warnings = 0;
   for (const { path, findings } of checked) {
     for (const { line, column, level, rule, message, fix } of findings) {
-      lines.push(`${path}:${line}:${column}: ${level} ${rule}: ${message}`, `  fix: ${fix}`);
+      lines.push(
+        `${visible(path)}:${line}:${column}: ${level} ${rule}: ${message}`,
+        `  fix: ${fix}`,
+      );
       if (level === 'error') errors += 1;
       else warnings += 1;
     }

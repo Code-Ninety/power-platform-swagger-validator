@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'vitest';
 import { HELP, run } from '../src/command.ts';
-import { RULES } from '../src/index.ts';
+import { MAX_LENGTH, RULES } from '../src/index.ts';
 import { readText } from '../src/read.ts';
 import { build } from './cases/build.ts';
 
 const FINDING = /^wrong\.json:\d+:3: error BasePathNotValid: .*"v1".*\.$/;
+const ODD_NAME = /^a·::error::b·\[2J\.json:\d+:3: error BasePathNotValid: /;
 const FIX = /^ {2}fix: .*"\/v1".*\.$/;
 const SUMMARY = "138 of Microsoft's 174 rules are checked; --rules names the others.\n";
 const files: Record<string, string> = {
@@ -13,6 +14,8 @@ const files: Record<string, string> = {
   'warned.json': build({ remove: ['/parameters/ParcelId/x-ms-url-encoding'] }),
 };
 files['-'] = files['wrong.json'] ?? '';
+files['a\n::error::b\u001b[2J.json'] = files['-'];
+files['long.json'] = ' '.repeat(MAX_LENGTH + 1);
 
 async function command(...args: string[]) {
   let [out, err, served] = ['', '', false];
@@ -20,7 +23,7 @@ async function command(...args: string[]) {
     version: '1.2.3',
     read: async (path) => {
       const text = files[path];
-      if (text === undefined) throw new Error(`No such file: ${path}`);
+      if (text === undefined) throw new Error('No such file');
       return text;
     },
     out: (text) => {
@@ -105,13 +108,26 @@ describe('command', () => {
 
   test.each([
     [[], 'Usage:'],
-    [['gone.json'], 'power-platform-swagger-validator: No such file: gone.json'],
+    [['gone.json'], 'power-platform-swagger-validator: gone.json: No such file'],
     [['--wrong'], "power-platform-swagger-validator: Unknown option '--wrong'"],
     [['--ignore', 'Base', 'clean.json'], 'There is no rule "Base".'],
   ])('answers 2 for %j', async (args, expected) => {
     const { code, out, err } = await command(...args);
     expect([code, out]).toEqual([2, '']);
     expect(err).toContain(expected);
+  });
+
+  test('a file it cannot use is named', async () => {
+    const { code, err } = await command('clean.json', 'long.json');
+    expect(code).toBe(2);
+    expect(err).toBe(
+      'power-platform-swagger-validator: long.json: The text is longer than 10000000 characters.\n',
+    );
+  });
+
+  test('a file name cannot add lines to the output', async () => {
+    const { out } = await command('a\n::error::b\u001b[2J.json');
+    expect(out.split('\n')[0]).toMatch(ODD_NAME);
   });
 
   test('starts the server', async () => {

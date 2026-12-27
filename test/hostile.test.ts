@@ -1,8 +1,10 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { check } from '../src/index.ts';
 import { build } from './cases/build.ts';
 
 const LIMIT = 5000;
+// The check has five seconds; building some of these files takes a few more.
+vi.setConfig({ testTimeout: 30_000 });
 const quick = (text: string) => {
   const start = performance.now();
   const found = check(text);
@@ -77,9 +79,9 @@ describe('much of one thing', () => {
       `/a/${index}`,
       { get: { operationId: `A${index}`, responses: answer } },
     ]);
-    expect(quick(build({ set: { '/paths': paths } }))).toContain(
-      'TotalOperationsCountExceedsMaxAllowed',
-    );
+    const file = { ...JSON.parse(build()), paths };
+    // Without indentation: with it, the text is longer than `check` takes.
+    expect(quick(JSON.stringify(file))).toContain('TotalOperationsCountExceedsMaxAllowed');
   });
 
   test('200 operations that share a body of 20,000 properties', () => {
@@ -152,5 +154,120 @@ describe('values that look like something else', () => {
     const text = build({ set: { '/definitions/O': { type: 'object', properties: odd } } });
     expect(quick(text.replace('"constructor"', '"__proto__"'))).toEqual([]);
     expect(({} as Record<string, unknown>)['constructor']).toBe(Object);
+  });
+});
+
+describe('work that multiplies', () => {
+  const file = (more: Record<string, unknown>) =>
+    JSON.stringify({ swagger: '2.0', info: { title: 'a', version: '1' }, paths: {}, ...more });
+  const answers = { 200: { description: 'a', schema: { type: 'string' } } };
+  const wide = { $ref: '#/definitions/Wide' };
+  const body = (schema: unknown) => ({ name: 'body', in: 'body', schema });
+  const call = { operationId: 'A0', parameters: { a: { parameter: 'b' } } };
+  const operations = (count: number, more: (index: number) => Record<string, unknown>) =>
+    list(count, (index) => [
+      `/a/${index}`,
+      { post: { operationId: `A${index}`, responses: answers, ...more(index) } },
+    ]);
+  const properties = (count: number, schema = {}) => ({
+    Wide: { type: 'object', properties: list(count, (index) => [`p${index}`, schema]) },
+  });
+
+  test('a million empty tags', () => {
+    const tags = Array.from({ length: 1_000_000 }, () => ({}));
+    expect(quick(file({ tags }))).toHaveLength(1000);
+  });
+
+  test('a webhook with 200,000 properties', () => {
+    const paths = operations(1, () => ({ parameters: [body(wide)] }));
+    expect(quick(file({ paths, definitions: properties(200_000) }))).toEqual([]);
+  });
+
+  test('256 long paths that differ in the last step', () => {
+    const start = '/{a}'.repeat(9000);
+    const paths = list(256, (index) => [
+      `${start}/${index}`,
+      { get: { operationId: `A${index}`, responses: answers } },
+    ]);
+    expect(quick(file({ paths }))).toContain('OperationMissingPathParameter');
+  });
+
+  test('100,000 unknown requirements, and as many definitions', () => {
+    const security = Array.from({ length: 100_000 }, (_, index) => ({ [`x${index}`]: [] }));
+    const definitions = list(100_000, (index) => [`s${index}`, { type: 'basic' }]);
+    expect(quick(file({ security, securityDefinitions: definitions }))).toHaveLength(1000);
+  });
+
+  test('200,000 unknown scopes, and as many known ones', () => {
+    const login = {
+      type: 'oauth2',
+      flow: 'implicit',
+      authorizationUrl: 'https://example.com',
+      scopes: list(200_000, (index) => [`s${index}`, '']),
+    };
+    const security = [{ login: Array.from({ length: 200_000 }, (_, index) => `x${index}`) }];
+    expect(quick(file({ security, securityDefinitions: { login } }))).toHaveLength(1000);
+  });
+
+  test.each<[string, () => Record<string, unknown>]>([
+    [
+      '60,000 answers around one wide schema',
+      () => ({
+        paths: operations(1, () => ({
+          responses: list(60_000, (index) => [
+            `${index}`,
+            { description: 'a', schema: { properties: { a: wide } } },
+          ]),
+        })),
+        definitions: properties(100_000),
+      }),
+    ],
+    [
+      '256 operations with 50,000 calls each',
+      () => ({
+        paths: operations(256, () => ({ parameters: [body(wide)] })),
+        definitions: properties(50_000, { type: 'string', 'x-ms-dynamic-values': call }),
+      }),
+    ],
+    [
+      '40,000 calls, each through 60,000 parameters',
+      () => ({
+        paths: operations(1, () => ({
+          parameters: Array.from({ length: 100_000 }, (_, index) => ({
+            name: `q${index}`,
+            in: 'query',
+            type: 'string',
+            ...(index < 60_000 ? {} : { 'x-ms-dynamic-values': call }),
+          })),
+        })),
+      }),
+    ],
+    [
+      'an allOf of 20,000 steps, entered at each of them',
+      () => ({
+        paths: {
+          ...operations(1, () => ({
+            parameters: Array.from({ length: 20_000 }, (_, index) => ({
+              name: `z${index}`,
+              in: 'query',
+              type: 'string',
+              'x-ms-dynamic-values': { operationId: `T${index}`, 'value-collection': 'v' },
+            })),
+          })),
+          ...list(20_000, (index) => [
+            `/t/${index}`,
+            {
+              get: {
+                operationId: `T${index}`,
+                responses: { 200: { description: 'a', schema: ref(index) } },
+              },
+            },
+          ]),
+        },
+        definitions: list(20_000, (index) => [`D${index}`, { allOf: [ref(index + 1)] }]),
+      }),
+    ],
+  ])('%s: the check ends and says so', (_, make) => {
+    expect(quick(file(make()))).toContain('too-large');
   });
 });

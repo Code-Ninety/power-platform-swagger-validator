@@ -464,5 +464,123 @@
       "/info/description",
       "/info/x-ms-api-annotation"
     ]
+  },
+  {
+    "why": "the schema around an allOf may require the notification URL",
+    "set": {
+      "/paths/~1hooks/post/parameters/0/schema": {
+        "type": "object",
+        "required": ["target"],
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "x-ms-visibility": "internal",
+                "x-ms-notification-url": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "why": "another part of an allOf may require it, also two steps down",
+    "set": {
+      "/paths/~1hooks/post/parameters/0/schema": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "x-ms-visibility": "internal",
+                "x-ms-notification-url": true
+              }
+            }
+          },
+          {
+            "allOf": [
+              {
+                "required": ["target"]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "why": "a part of an allOf may require what another part describes",
+    "set": {
+      "/definitions/Extra": {
+        "allOf": [
+          {
+            "$ref": "#/definitions/Depot"
+          },
+          {
+            "type": "object",
+            "required": ["name"],
+            "discriminator": "name"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "why": "an internal default is sent when any part of the allOf requires it",
+    "set": {
+      "/definitions/Extra": {
+        "required": ["a"],
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "string",
+                "x-ms-visibility": "internal",
+                "default": "x"
+              },
+              "b": {
+                "type": "string",
+                "x-ms-visibility": "internal",
+                "default": "x"
+              }
+            }
+          },
+          {
+            "required": ["b"]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "why": ".NET knows group names that JavaScript refuses",
+    "set": {
+      "/definitions/Extra": {
+        "type": "string",
+        "pattern": "^(?<1>a)(?<year>[0-9]+)|(?<year>x)(?<a-b>c)$"
+      }
+    }
+  },
+  {
+    "why": "a reference is part of an address, so a blank in it may be written as %20",
+    "set": {
+      "/definitions/My parcel": {
+        "type": "string"
+      },
+      "/definitions/Extra": {
+        "$ref": "#/definitions/My%20parcel"
+      },
+      "/definitions/100%": {
+        "type": "string"
+      },
+      "/definitions/More": {
+        "$ref": "#/definitions/100%"
+      }
+    }
   }
 ]

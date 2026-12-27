@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'vitest';
+import { Problems } from '../src/core/problems.ts';
 import { check, MAX_FINDINGS, MAX_LENGTH, RULES, RULES_PAGE } from '../src/index.ts';
 import { build, type Change, CONNECTOR, WRONG } from './cases/build.ts';
 
 const DEPOTS = '/paths/~1parcels/get/parameters/0/x-ms-dynamic-values';
+const HALF = /\p{Cs}/u;
 const SENTENCE = /^[^a-z\n].*\.$/u;
 const first = (change: Change) => check(build(change))[0];
 
@@ -107,6 +109,78 @@ describe('a finding', () => {
     const found = first({ set: { [`${DEPOTS}/operationId`]: name } });
     expect(found?.message).toContain('a·[31m··b');
     expect(found?.message.length).toBeLessThan(250);
+  });
+
+  test('never cuts a character in two', () => {
+    const found = first({ set: { [`${DEPOTS}/operationId`]: `${'a'.repeat(59)}😀b` } });
+    expect(found?.message).not.toMatch(HALF);
+  });
+});
+
+describe('a repair', () => {
+  const fixOf = (set: Record<string, unknown>) => first({ set })?.fix;
+
+  test('gives a long name whole', () => {
+    const name = 'A'.repeat(58);
+    const reference = { $ref: `#/definitions/${name}c` };
+    expect(fixOf({ [`/definitions/${name}b`]: {}, '/definitions/Extra': reference })).toBe(
+      `Write "#/definitions/${name}b", or add the missing entry.`,
+    );
+  });
+
+  test.each([
+    ['10', 'integer', 'Write 10 without the quotes.'],
+    ['-0.50', 'number', 'Write -0.50 without the quotes.'],
+    ['007', 'integer', 'Write a default of type integer, or remove it.'],
+    ['01.5', 'number', 'Write a default of type number, or remove it.'],
+    ['true', 'boolean', 'Write true without the quotes.'],
+  ])('of the default %j for %s can be typed as it stands', (preset, type, fix) => {
+    expect(fixOf({ '/definitions/Extra': { type, default: preset } })).toBe(fix);
+  });
+
+  test('offers a name only when most of it is the same', () => {
+    const remove = 'Remove it, or write it as an extension, "x-anyOf".';
+    expect(fixOf({ '/definitions/Extra': { anyOf: [] } })).toBe(remove);
+    expect(fixOf({ '/definitions/Extra': { patern: 'a' } })).toContain('Write "pattern"');
+  });
+
+  test('a limit that is switched off is not called true', () => {
+    const extra = { type: 'integer', exclusiveMaximum: false };
+    expect(first({ set: { '/definitions/Extra': extra } })?.message).toBe(
+      'There is an "exclusiveMaximum" here, but no "maximum".',
+    );
+  });
+});
+
+describe('Problems', () => {
+  const problem = (offset: number, rule = 'BasePathNotValid') => ({
+    rule,
+    message: 'M.',
+    fix: 'F.',
+    offset,
+  });
+
+  test('keeps the first ones of the file, in whatever order they come', () => {
+    for (const offsets of [
+      [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      [5, 0, 9, 1, 8, 2, 7, 3, 6, 4],
+    ]) {
+      const problems = new Problems(new Set(), 3);
+      for (const offset of offsets) problems.add(problem(offset));
+      expect(problems.findings('0123456789').map(({ column }) => column)).toEqual([1, 2, 3]);
+    }
+  });
+
+  test('counts neither ignored rules nor the same one twice', () => {
+    const problems = new Problems(new Set(['TagRedefined']), 2);
+    for (const offset of [0, 0, 0, 1]) problems.add(problem(offset));
+    problems.add(problem(0, 'TagRedefined'));
+    problems.add(problem(1, 'ArrayDuplicateValue'));
+    expect(problems.findings('ab').map(({ rule, column }) => `${rule} ${column}`)).toEqual([
+      'BasePathNotValid 1',
+      'ArrayDuplicateValue 2',
+    ]);
   });
 });
 

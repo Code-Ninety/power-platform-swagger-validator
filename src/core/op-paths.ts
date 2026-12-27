@@ -4,7 +4,7 @@ import type { ObjectNode } from './json.ts';
 import { asObject, entries, member, textOf } from './nodes.ts';
 import { checkList, type Listed, listed } from './op-lists.ts';
 import type { Report } from './report.ts';
-import { quote } from './words.ts';
+import { quote, whole } from './words.ts';
 
 const VARIABLE = /\{([^{}/]+)\}/g;
 const ONLY_VARIABLE = /^\{[^{}/]+\}$/;
@@ -94,7 +94,7 @@ function checkCharacters(path: string, at: Node, report: Report): void {
       'OperationPathMustStartWithSlash',
       at,
       `The path ${quote(path)} does not start with a slash.`,
-      `Write ${quote(`/${path}`)}.`,
+      `Write ${whole(`/${path}`)}.`,
     );
   }
   if (path.includes('?') || path.includes('#')) {
@@ -122,7 +122,7 @@ function checkDefined(list: readonly Listed[], names: Set<string>, report: Repor
       'PathParameterNotDefinedInTemplate',
       entry,
       `The path parameter ${quote(name)} is not in the path.`,
-      `Add ${quote(`{${name}}`)} to the path, or change "in".`,
+      `Add ${whole(`{${name}}`)} to the path, or change "in".`,
     );
   }
 }
@@ -147,7 +147,7 @@ function checkUsed(
     'OperationMissingPathParameter',
     operation.node,
     `The path names ${quote(missing)}, but ${called(operation)} has no such path parameter.`,
-    `Add a parameter ${quote(missing)} with "in": "path".`,
+    `Add a parameter ${whole(missing)} with "in": "path".`,
   );
 }
 
@@ -155,36 +155,37 @@ const called = ({ id }: Operation) => (id === undefined ? 'the operation' : quot
 
 interface Shape {
   operation: Operation;
-  segments: string[];
+  /** The text of each segment, or null for one that is only a variable. */
+  segments: (string | null)[];
 }
 
 function checkCollisions(operations: readonly Operation[], report: Report): void {
   const earlier = new Map<string, Shape[]>();
   for (const operation of operations) {
-    const segments = operation.path.split('/');
+    const segments = operation.path
+      .split('/')
+      .map((text) => (ONLY_VARIABLE.test(text) ? null : text));
     const key = `${operation.method} ${segments.length}`;
     const others = earlier.get(key) ?? [];
-    if (others.some((other) => alike(other.segments, segments, both))) {
-      duplicate(operation, report);
-    }
-    const similar = others.find(
-      (other) => alike(other.segments, segments, one) && !alike(other.segments, segments, both),
-    );
+    const found = others.map((other) => likeness(other.segments, segments));
+    if (found.includes('same')) duplicate(operation, report);
+    const similar = others[found.indexOf('similar')];
     if (similar !== undefined) partial(operation, similar.operation.path, report);
     others.push({ operation, segments });
     earlier.set(key, others);
   }
 }
 
-type Match = (a: boolean, b: boolean) => boolean;
-const both: Match = (a, b) => a && b;
-const one: Match = (a, b) => a || b;
-
-function alike(first: string[], second: string[], variables: Match): boolean {
-  return first.every((segment, index) => {
-    const other = second[index] ?? '';
-    return segment === other || variables(ONLY_VARIABLE.test(segment), ONLY_VARIABLE.test(other));
-  });
+/** `similar`: a value of a variable can make one path the other. */
+function likeness(first: Shape['segments'], second: Shape['segments']) {
+  let found: 'same' | 'similar' = 'same';
+  for (const [index, segment] of first.entries()) {
+    const other = second[index];
+    if (segment === other) continue;
+    if (segment !== null && other !== null) return 'different';
+    found = 'similar';
+  }
+  return found;
 }
 
 function duplicate({ node, path }: Operation, report: Report): void {
