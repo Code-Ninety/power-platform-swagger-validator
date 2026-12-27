@@ -1,0 +1,7 @@
+{
+  // The page and the core it uses. No Node types here, so the core cannot lean on Node.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": [] },
+  "include": ["src/page", "src/core"],
+  "exclude": []
+}

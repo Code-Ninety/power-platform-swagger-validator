@@ -1,0 +1,63 @@
+{
+  "name": "power-platform-swagger-validator",
+  "version": "0.1.0",
+  "description": "Checks a Power Platform custom connector file against Microsoft's named rules, without signing in",
+  "license": "MIT",
+  "author": "Code Ninety <engineering@codeninety.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Code-Ninety/power-platform-swagger-validator.git"
+  },
+  "bugs": "https://github.com/Code-Ninety/power-platform-swagger-validator/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "power-platform-swagger-validator": "dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "format": "biome check --write .",
+    "lint": "biome check --error-on-warnings .",
+    "types": "tsc -p tsconfig.json && tsc -p tsconfig.page.json",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "mutation": "stryker run",
+    "size": "node scripts/size.ts",
+    "smoke": "node scripts/smoke.ts",
+    "test:page": "node scripts/check-page.ts",
+    "check": "npm run lint && npm run types && npm run coverage && npm run build && npm run size && npm run smoke && npm run test:page",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/vitest-runner": "10.2.0",
+    "@types/node": "22.20.8",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
+    "fast-check": "5.0.1",
+    "playwright-core": "1.66.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "minimatch": "11.0.27",
+    "qs": "6.17.2"
+  }
+}
