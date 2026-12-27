@@ -1,6 +1,6 @@
-# Modules, in building order
+# Modules, and how each rule is read
 
-Each one: read its part of SPEC.md, its notes here and its test file, write the code, run its test, commit. Types and signatures in `src/core/` are fixed; a body that throws `Not written yet.` is yours. Sizes are lines of code, a guide and not a limit. Small helpers go into files of their own beside the module.
+What the checker has to do stands in [SPEC.md](SPEC.md). This page says which file does it, which test holds it, and how each of Microsoft's rules is read where the page leaves room. Sizes are lines of code, roughly.
 
 | # | Files | Interface | Test | Size |
 |---|---|---|---|---|
