@@ -4,6 +4,7 @@ import type { Finding } from './finding.ts';
 import { JsonError, type JsonFile, parseJson } from './json.ts';
 import { collector, finish, isRuleName, type Problem } from './problems.ts';
 import type { RuleGroup } from './report.ts';
+import { checkSchemas } from './schemas.ts';
 
 export interface CheckOptions {
   /** Names of rules to leave out. */
@@ -16,7 +17,7 @@ export const MAX_LENGTH = 10_000_000;
 export const MAX_FINDINGS = 1000;
 
 /** The groups that are written, in the order of MODULES.md. */
-export const GROUPS: readonly RuleGroup[] = [checkFields];
+export const GROUPS: readonly RuleGroup[] = [checkFields, checkSchemas];
 
 /** Checks the text of an `apiDefinition.swagger.json`. An empty list means that no checked rule is broken. */
 export function check(text: string, options: CheckOptions = {}): Finding[] {

@@ -52,10 +52,11 @@ export function readConnector(root: ObjectNode): Connector {
     const { id } = operation;
     if (id !== undefined && !byId.has(id)) byId.set(id, operation);
   }
-  const reached = new Map<JsonNode | undefined, ReturnType<Connector['schemasFrom']>>();
+  const reached = new Map<ObjectNode | undefined, ReturnType<Connector['schemasFrom']>>();
   const schemasFrom: Connector['schemasFrom'] = (schema) => {
-    const found = reached.get(schema) ?? reachedFrom(follow, schema);
-    reached.set(schema, found);
+    const start = follow(schema, 'definitions');
+    const found = reached.get(start) ?? reachedFrom(follow, [start]);
+    reached.set(start, found);
     return found;
   };
   return { root, operations, byId, follow, schemaAt: pathWalker(follow), schemasFrom };
