@@ -82,11 +82,13 @@ describe('whatever the file holds', () => {
   test('a damaged connector gets an answer, and every finding a real place', async () => {
     await fc.assert(
       fc.property(damaged, (value) => {
-        for (const { rule, pointer, line, column } of check(JSON.stringify(value))) {
+        const text = JSON.stringify(value);
+        for (const { rule, pointer, line, column } of check(text)) {
           expect(known.has(rule) || rule === 'not-a-connector').toBe(true);
           expect(line).toBe(1);
           expect(column).toBeGreaterThan(0);
-          at(value, pointer);
+          // The text, because a gap in a list of JavaScript is a null in JSON.
+          at(JSON.parse(text), pointer);
         }
       }),
       { numRuns: 1500 },
