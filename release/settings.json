@@ -1,0 +1,39 @@
+{
+  "name": "Power Platform Swagger Validator",
+  "organisation": "Code Ninety",
+  "account": "codeninety",
+  "repository": "Code-Ninety/power-platform-swagger-validator",
+  "homepage": "https://codeninety.com/services/microsoft-dynamics-365-partner",
+  "maintainer": "Code Ninety, Dynamics 365 consulting",
+  "licence": "MIT",
+  "short_text": "Swagger validator for a Power Platform custom connector: gives the rule, the line and the repair",
+  "about": "A command, a page for the browser and a JavaScript library that check the apiDefinition.swagger.json of a Power Platform custom connector before it is uploaded. It applies 138 of the 174 rules on Microsoft's page and gives the rule, the line and the repair, without a sign-in and without sending the file anywhere. It was run over the 1,219 connector definitions Microsoft publishes. It does not replace Microsoft's own check, does not read apiProperties.json and does not take OpenAPI 3. Microsoft did not make or approve it.",
+  "keywords": [
+    "swagger validator",
+    "Power Platform",
+    "custom connector",
+    "Power Automate",
+    "Power Apps",
+    "Copilot Studio",
+    "Logic Apps",
+    "paconn"
+  ],
+  "usage": "npx power-platform-swagger-validator apiDefinition.swagger.json",
+  "needs": ["Node.js 22 or newer", "The apiDefinition.swagger.json of a custom connector"],
+  "package": "",
+  "npm_package": "power-platform-swagger-validator",
+  "image": "",
+  "sample_mode": "",
+  "smoke_tool": "",
+  "live_env": [],
+  "image_extras": [],
+  "sites": {
+    "pypi": false,
+    "npm": true,
+    "mcp_registry": false,
+    "dockerhub": false,
+    "anaconda": false,
+    "zenodo": true,
+    "codeberg": true
+  }
+}

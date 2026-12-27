@@ -1,0 +1,67 @@
+{
+  "swagger": "2.0",
+  "info": { "title": "Parcel Desk", "description": "Tracks parcels.", "version": "1.0" },
+  "host": "api.parcels.example",
+  "basePath": "/v1",
+  "schemes": ["https"],
+  "produces": ["application/json"],
+  "paths": {
+    "/parcels": {
+      "get": {
+        "operationId": "ListParcels",
+        "summary": "List parcels",
+        "parameters": [
+          {
+            "name": "depot",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "x-ms-dynamic-values": {
+              "operationId": "ListDepot",
+              "value-collection": "value",
+              "value-path": "id",
+              "value-title": "name"
+            }
+          }
+        ],
+        "responses": {
+          "200": { "description": "The parcels.", "schema": { "$ref": "#/definitions/ParcelLst" } }
+        }
+      }
+    },
+    "/parcels/{id}": {
+      "get": {
+        "operationId": "GetParcel",
+        "summary": "Get a parcel",
+        "parameters": [{ "name": "id", "in": "path", "type": "string", "required": true }],
+        "responses": {
+          "200": { "description": "The parcel.", "schema": { "$ref": "#/definitions/Parcel" } }
+        }
+      }
+    },
+    "/depots": {
+      "get": {
+        "operationId": "ListDepots",
+        "summary": "List depots",
+        "responses": {
+          "200": { "description": "The depots.", "schema": { "$ref": "#/definitions/Depots" } }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Parcel": { "type": "object", "properties": { "id": { "type": "string" } } },
+    "ParcelList": {
+      "type": "object",
+      "properties": { "value": { "type": "array", "items": { "$ref": "#/definitions/Parcel" } } }
+    },
+    "Depots": {
+      "type": "object",
+      "properties": { "value": { "type": "array", "items": { "$ref": "#/definitions/Depot" } } }
+    },
+    "Depot": {
+      "type": "object",
+      "properties": { "id": { "type": "string" }, "name": { "type": "string" } }
+    }
+  }
+}
