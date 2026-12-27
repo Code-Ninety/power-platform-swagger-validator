@@ -8,7 +8,7 @@ To change the code you need Node 22.18 or newer and Google Chrome (for the page 
 npm ci --ignore-scripts
 npm run check      # lint, types, tests with coverage, build, size, package, page
 npm run published  # checks the connectors Microsoft has published (fetches 110 MB once)
-npm run mutation   # changes the core on purpose: a test has to fail each time
+npm run mutation   # changes the core on purpose: a test has to fail 9 times in 10 (over half an hour)
 ```
 
 - A rule starts as a case in `test/cases/wrong.json` that fails. How each rule is read stands in MODULES.md.

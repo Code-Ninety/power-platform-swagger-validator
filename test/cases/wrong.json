@@ -4624,5 +4624,15 @@
       }
     },
     "at": ["/paths/~1depots/get/x-ms-notification-content/schema/nullable"]
+  },
+  {
+    "rule": "OperationIdNotFound",
+    "set": {
+      "/paths/~1depots/get/x-ms-trigger": "batch",
+      "/paths/~1depots/get/x-ms-notification": {
+        "operationId": "Hook"
+      }
+    },
+    "at": ["/paths/~1depots/get/x-ms-notification/operationId"]
   }
 ]

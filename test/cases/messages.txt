@@ -1063,3 +1063,6 @@
 226:13 error ExtensionNameNotValid
   OpenAPI 2.0 has no key "nullable" here.
   Remove it, or write it as an extension, "x-nullable".
+224:11 error OperationIdNotFound
+  There is no operation with the id "Hook".
+  Name an operation of this file.

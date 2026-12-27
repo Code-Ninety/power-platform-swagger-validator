@@ -1681,5 +1681,65 @@
         "done"
       ]
     }
+  },
+  {
+    "why": "an answer known only at run time may be the list itself",
+    "set": {
+      "/paths/~1target": {
+        "get": {
+          "operationId": "Target",
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "object",
+                "x-ms-dynamic-schema": {
+                  "operationId": "GetFields",
+                  "parameters": {
+                    "kind": "a",
+                    "version": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target"
+      }
+    }
+  },
+  {
+    "why": "the same with the newer extension, for the list itself",
+    "set": {
+      "/paths/~1target": {
+        "get": {
+          "operationId": "Target",
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "object",
+                "x-ms-dynamic-properties": {
+                  "operationId": "GetFields",
+                  "parameters": {
+                    "kind": {
+                      "value": "a"
+                    },
+                    "version": {
+                      "value": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target"
+      }
+    }
   }
 ]
