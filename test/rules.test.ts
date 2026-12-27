@@ -36,6 +36,19 @@ for (const group of GROUP_NAMES) {
         expect(places(build(many(247)))).toEqual([]);
         expect(places(build(many(248)))).toEqual(['TotalOperationsCountExceedsMaxAllowed /paths']);
       });
+
+      test('webhooks behind the 256th operation are not followed', () => {
+        const { set } = many(300);
+        const hook = {
+          operationId: 'Late',
+          parameters: [
+            { name: 'a', in: 'body', schema: { type: 'string', 'x-ms-notification-url': true } },
+          ],
+          responses: { 200: { description: 'Ok.', schema: { type: 'string' } } },
+        };
+        const late = build({ set: { ...set, '/paths/~1late': { post: hook } } });
+        expect(places(late)).toEqual(['TotalOperationsCountExceedsMaxAllowed /paths']);
+      });
     }
   });
 }

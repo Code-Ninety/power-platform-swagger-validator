@@ -130,6 +130,10 @@ describe('a repair', () => {
 
   test.each([
     ['10', 'integer', 'Write 10 without the quotes.'],
+    ['-1234', 'integer', 'Write -1234 without the quotes.'],
+    ['1234', 'number', 'Write 1234 without the quotes.'],
+    ['trueish', 'boolean', 'Write a default of type boolean, or remove it.'],
+    ['untrue', 'boolean', 'Write a default of type boolean, or remove it.'],
     ['-0.50', 'number', 'Write -0.50 without the quotes.'],
     ['007', 'integer', 'Write a default of type integer, or remove it.'],
     ['01.5', 'number', 'Write a default of type number, or remove it.'],
