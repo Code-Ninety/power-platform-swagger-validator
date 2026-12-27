@@ -96,7 +96,8 @@ export function createServer({ name, version, tools }: ServerOptions): Answer {
     const asked = meta[`${META}protocolVersion`];
     if (asked === undefined) return legacy(method, params);
     if (asked !== MODERN) {
-      const data = { supported: [MODERN], requested: asked };
+      const requested = typeof asked === 'string' ? asked : 'not a string';
+      const data = { supported: [MODERN], requested };
       throw new ProtocolError(UNSUPPORTED_VERSION, 'Unsupported protocol version', data);
     }
     if (!isFields(meta[`${META}clientCapabilities`])) {
