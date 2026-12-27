@@ -23,10 +23,7 @@ const NAMES = {
 
 export function checkTypes(kind: Kind, node: ObjectNode, tools: Tools): void {
   if (kind === 'requirement') {
-    // What is no list at all has a rule of its own.
-    for (const value of node.members.values()) {
-      if (value.kind === 'array') checkValue('strings', value, tools.report);
-    }
+    checkScopeLists(node, tools.report);
     return;
   }
   const body = kind === 'parameter' && textOf(member(node, 'in')) === 'body';
@@ -36,6 +33,13 @@ export function checkTypes(kind: Kind, node: ObjectNode, tools: Tools): void {
     if (shape === undefined) unknownKey(kind, value, tools);
     else if (body && !BODY_KEYS.has(name)) notForBody(value, tools.report);
     else checkValue(shape, value, tools.report);
+  }
+}
+
+/** What is no list at all has a rule of its own. */
+function checkScopeLists(node: ObjectNode, report: Report): void {
+  for (const value of node.members.values()) {
+    if (value.kind === 'array') checkStrings(value, report);
   }
 }
 
