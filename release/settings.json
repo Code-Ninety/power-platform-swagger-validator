@@ -24,13 +24,16 @@
   "npm_package": "power-platform-swagger-validator",
   "image": "",
   "sample_mode": "",
-  "smoke_tool": "",
+  "smoke_tool": "check_connector",
+  "smoke_arguments": {
+    "text": "{\"swagger\": \"2.0\"}"
+  },
   "live_env": [],
   "image_extras": [],
   "sites": {
     "pypi": false,
     "npm": true,
-    "mcp_registry": false,
+    "mcp_registry": true,
     "dockerhub": false,
     "anaconda": false,
     "zenodo": true,

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Code-Ninety/power-platform-swagger-validator",
+  "title": "Power Platform Swagger Validator",
+  "description": "Swagger validator for a Power Platform custom connector: gives the rule, the line and the repair",
+  "websiteUrl": "https://codeninety.com/services/microsoft-dynamics-365-partner",
+  "repository": {
+    "url": "https://github.com/Code-Ninety/power-platform-swagger-validator",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "power-platform-swagger-validator",
+      "version": "0.1.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
