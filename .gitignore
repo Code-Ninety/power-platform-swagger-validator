@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-page/
+coverage/
+.stryker-tmp/
+reports/
+*.tgz
+.DS_Store
+.env*
