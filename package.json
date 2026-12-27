@@ -1,13 +1,14 @@
 {
   "name": "power-platform-swagger-validator",
   "version": "0.1.0",
-  "description": "Checks a Power Platform custom connector file against Microsoft's named rules, without signing in",
+  "description": "Swagger validator for a Power Platform custom connector: gives the rule, the line and the repair",
   "license": "MIT",
   "author": "Code Ninety <engineering@codeninety.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Code-Ninety/power-platform-swagger-validator.git"
   },
+  "homepage": "https://codeninety.com/services/microsoft-dynamics-365-partner",
   "bugs": "https://github.com/Code-Ninety/power-platform-swagger-validator/issues",
   "type": "module",
   "sideEffects": false,
@@ -24,6 +25,7 @@
   },
   "files": [
     "dist",
+    "dist-page",
     "CHANGELOG.md"
   ],
   "engines": {
@@ -61,5 +63,17 @@
   "overrides": {
     "minimatch": "11.0.27",
     "qs": "6.17.2"
-  }
+  },
+  "keywords": [
+    "swagger-validator",
+    "power-platform",
+    "custom-connector",
+    "power-automate",
+    "power-apps",
+    "copilot-studio",
+    "logic-apps",
+    "paconn",
+    "swagger",
+    "linter"
+  ]
 }
