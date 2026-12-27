@@ -20,6 +20,8 @@ export interface Operation {
   readonly id?: string;
   /** Its own parameters, then those of its path that it does not replace (same name and place). References are followed. */
   readonly parameters: readonly ObjectNode[];
+  /** False when a reference among the parameters leads nowhere: what is missing cannot be told then. */
+  readonly complete: boolean;
   /** Answers by status code, extensions left out. References are followed; one that leads nowhere is left out. */
   readonly responses: ReadonlyMap<string, ObjectNode>;
 }
@@ -109,7 +111,9 @@ function readOperation(
     if (answer !== undefined) responses.set(status, answer);
   }
   const id = textOf(member(place.node, 'operationId'));
-  const operation = { ...place, parameters: [...own, ...kept], responses };
+  const written = [place.node, place.item].flatMap((holder) => items(member(holder, 'parameters')));
+  const complete = written.length === own.length + shared.length;
+  const operation = { ...place, parameters: [...own, ...kept], complete, responses };
   return id === undefined || id === '' ? operation : { ...operation, id };
 }
 

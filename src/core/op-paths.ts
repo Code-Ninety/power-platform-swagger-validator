@@ -135,7 +135,7 @@ function checkUsed(
 ): void {
   if (names === undefined) return;
   checkDefined(listed(connector, operation.node), names, report);
-  if (names.size === 0) return;
+  if (names.size === 0 || !operation.complete) return;
   const described = new Set(
     operation.parameters
       .filter((parameter) => textOf(member(parameter, 'in')) === 'path')

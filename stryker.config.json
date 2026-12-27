@@ -5,7 +5,18 @@
   "mutate": ["src/core/**/*.ts"],
   "concurrency": 2,
   "reporters": ["clear-text"],
-  "clearTextReporter": { "allowColor": false, "reportTests": false, "logTests": false },
-  "thresholds": { "high": 100, "low": 100, "break": 100 },
-  "tempDirName": ".stryker-tmp"
+  "clearTextReporter": {
+    "allowColor": false,
+    "reportTests": false,
+    "logTests": false
+  },
+  "thresholds": {
+    "high": 100,
+    "low": 100,
+    "break": 100
+  },
+  "tempDirName": ".stryker-tmp",
+  "vitest": {
+    "configFile": "vitest.mutation.config.ts"
+  }
 }

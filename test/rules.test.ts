@@ -50,6 +50,16 @@ describe('right files', () => {
   });
 });
 
+test('every message and repair, as a reader sees them', async () => {
+  const lines = WRONG.flatMap((wrong) =>
+    check(build(wrong)).map(
+      ({ rule, level, message, fix, line, column }) =>
+        `${line}:${column} ${level} ${rule}\n  ${message}\n  ${fix}\n`,
+    ),
+  );
+  await expect([...new Set(lines)].join('')).toMatchFileSnapshot('cases/messages.txt');
+});
+
 describe('the list of rules', () => {
   const checked = RULES.filter((rule) => 'level' in rule).map(({ name }) => name);
 

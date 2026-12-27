@@ -71,14 +71,29 @@ describe('operations', () => {
 });
 
 describe('follow', () => {
+  const more = {
+    '/definitions/Many': { type: 'object', allOf: Array.from({ length: 11 }, () => ({})) },
+    '/definitions/a~1b~0c%': {},
+  };
   const target = (reference: unknown, set = {}) => {
-    const connector = open({ set: { '/definitions/Test': { $ref: reference }, ...set } });
+    const connector = open({ set: { ...more, '/definitions/Test': { $ref: reference }, ...set } });
     return where(connector.follow(definition(connector, 'Test'), 'definitions'));
   };
 
   test.each([
     ['#/definitions/Depot', '/definitions/Depot'],
     ['#/definitions/Parcel/properties/id', '/definitions/Parcel/properties/id'],
+    ['#/definitions/Many/allOf/1', '/definitions/Many/allOf/1'],
+    ['#/definitions/Many/allOf/10', '/definitions/Many/allOf/10'],
+    ['#/definitions/Many/allOf/01', undefined],
+    ['#/definitions/Many/allOf/1x', undefined],
+    ['#/definitions/Many/allOf/', undefined],
+    ['#/definitions/Many/allOf/11', undefined],
+    ['#/definitions/Many/type/a', undefined],
+    ['#/definitions/Missing/properties/id', undefined],
+    ['#/definitions/a~1b%7E0c%25', '/definitions/a~1b~0c%'],
+    ['#/definitions/a~1b~0c%', '/definitions/a~1b~0c%'],
+    ['#/definitions/%', undefined],
     ['#/definitions/Missing', undefined],
     ['#/definitions/toString', undefined],
     ['#/parameters/ParcelId', undefined],

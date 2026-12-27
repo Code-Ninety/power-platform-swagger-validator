@@ -51,6 +51,7 @@ export function lookUp(
   const bodies = operation.parameters.filter(isBody);
   const prefixed = rest.length > 0 ? bodies.find((body) => nameOf(body) === first) : undefined;
   if (prefixed !== undefined) return inBody(connector, prefixed, rest);
+  if (!operation.complete) return 'unknown';
   const [body] = bodies;
   if (body === undefined) return 'absent';
   if (properties) return inBody(connector, body, name.split('/'));

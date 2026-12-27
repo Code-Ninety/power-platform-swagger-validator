@@ -153,6 +153,18 @@ describe('a repair', () => {
 });
 
 describe('Problems', () => {
+  test('of one place stand in the order of their names', () => {
+    const problems = new Problems(new Set(), 5);
+    for (const rule of ['UrlNotValid', 'BasePathNotValid', 'TagRedefined']) {
+      problems.add(problem(0, rule));
+    }
+    expect(problems.findings('a').map(({ rule }) => rule)).toEqual([
+      'BasePathNotValid',
+      'TagRedefined',
+      'UrlNotValid',
+    ]);
+  });
+
   const problem = (offset: number, rule = 'BasePathNotValid') => ({
     rule,
     message: 'M.',
@@ -204,6 +216,12 @@ describe('check', () => {
     expect(() => check(text, { ignore: ['BasePath'] })).toThrow(
       new RangeError('There is no rule "BasePath".'),
     );
+  });
+
+  test('takes the names of our own findings', () => {
+    const own = ['json-syntax', 'too-deep', 'too-large', 'not-a-connector', 'duplicate-key'];
+    expect(check('[]', { ignore: own })).toEqual([]);
+    expect(check('[', { ignore: own })).toEqual([]);
   });
 
   test('finds a key that is there twice', () => {

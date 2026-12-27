@@ -51,7 +51,14 @@ function checkAnswerSchemas(operation: Operation, report: Report): void {
       'Keep the schema of the answer for success.',
     );
   }
-  const success = ['200', '201'].some((status) => responses.get(status)?.members.has('schema'));
+  // An answer that leads nowhere is reported as such; it may have been meant to have a schema.
+  const written = member(node, 'responses');
+  const success = ['200', '201'].some((status) => {
+    const answer = responses.get(status);
+    return answer === undefined
+      ? member(member(written, status), '$ref') !== undefined
+      : answer.members.has('schema');
+  });
   const content = [item, node].some((holder) =>
     member(member(holder, 'x-ms-notification-content'), 'schema'),
   );
