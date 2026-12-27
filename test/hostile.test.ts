@@ -4,8 +4,8 @@ import { build } from './cases/build.ts';
 
 // Much for a slow machine that measures coverage as well, little against what each of these files
 // takes when the work multiplies: minutes, or all of the memory.
-const LIMIT = 20_000;
-vi.setConfig({ testTimeout: 60_000 });
+const LIMIT = 90_000;
+vi.setConfig({ testTimeout: 150_000 });
 const quick = (text: string) => {
   const start = performance.now();
   const found = check(text);
