@@ -10,12 +10,12 @@ const SUCCESS = /^2\d\d$/;
 export function checkOutput(call: Call, context: Context): void {
   const answer = answerOf(call, context);
   if (answer === undefined) return;
-  const { kind, node } = call;
+  const { kind } = call;
   if (kind === 'schema') checkPath(call, answer, 'value-path', context);
   else if (kind === 'properties') checkPath(call, answer, 'itemValuePath', context);
   else if (kind === 'values') {
     checkItems(call, answer, 'value-collection', ['value-path', 'value-title'], context);
-  } else if (node.members.has('itemsPath')) {
+  } else {
     checkItems(call, answer, 'itemsPath', ['itemValuePath', 'itemTitlePath'], context);
   }
 }

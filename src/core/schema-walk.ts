@@ -93,7 +93,8 @@ export function pathWalker(follow: Follow): Connector['schemaAt'] {
   return (schema, path) => {
     let found: ObjectNode | 'missing' | 'unknown' = follow(schema, 'definitions') ?? 'unknown';
     for (const name of path === '' ? [] : path.split('/')) {
-      if (typeof found === 'string') return 'unknown';
+      // A property that is not there has nothing below it either.
+      if (typeof found === 'string') return found;
       found = step(found, name);
     }
     return found;

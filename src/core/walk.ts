@@ -1,7 +1,8 @@
 // Every object of the file at the place where it is written, with its kind. References are not
-// followed here, and nothing below `x-` keys or inside data is taken for an object of OpenAPI.
+// followed here, and apart from the schema of a notification,
+// nothing below `x-` keys or inside data is taken for an object of OpenAPI.
 import type { JsonNode, ObjectNode } from './json.ts';
-import { asArray, asObject, entries } from './nodes.ts';
+import { asArray, asObject, entries, member } from './nodes.ts';
 import { type Kind, SHAPES, type Value } from './shapes.ts';
 
 export type Visit = (kind: Kind, node: ObjectNode) => void;
@@ -16,6 +17,12 @@ export function isReference(kind: Kind, node: ObjectNode): boolean {
 export function walk(node: ObjectNode, kind: Kind, visit: Visit): void {
   visit(kind, node);
   if (kind === 'requirement' || isReference(kind, node)) return;
+  // The one `x-` key whose schema is a schema of OpenAPI as well.
+  if (kind === 'pathItem' || kind === 'operation') {
+    const content = asObject(member(node, 'x-ms-notification-content'));
+    const schema = asObject(member(content, 'schema'));
+    if (schema !== undefined) walk(schema, 'schema', visit);
+  }
   for (const [name, value] of node.members) {
     const shape = SHAPES[kind].get(name);
     if (shape === undefined) continue;

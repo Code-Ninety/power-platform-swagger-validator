@@ -148,7 +148,8 @@ function compare(at: JsonNode, found: Named, wanted: Named, context: Context): v
       'Make the two types the same.',
     );
   }
-  if (wanted.required && !found.given) {
+  // With a default of its own the request can be made without a value from here.
+  if (wanted.required && !wanted.preset && !found.given) {
     context.report(
       'OperationParameterRequiredMismatch',
       at,
