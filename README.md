@@ -1,5 +1,7 @@
 # Swagger validator for a Power Platform custom connector
 
+[![Tests](https://github.com/Code-Ninety/power-platform-swagger-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/Code-Ninety/power-platform-swagger-validator/actions/workflows/ci.yml) [![Security](https://github.com/Code-Ninety/power-platform-swagger-validator/actions/workflows/security.yml/badge.svg)](https://github.com/Code-Ninety/power-platform-swagger-validator/actions/workflows/security.yml)
+
 This swagger validator checks the `apiDefinition.swagger.json` of a Power Platform custom connector against the rules Microsoft names for its own validator, and gives you the rule, the line and the repair.
 
 It is for people who build connectors for Power Automate, Power Apps, Copilot Studio or Logic Apps and want to find mistakes before an upload or a pull request. You need Node.js 22 or newer. There is no sign-in, and your file is sent nowhere.
@@ -95,6 +97,13 @@ npm run published
 
 Microsoft has no official set of wrong files. We made our own: at least one for each of the 138 rules, 336 in the main list, and 85 right files that come close to a mistake. `npm test` runs them. We have not compared the answers with Microsoft's own validator, because it needs a sign-in.
 
+Machines check every change, and [anyone can read the runs](https://github.com/Code-Ninety/power-platform-swagger-validator/actions):
+
+- More than 600 tests, on Linux, macOS and Windows with Node.js 22, 24 and 26. They cover 99% of the lines.
+- Microsoft's 1,219 published connectors: every finding has to be the settled one.
+- The browser page in Chrome: it works and sends nothing.
+- CodeQL, a search for secrets in the whole history, and an audit of the tools for known holes.
+
 ## What it does not do
 
 - It does not replace Microsoft's check. A clean answer is no promise that Microsoft accepts the file. Before you submit, run [`paconn validate`](https://learn.microsoft.com/en-us/connectors/custom-connectors/paconn-cli), which signs in and sends the file to Microsoft.
@@ -102,7 +111,7 @@ Microsoft has no official set of wrong files. We made our own: at least one for 
 - It does not take OpenAPI 3, because custom connectors do not either. It says so and stops.
 - It does not call your API, so it cannot tell whether the file describes it correctly.
 - It does not change your file. You make the repairs.
-- It has been run on macOS with Node.js 24 and in Chrome so far, not yet on Windows or Linux.
+- The browser page has been tried in Chrome only.
 
 ## How it works
 

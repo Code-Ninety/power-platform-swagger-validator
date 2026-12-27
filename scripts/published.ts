@@ -21,7 +21,7 @@ if (!existsSync(`${folder}/LICENSE`)) {
   git('init', '--quiet');
   git('config', 'core.longpaths', 'true');
   git('config', 'gc.auto', '0');
-  git('sparse-checkout', 'set', '--no-cone', '*.swagger.json', '/LICENSE');
+  git('sparse-checkout', 'set', '--no-cone', '*.[Ss]wagger.json', '/LICENSE');
   const source = 'https://github.com/microsoft/PowerPlatformConnectors';
   git('fetch', '--quiet', '--depth=1', '--filter=blob:none', source, expected.commit);
   git('config', 'remote.origin.url', source);
@@ -32,7 +32,8 @@ if (!existsSync(`${folder}/LICENSE`)) {
 assert.equal(git('rev-parse', 'HEAD').toString().trim(), expected.commit);
 
 const names = new Set(RULES.map(({ name }) => name));
-const files = globSync('**/*.swagger.json', { cwd: folder })
+// One of them is called apiDefinition.Swagger.json; only a Mac and Windows overlook the capital.
+const files = globSync('**/*.[Ss]wagger.json', { cwd: folder })
   .map((file) => file.replaceAll('\\', '/'))
   .filter((file) => !file.startsWith('templates/'))
   .sort();
