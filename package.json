@@ -1,6 +1,7 @@
 {
   "name": "power-platform-swagger-validator",
   "version": "0.1.0",
+  "mcpName": "io.github.Code-Ninety/power-platform-swagger-validator",
   "description": "Swagger validator for a Power Platform custom connector: gives the rule, the line and the repair",
   "license": "MIT",
   "author": "Code Ninety <engineering@codeninety.com>",
