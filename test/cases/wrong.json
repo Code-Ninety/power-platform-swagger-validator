@@ -2912,5 +2912,1717 @@
       "/paths/~1parcels/get/parameters/2/name": ""
     },
     "at": ["/paths/~1parcels/get/parameters/2/name"]
+  },
+  {
+    "rule": "OperationParameterStaticTypeMismatch",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "n",
+              "in": "query",
+              "type": "number"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "n": {
+            "value": "5"
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/parameters/n"]
+  },
+  {
+    "rule": "OperationParameterStaticTypeMismatch",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {
+                "type": "object",
+                "required": ["size"],
+                "properties": {
+                  "size": {
+                    "type": "integer"
+                  },
+                  "deep": {
+                    "type": "object",
+                    "properties": {
+                      "a": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "body/deep/a": {
+            "value": 1.5
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/parameters/body~1deep~1a"]
+  },
+  {
+    "rule": "OperationParameterNameNotFound",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {
+                "type": "object",
+                "required": ["size"],
+                "properties": {
+                  "size": {
+                    "type": "integer"
+                  },
+                  "deep": {
+                    "type": "object",
+                    "properties": {
+                      "a": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "body/depp": {
+            "value": 1
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/parameters/body~1depp"]
+  },
+  {
+    "rule": "OperationParameterNameNotFound",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {
+                "type": "object",
+                "required": ["size"],
+                "properties": {
+                  "size": {
+                    "type": "integer"
+                  },
+                  "deep": {
+                    "type": "object",
+                    "properties": {
+                      "a": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "size": {
+            "value": 1
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/parameters/size"]
+  },
+  {
+    "rule": "OperationParameterNameNotFound",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "status",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "statsu": {
+            "value": "a"
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/parameters/statsu"]
+  },
+  {
+    "rule": "OperationParameterTypeMismatch",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "n",
+              "in": "query",
+              "type": "integer"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "n": {
+            "parameterReference": "weight"
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "weight",
+        "in": "query",
+        "type": "number"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/parameters/n"]
+  },
+  {
+    "rule": "OperationParameterTypeMismatch",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "n",
+              "in": "query",
+              "type": "integer"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "n": {
+            "parameter": "weight"
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "weight",
+        "in": "query",
+        "type": "number"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/parameters/n"]
+  },
+  {
+    "rule": "OperationMissingRequiredProperty",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {
+                "type": "object",
+                "required": ["size"],
+                "properties": {
+                  "size": {
+                    "type": "integer"
+                  },
+                  "deep": {
+                    "type": "object",
+                    "properties": {
+                      "a": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": true
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {}
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list"]
+  },
+  {
+    "rule": "OperationMissingRequiredProperty",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {
+                "type": "object",
+                "required": ["size"],
+                "properties": {
+                  "size": {
+                    "type": "integer"
+                  },
+                  "deep": {
+                    "type": "object",
+                    "properties": {
+                      "a": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": true
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values": {
+        "operationId": "Target",
+        "parameters": {}
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values"]
+  },
+  {
+    "rule": "OperationMissingRequiredProperty",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "a",
+              "in": "query",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "ab",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "ab": {
+            "value": "x"
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list"]
+  },
+  {
+    "rule": "OperationMissingRequiredProperty",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "a",
+              "in": "query",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {
+                "type": "object",
+                "required": ["size"],
+                "properties": {
+                  "size": {
+                    "type": "integer"
+                  },
+                  "deep": {
+                    "type": "object",
+                    "properties": {
+                      "a": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values": {
+        "operationId": "Target",
+        "parameters": {
+          "size": 1
+        }
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values"]
+  },
+  {
+    "rule": "InvokedOperationShouldProduceProperty",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {},
+                    "deep": {
+                      "type": "object",
+                      "properties": {
+                        "a": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "itemValuePath": "key",
+        "itemTitlePath": "name"
+      }
+    },
+    "at": [
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/itemValuePath",
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/itemTitlePath"
+    ]
+  },
+  {
+    "rule": "InvokedOperationShouldProduceProperty",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {},
+                    "deep": {
+                      "type": "object",
+                      "properties": {
+                        "a": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "itemValuePath": "deep/b"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/itemValuePath"]
+  },
+  {
+    "rule": "InvokedOperationShouldProduceProperty",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {},
+                    "deep": {
+                      "type": "object",
+                      "properties": {
+                        "a": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values": {
+        "operationId": "Target",
+        "value-path": "key",
+        "value-title": "id"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/value-path"]
+  },
+  {
+    "rule": "InvokedOperationShouldProduceProperty",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [],
+          "responses": {
+            "202": {
+              "description": "a"
+            },
+            "201": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {},
+                    "deep": {
+                      "type": "object",
+                      "properties": {
+                        "a": {}
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "a"
+            },
+            "404": {
+              "description": "a"
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "itemValuePath": "key"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/itemValuePath"]
+  },
+  {
+    "rule": "InvokedOperationShouldProduceProperty",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [],
+          "responses": {
+            "201": {
+              "description": "a",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {},
+                        "deep": {
+                          "type": "object",
+                          "properties": {
+                            "a": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "a"
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "itemsPath": "values"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/itemsPath"]
+  },
+  {
+    "rule": "InvokedOperationShouldProduceProperty",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [],
+          "responses": {
+            "100": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {},
+                    "deep": {
+                      "type": "object",
+                      "properties": {
+                        "a": {}
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "203": {
+              "description": "a",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "a": {}
+                }
+              }
+            },
+            "202": {
+              "description": "a",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {},
+                        "deep": {
+                          "type": "object",
+                          "properties": {
+                            "a": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "itemsPath": "a"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/itemsPath"],
+    "also": [
+      ["OperationHasManyResponsesWithSchema", "/paths/~1target/post"],
+      ["SchemaDefinitionSetIncorrectly", "/paths/~1target/post"]
+    ]
+  },
+  {
+    "rule": "OperationIdNotFound",
+    "set": {
+      "/x-ms-capabilities/file-picker": {
+        "open": {
+          "operationId": "Open"
+        },
+        "browse": {
+          "operationId": "Browse"
+        }
+      }
+    },
+    "at": [
+      "/x-ms-capabilities/file-picker/open/operationId",
+      "/x-ms-capabilities/file-picker/browse/operationId"
+    ]
+  },
+  {
+    "rule": "OperationIdNotFound",
+    "set": {
+      "/paths/~1depots/get/x-ms-operation-context": {
+        "simulate": {
+          "operationId": "Test"
+        }
+      }
+    },
+    "at": ["/paths/~1depots/get/x-ms-operation-context/simulate/operationId"]
+  },
+  {
+    "rule": "OperationIdNotFound",
+    "set": {
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-tree": {
+        "open": {
+          "operationId": "Open"
+        },
+        "browse": {
+          "operationId": "Browse"
+        }
+      }
+    },
+    "at": [
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-tree/open/operationId",
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-tree/browse/operationId"
+    ]
+  },
+  {
+    "rule": "OperationIdNotFound",
+    "set": {
+      "/definitions/Parcel/properties/id/x-ms-dynamic-list": {
+        "operationId": "Ids"
+      }
+    },
+    "at": ["/definitions/Parcel/properties/id/x-ms-dynamic-list/operationId"]
+  },
+  {
+    "rule": "DynamicPropertiesItemValuePathMismatch",
+    "set": {
+      "/definitions/Depot/properties/name/x-ms-dynamic-schema": {
+        "operationId": "GetFields",
+        "parameters": {
+          "kind": "a",
+          "version": 1
+        },
+        "value-path": "schema/properties/properties"
+      },
+      "/definitions/Depot/properties/name/x-ms-dynamic-properties": {
+        "operationId": "GetFields",
+        "parameters": {
+          "kind": {
+            "value": "a"
+          },
+          "version": {
+            "value": 1
+          }
+        },
+        "itemValuePath": "schema"
+      }
+    },
+    "at": ["/definitions/Depot/properties/name/x-ms-dynamic-properties"]
+  },
+  {
+    "rule": "DynamicPropertiesItemValuePathMismatch",
+    "set": {
+      "/definitions/Depot/properties/name/x-ms-dynamic-schema": {
+        "operationId": "GetFields",
+        "parameters": {
+          "kind": "a",
+          "version": 1
+        },
+        "value-path": "properties"
+      },
+      "/definitions/Depot/properties/name/x-ms-dynamic-properties": {
+        "operationId": "GetFields",
+        "parameters": {
+          "kind": {
+            "value": "a"
+          },
+          "version": {
+            "value": 1
+          }
+        },
+        "itemValuePath": "schema"
+      }
+    },
+    "at": ["/definitions/Depot/properties/name/x-ms-dynamic-properties"],
+    "also": [
+      [
+        "InvokedOperationShouldProduceProperty",
+        "/definitions/Depot/properties/name/x-ms-dynamic-schema/value-path"
+      ]
+    ]
+  },
+  {
+    "rule": "OperationParameterRequiredMismatch",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {
+                "type": "object",
+                "required": ["size"],
+                "properties": {
+                  "size": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {},
+                    "deep": {
+                      "type": "object",
+                      "properties": {
+                        "a": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "body/size": {
+            "parameterReference": "more"
+          },
+          "body/note": {
+            "parameterReference": "more"
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "more",
+        "in": "query",
+        "type": "string"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/parameters/body~1size"]
+  },
+  {
+    "rule": "OperationParameterNameNotFound",
+    "set": {
+      "/paths/~1target": {
+        "post": {
+          "operationId": "Target",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "size": {}
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {},
+                    "deep": {
+                      "type": "object",
+                      "properties": {
+                        "a": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-list": {
+        "operationId": "Target",
+        "parameters": {
+          "boby/size": {
+            "value": 1
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-list/parameters/boby~1size"]
+  },
+  {
+    "rule": "NotificationUrlNotRequired",
+    "set": {
+      "/paths/~1hooks/post/parameters/0/schema": {
+        "type": "object",
+        "required": ["list", "map"],
+        "properties": {
+          "list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "x-ms-visibility": "internal",
+                  "x-ms-notification-url": true
+                }
+              }
+            }
+          },
+          "map": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "x-ms-visibility": "internal",
+                  "x-ms-notification-url": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": [
+      "/paths/~1hooks/post/parameters/0/schema/properties/list/items/properties/to",
+      "/paths/~1hooks/post/parameters/0/schema/properties/map/additionalProperties/properties/to"
+    ]
+  },
+  {
+    "rule": "NotificationUrlNotRequired",
+    "set": {
+      "/definitions/Target": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "x-ms-visibility": "internal",
+            "x-ms-notification-url": true
+          }
+        }
+      },
+      "/paths/~1hooks/post/parameters/0/schema": {
+        "type": "object",
+        "required": ["a"],
+        "properties": {
+          "a": {
+            "$ref": "#/definitions/Target"
+          }
+        }
+      }
+    },
+    "at": ["/definitions/Target/properties/to"]
+  },
+  {
+    "rule": "NotificationUrlNotInternal",
+    "set": {
+      "/definitions/Target": {
+        "type": "object",
+        "required": ["to"],
+        "properties": {
+          "to": {
+            "type": "string",
+            "x-ms-notification-url": true
+          }
+        }
+      },
+      "/paths/~1hooks/post/parameters/0/schema": {
+        "type": "object",
+        "required": ["a", "b"],
+        "properties": {
+          "a": {
+            "x-ms-visibility": "internal",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Target"
+              }
+            ]
+          },
+          "b": {
+            "$ref": "#/definitions/Target"
+          }
+        }
+      }
+    },
+    "at": ["/definitions/Target/properties/to"]
+  },
+  {
+    "rule": "PathParameterNotDefinedInTemplate",
+    "set": {
+      "/paths/~1depots/parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "x-ms-url-encoding": "single"
+        }
+      ]
+    },
+    "at": ["/paths/~1depots/parameters/0"],
+    "also": [
+      ["OperationMissingRequiredProperty", "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values"]
+    ]
+  },
+  {
+    "rule": "OperationMissingPathParameter",
+    "set": {
+      "/paths/~1extra~1{id}": {
+        "get": {
+          "operationId": "A",
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "parameters": [
+            {
+              "name": "id",
+              "in": "query",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "at": ["/paths/~1extra~1{id}/get"]
+  },
+  {
+    "rule": "OperationMissingPathParameter",
+    "set": {
+      "/paths/~1extra~1{id}": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "at": ["/paths/~1extra~1{id}/get"],
+    "also": [["OperationIdRequired", "/paths/~1extra~1{id}/get"]]
+  },
+  {
+    "rule": "StringBinaryNotSupportedForFormUrlEncoded",
+    "set": {
+      "/consumes": ["application/json", "application/x-www-form-urlencoded; charset=utf-8"],
+      "/paths/~1extra": {
+        "post": {
+          "operationId": "A",
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "parameters": [
+            {
+              "name": "f",
+              "in": "formData",
+              "type": "string",
+              "format": "binary"
+            }
+          ]
+        }
+      }
+    },
+    "at": ["/paths/~1extra/post/parameters/0"]
+  },
+  {
+    "rule": "ResponseExampleMustBeProducedByOperation",
+    "set": {
+      "/paths/~1extra": {
+        "get": {
+          "operationId": "A",
+          "responses": {
+            "200": {
+              "description": "a",
+              "schema": {
+                "type": "string"
+              },
+              "examples": {
+                "application/json": "a"
+              }
+            }
+          },
+          "produces": ["text/csv"]
+        }
+      }
+    },
+    "at": ["/paths/~1extra/get/responses/200/examples/application~1json"]
+  },
+  {
+    "rule": "RequiredLoopInSchemaNotAllowed",
+    "set": {
+      "/definitions/Extra": {
+        "allOf": [
+          {
+            "$ref": "#/definitions/Other"
+          }
+        ]
+      },
+      "/definitions/Other": {
+        "type": "object",
+        "required": ["a"],
+        "properties": {
+          "a": {
+            "$ref": "#/definitions/Extra"
+          }
+        }
+      }
+    },
+    "at": ["/definitions/Extra", "/definitions/Other"]
+  },
+  {
+    "rule": "DiscriminatorMustBeARequiredStringProperty",
+    "set": {
+      "/definitions/Extra": {
+        "type": "object",
+        "discriminator": "a",
+        "required": ["b"],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "at": ["/definitions/Extra/discriminator"]
+  },
+  {
+    "rule": "DiscriminatorMustBeARequiredStringProperty",
+    "set": {
+      "/definitions/Extra": {
+        "type": "object",
+        "discriminator": "a",
+        "required": ["a"],
+        "properties": {
+          "a": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "at": ["/definitions/Extra/discriminator"]
+  },
+  {
+    "rule": "ResponseMustBeDefaultOrHttpStatusCode",
+    "set": {
+      "/paths/~1depots/get/responses/2000": {
+        "description": "a"
+      },
+      "/paths/~1depots/get/responses/s200": {
+        "description": "a"
+      }
+    },
+    "at": ["/paths/~1depots/get/responses/2000", "/paths/~1depots/get/responses/s200"]
+  },
+  {
+    "rule": "DynamicExtensionDefinitionNotAllowedInParameter",
+    "set": {
+      "/paths/~1parcels/post/parameters/0/x-ms-dynamic-properties": {
+        "operationId": "None"
+      }
+    },
+    "at": ["/paths/~1parcels/post/parameters/0/x-ms-dynamic-properties"]
+  },
+  {
+    "rule": "ArrayHasNoItems",
+    "set": {
+      "/paths/~1depots/get/responses/200/headers": {
+        "X-A": {
+          "type": "array"
+        }
+      }
+    },
+    "at": ["/paths/~1depots/get/responses/200/headers/X-A"]
+  },
+  {
+    "rule": "SecurityRequirementMustBeDefined",
+    "remove": ["/securityDefinitions"],
+    "set": {
+      "/security": [
+        {
+          "login": []
+        }
+      ],
+      "/paths/~1labels/post/security": []
+    },
+    "at": ["/security/0/login"]
+  },
+  {
+    "rule": "OAuthSecurityRequirementValueMustBeScopeName",
+    "remove": ["/securityDefinitions/login/scopes"],
+    "at": ["/security/0/login/0"]
+  },
+  {
+    "rule": "InvokedOperationShouldProduceProperty",
+    "set": {
+      "/definitions/Closed": {
+        "type": "object",
+        "properties": {
+          "a": {}
+        },
+        "additionalProperties": false
+      },
+      "/paths/~1depots/get/responses/200/schema": {
+        "$ref": "#/definitions/Closed"
+      },
+      "/paths/~1parcels/get/parameters/0/x-ms-dynamic-values": {
+        "operationId": "ListDepots",
+        "value-collection": "value"
+      }
+    },
+    "at": ["/paths/~1parcels/get/parameters/0/x-ms-dynamic-values/value-collection"]
+  },
+  {
+    "rule": "JsonValueNotInEnum",
+    "set": {
+      "/securityDefinitions/more": {
+        "type": "apiKey",
+        "name": "a",
+        "in": "cookie"
+      }
+    },
+    "at": ["/securityDefinitions/more/in"]
+  },
+  {
+    "rule": "JsonValueNotInEnum",
+    "set": {
+      "/securityDefinitions/more": {
+        "type": "openid"
+      }
+    },
+    "at": ["/securityDefinitions/more/type"]
+  },
+  {
+    "rule": "JsonValueNotInEnum",
+    "set": {
+      "/securityDefinitions/more": {
+        "type": "oauth2",
+        "flow": "code",
+        "scopes": {}
+      }
+    },
+    "at": ["/securityDefinitions/more/flow"]
+  },
+  {
+    "rule": "JsonValueNotInEnum",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "q",
+        "in": "query",
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "collectionFormat": "comma"
+        },
+        "collectionFormat": "semicolon"
+      },
+      "/paths/~1depots/get/responses/200/headers": {
+        "X-A": {
+          "type": "text"
+        }
+      }
+    },
+    "at": [
+      "/paths/~1parcels/get/parameters/3/collectionFormat",
+      "/paths/~1parcels/get/parameters/3/items/collectionFormat",
+      "/paths/~1depots/get/responses/200/headers/X-A/type"
+    ]
+  },
+  {
+    "rule": "JsonValueNotInEnum",
+    "set": {
+      "/paths/~1depots/get/x-ms-api-annotation": {
+        "status": "production"
+      },
+      "/paths/~1depots/get/x-ms-visibility": ["internal"]
+    },
+    "at": ["/paths/~1depots/get/x-ms-api-annotation/status", "/paths/~1depots/get/x-ms-visibility"]
+  },
+  {
+    "rule": "JsonTypeIncorrect",
+    "set": {
+      "/definitions/Extra": {
+        "type": "object",
+        "additionalProperties": "yes"
+      },
+      "/definitions/More": {
+        "type": "string",
+        "maxLength": 1.5,
+        "title": 7,
+        "xml": []
+      }
+    },
+    "at": [
+      "/definitions/Extra/additionalProperties",
+      "/definitions/More/maxLength",
+      "/definitions/More/title",
+      "/definitions/More/xml"
+    ]
+  },
+  {
+    "rule": "JsonTypeIncorrect",
+    "set": {
+      "/definitions/Extra": {
+        "type": "object",
+        "properties": []
+      },
+      "/definitions/More": {
+        "allOf": {},
+        "enum": "a",
+        "minimum": "1"
+      }
+    },
+    "at": [
+      "/definitions/Extra/properties",
+      "/definitions/More/allOf",
+      "/definitions/More/enum",
+      "/definitions/More/minimum"
+    ]
+  },
+  {
+    "rule": "JsonTypeIncorrect",
+    "set": {
+      "/schemes": "https",
+      "/consumes": ["application/json", 7],
+      "/securityDefinitions/login/scopes/read": 7
+    },
+    "at": ["/schemes", "/consumes/1", "/securityDefinitions/login/scopes/read"]
+  },
+  {
+    "rule": "JsonTypeIncorrect",
+    "set": {
+      "/securityDefinitions/more": {
+        "type": "oauth2",
+        "flow": "implicit",
+        "authorizationUrl": "https://a.example",
+        "scopes": ["read"]
+      }
+    },
+    "at": ["/securityDefinitions/more/scopes"]
+  },
+  {
+    "rule": "JsonTypeIncorrect",
+    "set": {
+      "/security/0/login": ["read", 7]
+    },
+    "at": ["/security/0/login/1"]
+  },
+  {
+    "rule": "SecuritySchemePropertyRequired",
+    "set": {
+      "/securityDefinitions/more": {
+        "type": "oauth2",
+        "flow": "implicit",
+        "scopes": {}
+      },
+      "/securityDefinitions/a": {
+        "type": "oauth2",
+        "flow": "password",
+        "scopes": {}
+      },
+      "/securityDefinitions/b": {
+        "type": "oauth2",
+        "flow": "application",
+        "scopes": {}
+      }
+    },
+    "at": ["/securityDefinitions/more", "/securityDefinitions/a", "/securityDefinitions/b"]
+  },
+  {
+    "rule": "ContactEmailNotValid",
+    "set": {
+      "/info/contact/email": "a@b.example@c.example"
+    },
+    "at": ["/info/contact/email"]
+  },
+  {
+    "rule": "ContactEmailNotValid",
+    "set": {
+      "/info/contact/email": "a@example"
+    },
+    "at": ["/info/contact/email"]
+  },
+  {
+    "rule": "ContactEmailNotValid",
+    "set": {
+      "/info/contact/email": "a@b_c.example"
+    },
+    "at": ["/info/contact/email"]
+  },
+  {
+    "rule": "UrlNotValid",
+    "set": {
+      "/info/contact/url": "see https://a.example"
+    },
+    "at": ["/info/contact/url"]
+  },
+  {
+    "rule": "HostNameNotValid",
+    "set": {
+      "/host": "a%zz.example"
+    },
+    "at": ["/host"]
+  },
+  {
+    "rule": "MimeTypeNotValid",
+    "set": {
+      "/consumes": ["application/json", "application/json text"]
+    },
+    "at": ["/consumes/1"]
+  },
+  {
+    "rule": "PatternShouldBeValidRegularExpression",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "q",
+        "in": "query",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "["
+        }
+      },
+      "/paths/~1depots/get/responses/200/headers": {
+        "X-A": {
+          "type": "string",
+          "pattern": "("
+        }
+      }
+    },
+    "at": [
+      "/paths/~1parcels/get/parameters/3/items/pattern",
+      "/paths/~1depots/get/responses/200/headers/X-A/pattern"
+    ]
+  },
+  {
+    "rule": "ArrayDuplicateValue",
+    "set": {
+      "/paths/~1labels/post/consumes": ["multipart/form-data", "multipart/form-data"],
+      "/security": [
+        {
+          "login": ["read"]
+        },
+        {
+          "login": ["read"]
+        }
+      ],
+      "/definitions/Extra": {
+        "type": "object",
+        "enum": [
+          {
+            "a": 1,
+            "b": [1, 2]
+          },
+          {
+            "b": [1, 2],
+            "a": 1
+          },
+          {
+            "a": 1,
+            "b": [12]
+          },
+          {
+            "a": 1
+          }
+        ]
+      }
+    },
+    "at": ["/paths/~1labels/post/consumes/1", "/security/1", "/definitions/Extra/enum/1"]
+  },
+  {
+    "rule": "InvalidEnumValue",
+    "set": {
+      "/paths/~1parcels/get/parameters/3": {
+        "name": "q",
+        "in": "query",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [1]
+        }
+      },
+      "/paths/~1depots/get/responses/200/headers": {
+        "X-A": {
+          "type": "string",
+          "enum": [true]
+        }
+      }
+    },
+    "at": [
+      "/paths/~1parcels/get/parameters/3/items/enum/0",
+      "/paths/~1depots/get/responses/200/headers/X-A/enum/0"
+    ]
+  },
+  {
+    "rule": "MultipleOfMustBeGreaterThanZero",
+    "set": {
+      "/definitions/Extra": {
+        "type": "number",
+        "multipleOf": -1
+      }
+    },
+    "at": ["/definitions/Extra/multipleOf"]
+  },
+  {
+    "rule": "ExtensionNameNotValid",
+    "set": {
+      "/definitions/Extra": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "nullable": true
+        }
+      }
+    },
+    "at": ["/definitions/Extra/additionalProperties/nullable"]
+  },
+  {
+    "rule": "ExtensionNameNotValid",
+    "set": {
+      "/paths/~1depots/get/x-ms-notification-content": {
+        "description": "a",
+        "schema": {
+          "type": "string",
+          "nullable": true
+        }
+      }
+    },
+    "at": ["/paths/~1depots/get/x-ms-notification-content/schema/nullable"]
   }
 ]

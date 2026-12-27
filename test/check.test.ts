@@ -247,6 +247,46 @@ describe('check', () => {
     expect(check(text)).toMatchObject([{ level: 'error', ...expected }]);
   });
 
+  test.each([
+    [
+      '{"a": 1,}',
+      'A key in double quotes is expected.',
+      'Correct the text at this place; comments and trailing commas are not allowed.',
+    ],
+    [
+      '['.repeat(101),
+      'More than 100 lists and objects inside each other.',
+      'Move repeated parts into "definitions" and point to them with "$ref".',
+    ],
+    [
+      '{}',
+      'This is not the definition of a connector.',
+      'Choose the file "apiDefinition.swagger.json".',
+    ],
+    [
+      '{"openapi": "3.0.1"}',
+      'The file is OpenAPI 3, but connectors take only OpenAPI 2.0.',
+      'Convert the definition to OpenAPI 2.0, with "swagger": "2.0".',
+    ],
+    [
+      '{"swagger": "2.0", "info": {"title": "a", "title": "a", "version": "1"}, "paths": {}}',
+      'A key stands twice in one object; only the last one counts.',
+      'Remove one of the two.',
+    ],
+  ])('says about %j what to do', (text, message, fix) => {
+    expect(check(text)).toMatchObject([{ message, fix }]);
+  });
+
+  test.each(['swagger', 'info', 'paths'])('takes a file with only %j for a connector', (key) => {
+    const rules = check(JSON.stringify({ [key]: {} })).map(({ rule }) => rule);
+    expect(rules).toContain('RequiredPropertyMissing');
+  });
+
+  test('judges a file that has both versions by its own', () => {
+    const text = build({ set: { '/openapi': '3.0.1' } });
+    expect(check(text).map(({ rule }) => rule)).toEqual(['ExtensionNameNotValid']);
+  });
+
   test('reads a file with a byte order mark', () => {
     expect(check(`\ufeff${CONNECTOR}`)).toEqual([]);
   });

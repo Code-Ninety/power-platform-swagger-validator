@@ -16,7 +16,7 @@ const errorOf = (text: string) => {
   try {
     parseJson(text);
   } catch (error) {
-    if (error instanceof JsonError) return [error.rule, error.offset];
+    if (error instanceof JsonError) return [error.rule, error.offset, error.message];
     throw error;
   }
   return undefined;
@@ -25,6 +25,12 @@ const all = (node: JsonNode): JsonNode[] => {
   const inside = node.kind === 'object' ? [...node.members.values()] : [];
   return [node, ...(node.kind === 'array' ? node.items : inside).flatMap(all)];
 };
+
+const tooDeep = (offset: number) => [
+  'too-deep',
+  offset,
+  'More than 100 lists and objects inside each other.',
+];
 
 describe('parseJson', () => {
   test('gives the values of JSON.parse', async () => {
@@ -106,30 +112,43 @@ describe('parseJson', () => {
   });
 
   test.each([
-    ['', 0],
-    ['{"a": 1,}', 8],
-    ['{"a" 1}', 5],
-    ['[1 2]', 3],
-    ['{} {}', 3],
-    ['{"a": "x\ny"}', 8],
-    ['{\n  // note\n}', 4],
-    ["{'a': 1}", 1],
-    ['[01]', 2],
-    ['["\\x"]', 2],
-    ['["abc', 1],
-    ['{"a": [1', 8],
-  ])('says where %j goes wrong', (text, offset) => {
-    expect(errorOf(text)).toEqual(['json-syntax', offset]);
+    ['', 0, 'A value is expected.'],
+    ['{"a": 1,}', 8, 'A key in double quotes is expected.'],
+    ['{"a" 1}', 5, 'A colon is expected.'],
+    ['[1 2]', 3, 'A comma or "]" is expected.'],
+    ['{"a": 1]', 7, 'A comma or "}" is expected.'],
+    ['{} {}', 3, 'Text follows the end of the value.'],
+    ['{"a": "x\ny"}', 8, 'A control character stands inside a string.'],
+    ['{\n  // note\n}', 4, 'A key in double quotes is expected.'],
+    ["{'a': 1}", 1, 'A key in double quotes is expected.'],
+    ['[01]', 2, 'A comma or "]" is expected.'],
+    ['["\\x"]', 2, 'A string holds an unknown escape.'],
+    ['["\\x0041"]', 2, 'A string holds an unknown escape.'],
+    ['["\\u004"]', 2, 'A string holds an unknown escape.'],
+    ['["abc', 1, 'A string is not closed.'],
+    ['{"a": [1', 8, 'A comma or "]" is expected.'],
+  ])('says where %j goes wrong', (text, offset, message) => {
+    expect(errorOf(text)).toEqual(['json-syntax', offset, message]);
+  });
+
+  test('knows every escape', () => {
+    const text = String.raw`"\"\\\/\b\f\n\r\t\u00e9\uD83D\uDE00"`;
+    expect(plain(parseJson(text).root)).toBe('"\\/\b\f\n\r\té😀');
   });
 
   test('stops at 100 lists and objects inside each other', () => {
     expect(errorOf('['.repeat(100) + ']'.repeat(100))).toBeUndefined();
-    expect(errorOf('['.repeat(101) + ']'.repeat(101))).toEqual(['too-deep', 100]);
-    expect(errorOf('{"a":'.repeat(1_000_000))).toEqual(['too-deep', 500]);
+    expect(errorOf('['.repeat(101) + ']'.repeat(101))).toEqual(tooDeep(100));
+    expect(errorOf('{"a":'.repeat(1_000_000))).toEqual(tooDeep(500));
   });
 });
 
 describe('lineCounter', () => {
+  test('counts a byte order mark as no column', () => {
+    expect(lineCounter('\ufeffab')(1)).toEqual({ line: 1, column: 1 });
+    expect(lineCounter('a\ufeff')(1)).toEqual({ line: 1, column: 2 });
+  });
+
   test('counts lines after LF, CR LF and CR', () => {
     const at = lineCounter('ab\nc\r\n\rd😀e');
     expect([0, 2, 3, 6, 7, 10].map((offset) => at(offset))).toEqual([

@@ -793,3 +793,273 @@
 72:13 error RequiredValueEmpty
   The required "name" is empty.
   Give "name" a value.
+53:17 error OperationParameterStaticTypeMismatch
+  The fixed value is of type string, but the parameter is of type "number".
+  Write a value of type "number".
+53:17 error OperationParameterStaticTypeMismatch
+  The fixed value is of type number, but the parameter is of type "integer".
+  Write a value of type "integer".
+53:17 error OperationParameterNameNotFound
+  "Target" has no parameter "body/depp".
+  Name a parameter that it has.
+53:17 error OperationParameterNameNotFound
+  "Target" has no parameter "size".
+  Name a parameter that it has.
+53:17 error OperationParameterNameNotFound
+  "Target" has no parameter "statsu".
+  Write "status".
+53:17 error OperationParameterTypeMismatch
+  A value of type "number" is handed to a parameter of type "integer".
+  Make the two types the same.
+50:13 error OperationMissingRequiredProperty
+  "Target" requires "body", which is not handed over.
+  Add "body" to "parameters".
+43:13 error OperationMissingRequiredProperty
+  "Target" requires "body", which is not handed over.
+  Add "body" to "parameters".
+50:13 error OperationMissingRequiredProperty
+  "Target" requires "a", which is not handed over.
+  Add "a" to "parameters".
+43:13 error OperationMissingRequiredProperty
+  "Target" requires "a", which is not handed over.
+  Add "a" to "parameters".
+52:15 error InvokedOperationShouldProduceProperty
+  The answer of "Target" has no property "key".
+  Name a property that "Target" returns.
+53:15 error InvokedOperationShouldProduceProperty
+  The answer of "Target" has no property "name".
+  Name a property that "Target" returns.
+52:15 error InvokedOperationShouldProduceProperty
+  The answer of "Target" has no property "deep/b".
+  Name a property that "Target" returns.
+45:15 error InvokedOperationShouldProduceProperty
+  The answer of "Target" has no property "key".
+  Name a property that "Target" returns.
+52:15 error InvokedOperationShouldProduceProperty
+  The answer of "Target" has no property "values".
+  Name a property that "Target" returns.
+52:15 error InvokedOperationShouldProduceProperty
+  The answer of "Target" has no property "a".
+  Name a property that "Target" returns.
+370:7 warning OperationHasManyResponsesWithSchema
+  More than one answer has a schema, and the designer uses only one.
+  Keep the schema of the answer for success.
+370:7 warning SchemaDefinitionSetIncorrectly
+  No "200" or "201" answer has a schema, so the designer shows no output.
+  Add a "schema" to the answer for success.
+490:9 error OperationIdNotFound
+  There is no operation with the id "Open".
+  Name an operation of this file.
+493:9 error OperationIdNotFound
+  There is no operation with the id "Browse".
+  Name an operation of this file.
+224:13 error OperationIdNotFound
+  There is no operation with the id "Test".
+  Name an operation of this file.
+52:17 error OperationIdNotFound
+  There is no operation with the id "Open".
+  Name an operation of this file.
+55:17 error OperationIdNotFound
+  There is no operation with the id "Browse".
+  Name an operation of this file.
+388:13 error OperationIdNotFound
+  There is no operation with the id "Ids".
+  Name an operation of this file.
+445:11 error DynamicPropertiesItemValuePathMismatch
+  The "itemValuePath" does not agree with the "value-path" beside it.
+  Write "schema/properties" as "itemValuePath".
+443:13 error InvokedOperationShouldProduceProperty
+  The answer of "GetFields" has no property "properties".
+  Name a property that "GetFields" returns.
+445:11 error DynamicPropertiesItemValuePathMismatch
+  The "itemValuePath" does not agree with the "value-path" beside it.
+  Remove "itemValuePath".
+53:17 warning OperationParameterRequiredMismatch
+  The parameter is required there, but its source here is optional and has no default.
+  Make the source required, or give it a default.
+53:17 error OperationParameterNameNotFound
+  "Target" has no parameter "boby/size".
+  Name a parameter that it has.
+326:23 error NotificationUrlNotRequired
+  The notification URL, or an object above it, is not required.
+  List each step to it in "required".
+339:23 error NotificationUrlNotRequired
+  The notification URL, or an object above it, is not required.
+  List each step to it in "required".
+435:9 error NotificationUrlNotRequired
+  The notification URL, or an object above it, is not required.
+  List each step to it in "required".
+447:9 error NotificationUrlNotInternal
+  The notification URL is shown to the person who builds the flow.
+  Add "x-ms-visibility": "internal".
+43:13 error OperationMissingRequiredProperty
+  "ListDepots" requires "id", which is not handed over.
+  Add "id" to "parameters".
+224:9 error PathParameterNotDefinedInTemplate
+  The path parameter "id" is not in the path.
+  Add "{id}" to the path, or change "in".
+366:7 error OperationMissingPathParameter
+  The path names "id", but "A" has no such path parameter.
+  Add a parameter "id" with "in": "path".
+366:7 error OperationIdRequired
+  The operation has no "operationId".
+  Add an "operationId" that no other operation has.
+366:7 error OperationMissingPathParameter
+  The path names "id", but the operation has no such path parameter.
+  Add a parameter "id" with "in": "path".
+378:11 error StringBinaryNotSupportedForFormUrlEncoded
+  A binary string cannot be sent as "application/x-www-form-urlencoded".
+  Use "multipart/form-data", or "format": "byte".
+375:15 error ResponseExampleMustBeProducedByOperation
+  The operation does not produce the type "application/json" of this example.
+  Add "application/json" to "produces", or remove the example.
+440:5 error RequiredLoopInSchemaNotAllowed
+  The definition "Extra" contains itself through required properties.
+  Make one property of this circle optional.
+447:5 error RequiredLoopInSchemaNotAllowed
+  The definition "Other" contains itself through required properties.
+  Make one property of this circle optional.
+442:7 error DiscriminatorMustBeARequiredStringProperty
+  The discriminator "a" is not a required property of type string.
+  Describe "a" as a string and list it in "required".
+221:11 error ResponseMustBeDefaultOrHttpStatusCode
+  The response "2000" is neither "default" nor an HTTP status code.
+  Write a code such as "200", or "default".
+224:11 error ResponseMustBeDefaultOrHttpStatusCode
+  The response "s200" is neither "default" nor an HTTP status code.
+  Write a code such as "200", or "default".
+113:13 error DynamicExtensionDefinitionNotAllowedInParameter
+  "x-ms-dynamic-properties" may not stand in the parameter itself.
+  Move it into the "schema" of the parameter.
+221:15 error ArrayHasNoItems
+  This is of type array, but has no "items".
+  Add "items" that describe one element.
+454:7 error SecurityRequirementMustBeDefined
+  The security "login" is not defined.
+  Add it to "securityDefinitions".
+472:9 error OAuthSecurityRequirementValueMustBeScopeName
+  "read" is not a scope of "login".
+  Remove it here, or add it to "scopes" of the definition.
+45:15 error InvokedOperationShouldProduceProperty
+  The answer of "ListDepots" has no property "value".
+  Name a property that "ListDepots" returns.
+474:7 error JsonValueNotInEnum
+  The value "cookie" is not allowed for "in".
+  Write one of "header" or "query".
+472:7 error JsonValueNotInEnum
+  The value "openid" is not allowed for "type".
+  Write one of "basic", "apiKey" or "oauth2".
+473:7 error JsonValueNotInEnum
+  The value "code" is not allowed for "flow".
+  Write one of "implicit", "password", "application" or "accessCode".
+88:15 error JsonValueNotInEnum
+  The value "comma" is not allowed for "collectionFormat".
+  Write one of "csv", "ssv", "tsv", "pipes" or "multi".
+90:13 error JsonValueNotInEnum
+  The value "semicolon" is not allowed for "collectionFormat".
+  Write one of "csv", "ssv", "tsv", "pipes" or "multi".
+235:17 error JsonValueNotInEnum
+  The value "text" is not allowed for "type".
+  Write one of "string", "number", "integer", "boolean", "array", "object", "null" or "file".
+205:9 error JsonValueNotInEnum
+  The value a array is not allowed for "x-ms-visibility".
+  Write one of "internal", "important", "advanced" or "none".
+225:11 error JsonValueNotInEnum
+  The value "production" is not allowed for "status".
+  Write "Production"; allowed are "Production" and "Preview".
+442:7 error JsonTypeIncorrect
+  "additionalProperties" has to be an object, true or false, not of type string.
+  Write an object, true or false here.
+446:7 error JsonTypeIncorrect
+  "maxLength" has to be a whole number, not of type number.
+  Write a whole number here.
+447:7 error JsonTypeIncorrect
+  "title" has to be a string, not of type integer.
+  Write a string here.
+448:7 error JsonTypeIncorrect
+  "xml" has to be an object, not of type array.
+  Write an object here.
+442:7 error JsonTypeIncorrect
+  "properties" has to be an object, not of type array.
+  Write an object here.
+445:7 error JsonTypeIncorrect
+  "allOf" has to be a list, not of type object.
+  Write a list here.
+446:7 error JsonTypeIncorrect
+  "enum" has to be a list, not of type string.
+  Write a list here.
+447:7 error JsonTypeIncorrect
+  "minimum" has to be a number, not of type string.
+  Write a number here.
+18:3 error JsonTypeIncorrect
+  "schemes" has to be a list, not of type string.
+  Write a list here.
+21:5 error JsonTypeIncorrect
+  This value has to be a string, not of type integer.
+  Write a string here.
+467:9 error JsonTypeIncorrect
+  "read" has to be a string, not of type integer.
+  Write a string here.
+475:7 error JsonTypeIncorrect
+  "scopes" has to be an object, not of type array.
+  Write an object here.
+476:9 error JsonTypeIncorrect
+  This value has to be a string, not of type integer.
+  Write a string here.
+471:5 error SecuritySchemePropertyRequired
+  This security definition of type "oauth2" has no "authorizationUrl".
+  Add "authorizationUrl".
+476:5 error SecuritySchemePropertyRequired
+  This security definition of type "oauth2" has no "tokenUrl".
+  Add "tokenUrl".
+481:5 error SecuritySchemePropertyRequired
+  This security definition of type "oauth2" has no "tokenUrl".
+  Add "tokenUrl".
+10:7 error ContactEmailNotValid
+  The contact address "a@b.example@c.example" is not an email address.
+  Write an address such as "help@example.com".
+10:7 error ContactEmailNotValid
+  The contact address "a@example" is not an email address.
+  Write an address such as "help@example.com".
+10:7 error ContactEmailNotValid
+  The contact address "a@b_c.example" is not an email address.
+  Write an address such as "help@example.com".
+9:7 error UrlNotValid
+  The address "see https://a.example" is not a full URL.
+  Write the whole address, such as "https://example.com/help".
+16:3 error HostNameNotValid
+  The host "a%zz.example" is not a host name.
+  Write the name alone, such as "api.example.com", without scheme or path.
+23:5 error MimeTypeNotValid
+  The MIME type "application/json text" is not of the form "type/subtype".
+  Write a type such as "application/json".
+85:15 error PatternShouldBeValidRegularExpression
+  The pattern "[" is not a regular expression.
+  Close every bracket, and escape the signs that are meant as text.
+232:17 error PatternShouldBeValidRegularExpression
+  The pattern "(" is not a regular expression.
+  Close every bracket, and escape the signs that are meant as text.
+268:11 error ArrayDuplicateValue
+  A value stands twice in this list.
+  Remove the second one.
+451:9 error ArrayDuplicateValue
+  A value stands twice in this list.
+  Remove the second one.
+507:5 error ArrayDuplicateValue
+  A value stands twice in this list.
+  Remove the second one.
+86:17 error InvalidEnumValue
+  This value of the "enum" is of type integer, but the type here is string.
+  Write a value of type string.
+235:19 error InvalidEnumValue
+  This value of the "enum" is of type boolean, but the type here is string.
+  Write a value of type string.
+442:7 error MultipleOfMustBeGreaterThanZero
+  The "multipleOf" is not greater than zero.
+  Write a number above zero.
+444:9 error ExtensionNameNotValid
+  OpenAPI 2.0 has no key "nullable" here.
+  Remove it, or write it as an extension, "x-nullable".
+226:13 error ExtensionNameNotValid
+  OpenAPI 2.0 has no key "nullable" here.
+  Remove it, or write it as an extension, "x-nullable".
