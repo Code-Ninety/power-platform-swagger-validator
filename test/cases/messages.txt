@@ -1,0 +1,795 @@
+138:11 error ApiAnnotationExtensionReplacementInfoForNonDeprecatedOperations
+  A replacement is named, but the operation is not deprecated.
+  Write "deprecated": true in the operation, or remove "replacement".
+138:11 error ApiAnnotationExtensionReplacementInfoMissingApiProperty
+  The replacement has no "api".
+  Add "api" to "replacement".
+138:11 error ApiAnnotationExtensionReplacementInfoMissingOperationIdProperty
+  The replacement has no "operationId".
+  Add "operationId" to "replacement".
+26:5 error ArrayDuplicateValue
+  A value stands twice in this list.
+  Remove the second one.
+58:15 error ArrayDuplicateValue
+  A value stands twice in this list.
+  Remove the second one.
+405:9 error ArrayDuplicateValue
+  A value stands twice in this list.
+  Remove the second one.
+478:5 error ArrayDuplicateValue
+  A value stands twice in this list.
+  Remove the second one.
+223:11 error BodyOrFormDataParameterInFetchOperationNotAllowed
+  A GET operation cannot have a body or form data.
+  Move the values into the query, or use POST.
+72:13 error ConnectionIdParameterNotAllowed
+  A parameter may not be called "connectionId".
+  Give the parameter another name.
+70:17 error DuplicateEnumValuesInExtension
+  The value "open" stands twice in "x-ms-enum-values".
+  Keep one entry for each value.
+366:7 error DuplicateOperationPath
+  The path "/parcels/{number}" is the same as an earlier one with this method.
+  Remove one of the two, or make the paths differ in a fixed segment.
+113:13 error DynamicExtensionDefinitionNotAllowedInParameter
+  "x-ms-dynamic-schema" may not stand in the parameter itself.
+  Move it into the "schema" of the parameter.
+173:19 error DynamicListExtensionRequiredForAmbiguousReferences
+  "kind" is a parameter and a property of the body.
+  Add "x-ms-dynamic-list" beside this, and give the full path there.
+173:19 error DynamicListExtensionRequiredForNonParameterReferences
+  "sort" is not a parameter but a property of the body.
+  Add "x-ms-dynamic-list" beside this, and give the full path there.
+173:19 error DynamicPropertiesExtensionRequiredForAmbiguousReferences
+  "kind" is a parameter and a property of the body.
+  Add "x-ms-dynamic-properties" beside this, and give the full path there.
+173:19 error DynamicPropertiesExtensionRequiredForNonParameterReferences
+  "sort" is not a parameter but a property of the body.
+  Add "x-ms-dynamic-properties" beside this, and give the full path there.
+175:17 error DynamicPropertiesExtensionRequiredForPropertiesValuePath
+  The "value-path" points to properties, but "x-ms-dynamic-properties" is missing.
+  Add "x-ms-dynamic-properties" that points to the whole schema.
+177:15 error DynamicPropertiesItemValuePathMismatch
+  The "itemValuePath" does not agree with the "value-path" beside it.
+  Write "schema" as "itemValuePath".
+80:15 error InvalidEnumValue
+  This value of the "enum" is of type string, but the type here is integer.
+  Write a value of type integer.
+402:13 error InvalidEnumValue
+  This value of the "enum" is of type string, but the type here is boolean.
+  Write a value of type boolean.
+66:17 error InvalidEnumValuesExtensionValue
+  The value "delivered" of "x-ms-enum-values" is not in the "enum".
+  Use a value of the "enum", or add this one to it.
+277:13 error InvalidFormDataParameterName
+  The formData name "größe" holds characters that are not plain ASCII.
+  Use only ASCII letters, digits and signs.
+102:11 error InvalidNextLinkNameValue
+  The value of "nextLinkName" is not supported.
+  Write "nextLink" or "@odata.nextLink".
+43:13 error InvokedOperationShouldProduceArray
+  "ListDepots" does not return a list here.
+  Set "value-collection" to the path of the list in the answer.
+46:15 error InvokedOperationShouldProduceArray
+  "ListDepots" does not return a list here.
+  Set "value-collection" to the path of the list in the answer.
+48:15 error InvokedOperationShouldProduceProperty
+  The answer of "ListDepots" has no property "title".
+  Name a property that "ListDepots" returns.
+46:15 error InvokedOperationShouldProduceProperty
+  The answer of "ListDepots" has no property "depots".
+  Name a property that "ListDepots" returns.
+340:9 error NotificationExtensionNotSupportedInWebhookOperation
+  A webhook operation cannot have "x-ms-notification".
+  Remove "x-ms-notification".
+101:9 error NotificationExtensionSupportedForTriggerOnly
+  Only a trigger can have "x-ms-notification".
+  Add "x-ms-trigger", or remove "x-ms-notification".
+103:11 error NotificationOperationMustBeWebhook
+  The operation named here is not a webhook.
+  Name the operation that registers the webhook.
+140:11 error OperationFamilyHasDuplicateRevisions
+  The family "GetParcel" has the revision 1 twice.
+  Give each operation of the family its own number.
+226:9 error OperationFamilyHasManyActiveOperations
+  The family "GetParcel" has more than two operations that are not deprecated.
+  Deprecate the older ones.
+139:9 warning OperationFamilyHasManyActiveProductionOperations
+  The family "GetParcel" has two operations in "Production" that are not deprecated.
+  Deprecate the earlier revision.
+123:9 warning OperationRevisionEmpty
+  This operation of the family "Other" has no "revision".
+  Add "revision" with a whole number.
+225:9 error OperationFamilyHasManyEmptyRevisions
+  The family "Other" has more than one operation without a revision.
+  Give each further operation its own "revision".
+225:9 warning OperationRevisionEmpty
+  This operation of the family "Other" has no "revision".
+  Add "revision" with a whole number.
+131:7 warning OperationHasManyResponsesWithSchema
+  More than one answer has a schema, and the designer uses only one.
+  Keep the schema of the answer for success.
+44:15 error OperationIdNotFound
+  There is no operation with the id "ListDepot".
+  Write "ListDepots".
+486:7 error OperationIdNotFound
+  There is no operation with the id "listDepots".
+  Write "ListDepots".
+342:13 error OperationIdNotFound
+  There is no operation with the id "Newest".
+  Name an operation of this file.
+103:9 error OperationIdNotUnique
+  The operation id "ListParcels" is used before.
+  Give this operation an id of its own.
+263:7 error OperationIdRequired
+  The operation has no "operationId".
+  Add an "operationId" that no other operation has.
+343:7 error OperationMissingPathParameter
+  The path names "hook", but "RemoveHook" has no such path parameter.
+  Add a parameter "hook" with "in": "path".
+167:15 error OperationMissingRequiredProperty
+  "GetFields" requires "version", which is not handed over.
+  Add "version" to "parameters".
+299:7 error OperationMustHaveNotificationContentExtension
+  This webhook does not describe what it receives.
+  Add "x-ms-notification-content" with a "schema" to the path.
+299:7 warning SchemaDefinitionSetIncorrectly
+  No "200" or "201" answer has a schema, so the designer shows no output.
+  Add a "schema" to the answer for success.
+343:7 error OperationMustHaveResponse
+  The operation has no response.
+  Add "responses" with at least a "200" answer.
+46:17 error OperationParameterNameNotFound
+  "ListDepots" has no parameter "region".
+  Name a parameter that it has.
+46:17 error OperationParameterNameNotFound
+  "ListParcels" has no parameter "zone".
+  Name a parameter that it has.
+170:19 warning OperationParameterRequiredMismatch
+  The parameter is required there, but its source here is optional and has no default.
+  Make the source required, or give it a default.
+180:19 warning OperationParameterRequiredMismatch
+  The parameter is required there, but its source here is optional and has no default.
+  Make the source required, or give it a default.
+79:11 error OperationParametersContainDuplicateParameter
+  The parameter "top" in "query" stands twice in this list.
+  Remove one of the two.
+114:11 error OperationParametersContainMultipleBodyParameters
+  There is a second body parameter here.
+  Keep one body parameter and put both contents into its "schema".
+173:19 error OperationParameterStaticTypeMismatch
+  The fixed value is of type string, but the parameter is of type "integer".
+  Write a value of type "integer".
+170:19 error OperationParameterTypeMismatch
+  A value of type "integer" is handed to a parameter of type "string".
+  Make the two types the same.
+180:19 error OperationParameterTypeMismatch
+  A value of type "integer" is handed to a parameter of type "string".
+  Make the two types the same.
+365:5 error OperationPathContainsUnsupportedCharacters
+  The path "/files/*" holds the wildcard "*".
+  Name the segment, or use a variable.
+365:5 error OperationPathMayNotContainQueryOrFragment
+  The path "/find?exact=true" holds a query or a fragment.
+  Describe query values as parameters, or encode the sign.
+365:5 error OperationPathMustStartWithSlash
+  The path "stock" does not start with a slash.
+  Write "/stock".
+365:5 error OperationPathTemplateNotValid
+  The path "/stock/{id" has a "{" or "}" that does not enclose a variable.
+  Close each variable within its segment, or encode the sign.
+365:5 error OperationPathTemplateNotValid
+  The path "/stock/id}" has a "{" or "}" that does not enclose a variable.
+  Close each variable within its segment, or encode the sign.
+365:5 error OperationPathVariablesContainDefaults
+  The path "/stock/{unit=kg}" sets a default with "=".
+  Write the name alone in the braces.
+101:9 warning OperationRevisionEmpty
+  This operation of the family "ListParcels" has no "revision".
+  Add "revision" with a whole number.
+305:7 warning OperationShouldHaveSuccessfulResponse
+  The operation has no answer for success.
+  Add a "200" or another 2xx answer.
+137:11 error OperationStatusAheadOfConnector
+  The operation is in "Production" while the connector is in "Preview".
+  Write "Preview" here, or raise the status of the connector.
+31:9 warning OperationSummaryTooLong
+  The summary has 120 characters.
+  Keep it below 120, and put the rest into "description".
+366:7 warning PartialDuplicateOperationPath
+  The path "/parcels/lost" can match the same request as "/parcels/{id}".
+  Make the paths differ in a fixed segment.
+347:11 error PathParameterMustBeRequired
+  A path parameter has to be required.
+  Write "required": true.
+79:11 error PathParameterNotDefinedInTemplate
+  The path parameter "page" is not in the path.
+  Add "{page}" to the path, or change "in".
+130:9 error PathParametersContainDuplicateParameter
+  The parameter "id" in "path" stands twice in this list.
+  Remove one of the two.
+374:9 error PathParametersContainMultipleBodyParameters
+  There is a second body parameter here.
+  Keep one body parameter and put both contents into its "schema".
+365:5 error PathRedefined
+  The path "/Parcels" differs from an earlier one only in capitals.
+  Keep one of the two paths.
+401:19 error SelectedItemValuePathNotAllowedInThisPosition
+  "selectedItemValuePath" may only stand in "browse" of "x-ms-dynamic-tree".
+  Use "value" or "parameterReference" here.
+275:11 error StringBinaryNotSupportedForFormUrlEncoded
+  A binary string cannot be sent as "application/x-www-form-urlencoded".
+  Use "multipart/form-data", or "format": "byte".
+305:7 error WebhookOperationsMissingNotificationUrlProperty
+  This webhook has no property for the notification URL.
+  Mark the property of the body with "x-ms-notification-url": true.
+416:9 error ArrayHasNoItems
+  This is of type array, but has no "items".
+  Add "items" that describe one element.
+79:11 error ArrayHasNoItems
+  This is of type array, but has no "items".
+  Add "items" that describe one element.
+380:7 error RequiredPropertyArrayEmpty
+  The list "required" is empty.
+  Remove "required", or name a property.
+18:3 error SchemesArrayEmpty
+  The list "schemes" is empty.
+  Write ["https"], or remove "schemes".
+366:7 error PathItemRefNotSuppored
+  A path cannot be a "$ref".
+  Write the operations of this path here.
+82:13 error FileParameterMustBeInFormData
+  A parameter of type file has to be in "formData".
+  Write "in": "formData".
+102:7 error ParameterListContainsFormDataAndBody
+  This operation has both a body parameter and formData.
+  Keep one of the two kinds.
+80:13 error ParameterReferenceNotFound
+  The reference "#/parameters/Page" leads nowhere.
+  Add it to "parameters", or point to an entry that is there.
+80:13 error ParameterReferenceNotValid
+  The reference here is not one to the "parameters" of this file.
+  Write a reference that starts with "#/parameters/".
+451:7 error ParameterRefLoopNotAllowed
+  The entry "Same" of "parameters" is itself a reference.
+  Write the entry out, or point to the other one directly.
+347:11 warning PathParameterMissingEncoding
+  The path parameter does not say how its value is encoded.
+  Add "x-ms-url-encoding": "single".
+78:13 error QueryParameterEncodingNotSupported
+  A query parameter supports only single encoding.
+  Write "single", or remove "x-ms-url-encoding".
+456:7 error ResponseRefLoopNotAllowed
+  The entry "Gone" of "responses" is itself a reference.
+  Write the entry out, or point to the other one directly.
+183:21 error SourcePropertyInternal
+  "kind" is internal, so its value is not known where it is used.
+  Make it visible, or hand over a fixed "value".
+415:11 error AdditionalPropertyNotAllowedAdjacentToRef
+  Nothing may stand beside "$ref", but "description" does.
+  Remove "description", or write it where the reference points.
+148:13 error AdditionalPropertyNotAllowedAdjacentToRef
+  Nothing may stand beside "$ref", but "description" does.
+  Remove "description", or write it where the reference points.
+17:3 error BasePathNotValid
+  The base path "v1" does not start with a slash.
+  Write "/v1".
+113:13 error BodyParameterPropertyNotValid
+  A body parameter cannot have "type".
+  Move it into the "schema" of the parameter, or remove it.
+10:7 error ContactEmailNotValid
+  The contact address "help" is not an email address.
+  Write an address such as "help@example.com".
+10:7 error ContactEmailNotValid
+  The contact address "help@" is not an email address.
+  Write an address such as "help@example.com".
+10:7 error ContactEmailNotValid
+  The contact address "help parcels@parcels.example" is not an email address.
+  Write an address such as "help@example.com".
+78:13 error DefaultValueMustMatchType
+  The default is of type string, but the type here is integer.
+  Write 10 without the quotes.
+392:11 error DefaultValueMustMatchType
+  The default is of type null, but the type here is number.
+  Write a default of type number, or remove it.
+412:11 error EnumMustContainAtLeastOneElement
+  The "enum" is empty.
+  List the allowed values, or remove "enum".
+101:9 error ExtensionNameNotValid
+  OpenAPI 2.0 has no key "ms-visibility" here.
+  Remove it, or write it as an extension, "x-ms-visibility".
+412:11 error ExtensionNameNotValid
+  OpenAPI 2.0 has no key "nullable" here.
+  Remove it, or write it as an extension, "x-nullable".
+16:3 error HostNameNotValid
+  The host "https://api.parcels.example" is not a host name.
+  Write the name alone, such as "api.example.com", without scheme or path.
+16:3 error HostNameNotValid
+  The host "api.parcels.example/v1" is not a host name.
+  Write the name alone, such as "api.example.com", without scheme or path.
+16:3 error HostNameNotValid
+  The host "{host}.parcels.example" is not a host name.
+  Write the name alone, such as "api.example.com", without scheme or path.
+71:11 warning InternalPropertyWithDefaultOptional
+  This is internal and has a default, but it is not required, so the default is not sent.
+  Make it required.
+424:9 warning InternalPropertyWithDefaultOptional
+  This is internal and has a default, but it is not required, so the default is not sent.
+  Make it required.
+424:9 error InvalidStringBinaryProperty
+  A property of a request body cannot be a binary string.
+  Use "format": "byte", or send the file as the whole body or in "formData".
+6:5 error JsonTypeIncorrect
+  "version" has to be a string, not of type integer.
+  Write a string here.
+101:9 error JsonTypeIncorrect
+  "deprecated" has to be true or false, not of type string.
+  Write true or false here.
+78:13 error JsonTypeIncorrect
+  "required" has to be true or false, not of type string.
+  Write true or false here.
+440:5 error JsonTypeIncorrect
+  "Extra" has to be an object, not of type array.
+  Write an object here.
+79:11 error JsonTypeIncorrect
+  This value has to be an object, not of type string.
+  Write an object here.
+418:11 error JsonTypeIncorrect
+  "items" has to be an object, not of type array.
+  Write an object here.
+73:13 error JsonValueNotInEnum
+  The value "cookie" is not allowed for "in".
+  Write one of "query", "header", "path", "formData" or "body".
+205:9 error JsonValueNotInEnum
+  The value "Internal" is not allowed for "x-ms-visibility".
+  Write "internal"; allowed are "internal", "important", "advanced" and "none".
+308:9 error JsonValueNotInEnum
+  The value "poll" is not allowed for "x-ms-trigger".
+  Write one of "single" or "batch".
+22:5 error MimeTypeNotValid
+  The MIME type "json" is not of the form "type/subtype".
+  Write a type such as "application/json".
+65:15 error MissingEnumValuesDisplayName
+  An entry of "x-ms-enum-values" has no "displayName".
+  Add a "displayName" that a reader understands.
+78:13 error MultipleOfMustBeGreaterThanZero
+  The "multipleOf" is not greater than zero.
+  Write a number above zero.
+405:9 error RequiredPropertyDefinitionMissing
+  The required property "from" is not described.
+  Add "from" to "properties", or remove it from "required".
+3:3 error RequiredPropertyMissing
+  The required "title" is missing here.
+  Add "title" to this object.
+116:11 error RequiredPropertyMissing
+  The required "description" is missing here.
+  Add "description" to this object.
+71:11 error RequiredPropertyMissing
+  The required "type" is missing here.
+  Add "type" to this object.
+423:11 error RequiredPropertyNotOnObject
+  Only an object can have "required", and this is of type "array".
+  Remove "required".
+407:9 error RequiredReadOnlyPropertyNotAllowedAsInput
+  The property "to" is read only and required, but it is part of a request.
+  Remove it from "required", or remove "readOnly".
+20:5 error SchemeNotValid
+  The scheme "ftp" is not one of OpenAPI 2.0.
+  Write "https".
+461:7 error SecuritySchemePropertyNotValid
+  A security definition of type "apiKey" cannot have "scopes".
+  Remove "scopes".
+462:5 error SecuritySchemePropertyRequired
+  This security definition of type "oauth2" has no "tokenUrl".
+  Add "tokenUrl".
+457:5 error SecuritySchemePropertyRequired
+  This security definition of type "apiKey" has no "in".
+  Add "in".
+2:3 error SpecificationVersionIncorrect
+  The value of "swagger" is not "2.0".
+  Write "swagger": "2.0" at the top of the file.
+1:1 error SpecificationVersionIncorrect
+  The file has no "swagger".
+  Write "swagger": "2.0" at the top of the file.
+484:7 error TagRedefined
+  The tag "Parcels" is defined twice.
+  Remove one of the two tags.
+9:7 error UrlNotValid
+  The address "www.parcels.example" is not a full URL.
+  Write the whole address, such as "https://example.com/help".
+106:11 error BodyParameterSchemaRequired
+  The body parameter has no "schema".
+  Add a "schema" that describes the body.
+339:11 warning DefaultResponseHasSchema
+  The "default" answer has a schema.
+  Move the schema to the answer with the status code it belongs to.
+412:11 error InvalidCustomEditorExtensionDictionaryValue
+  The dictionary editor needs an object that takes further properties.
+  Use "type": "object" with "additionalProperties", or remove "x-ms-editor".
+78:13 error NonBodyParameterSchemaNotValid
+  Only a body parameter may have a "schema".
+  Write "type" in the parameter instead.
+440:5 error RequiredLoopInSchemaNotAllowed
+  The definition "A" contains itself through required properties.
+  Make one property of this circle optional.
+451:5 error RequiredLoopInSchemaNotAllowed
+  The definition "B" contains itself through required properties.
+  Make one property of this circle optional.
+95:15 error ResponseExampleMustBeProducedByOperation
+  The operation does not produce the type "text/csv" of this example.
+  Add "text/csv" to "produces", or remove the example.
+90:15 error ResponseHeadersAreNotUnique
+  The header "x-total" stands twice; capitals do not count in header names.
+  Remove one of the two.
+100:11 error ResponseMustBeDefaultOrHttpStatusCode
+  The response "2XX" is neither "default" nor an HTTP status code.
+  Write a code such as "200", or "default".
+97:11 error ResponseMustBeDefaultOrHttpStatusCode
+  The response "600" is neither "default" nor an HTTP status code.
+  Write a code such as "200", or "default".
+147:13 error ResponseReferenceNotFound
+  The reference "#/responses/Missing" leads nowhere.
+  Add it to "responses", or point to an entry that is there.
+147:13 error ResponseReferenceNotValid
+  The reference here is not one to the "responses" of this file.
+  Write a reference that starts with "#/responses/".
+343:7 warning SchemaDefinitionSetIncorrectly
+  No "200" or "201" answer has a schema, so the designer shows no output.
+  Add a "schema" to the answer for success.
+373:13 error SchemaReferenceNotFound
+  The reference "#/definitions/parcel" leads nowhere.
+  Write "#/definitions/Parcel", or add the missing entry.
+414:11 error SchemaReferenceNotValid
+  The reference here is not one to the "definitions" of this file.
+  Write a reference that starts with "#/definitions/".
+441:7 error SchemaRefLoopNotAllowed
+  The definition "A" is a reference that leads back to itself.
+  Write the schema at one place of this circle.
+444:7 error SchemaRefLoopNotAllowed
+  The definition "B" is a reference that leads back to itself.
+  Write the schema at one place of this circle.
+400:11 error SchemaTypeFileNotValid
+  Only the whole schema of an answer may be of type file.
+  Use "type": "string" with a "format" here.
+20:5 error SchemeNotSupported
+  The scheme "wss" is not supported.
+  Write "https".
+476:9 error OAuthSecurityRequirementValueMustBeScopeName
+  "write" is not a scope of "login".
+  Use "read", or add it to "scopes" of the definition.
+285:13 error SecurityRequirementMustBeDefined
+  The security "Key" is not defined.
+  Use "key" or "login", or add it to "securityDefinitions".
+285:13 error SecurityRequirementMustHaveEmptyValue
+  The security "key" cannot name scopes.
+  Write an empty list, [].
+285:13 error SecurityRequirementMustHaveValue
+  The security "key" has no list of scopes.
+  Write a list, empty if no scopes are needed.
+78:13 error NotificationUrlNotAllowedInThisPosition
+  The notification URL may only stand in the body of a request.
+  Remove "x-ms-notification-url" here.
+320:17 error NotificationUrlNotInternal
+  The notification URL is shown to the person who builds the flow.
+  Add "x-ms-visibility": "internal".
+317:17 error NotificationUrlNotRequired
+  The notification URL, or an object above it, is not required.
+  List each step to it in "required".
+320:17 error NotificationUrlNotString
+  The notification URL is not of type string.
+  Write "type": "string".
+353:13 error AllowEmptyValueOnlyValidForQueryFormData
+  Only query and formData parameters may have "allowEmptyValue".
+  Remove "allowEmptyValue".
+439:7 error DiscriminatorMustBeARequiredStringProperty
+  The discriminator "name" is not a required property of type string.
+  Describe "name" as a string and list it in "required".
+392:11 error ExclusiveMaximumRequiresMaximum
+  There is an "exclusiveMaximum" here, but no "maximum".
+  Add "maximum", or remove "exclusiveMaximum".
+442:7 error ExclusiveMinimumRequiresMinimum
+  There is an "exclusiveMinimum" here, but no "minimum".
+  Add "minimum", or remove "exclusiveMinimum".
+421:11 error MaxItemsMustBeGreaterThanOrEqualToZero
+  The "maxItems" is below zero.
+  Write zero or more.
+442:7 error MaxLengthMustBeGreaterThanOrEqualToZero
+  The "maxLength" is below zero.
+  Write zero or more.
+442:7 error MaxPropertiesMustBeGreaterThanOrEqualToZero
+  The "maxProperties" is below zero.
+  Write zero or more.
+76:13 error MinimumShouldBeLessThanOrEqualToMaximum
+  The "minimum" of 101 is greater than the "maximum" of 100.
+  Lower "minimum" or raise "maximum".
+421:11 error MinItemsMustBeGreaterThanOrEqualToZero
+  The "minItems" is below zero.
+  Write zero or more.
+421:11 error MinItemsShouldBeLessThanOrEqualToMaxItems
+  The "minItems" of 11 is greater than the "maxItems" of 10.
+  Lower "minItems" or raise "maxItems".
+409:11 error MinLengthMustBeGreaterThanOrEqualToZero
+  The "minLength" is below zero.
+  Write zero or more.
+409:11 error MinLengthShouldBeLessThanOrEqualToMaxLength
+  The "minLength" of 201 is greater than the "maxLength" of 200.
+  Lower "minLength" or raise "maxLength".
+442:7 error MinPropertiesMustBeGreaterThanOrEqualToZero
+  The "minProperties" is below zero.
+  Write zero or more.
+411:11 error PatternShouldBeValidRegularExpression
+  The pattern "^(a|b" is not a regular expression.
+  Close every bracket, and escape the signs that are meant as text.
+6:5 error RequiredValueEmpty
+  The required "version" is empty.
+  Give "version" a value.
+98:13 error RequiredValueEmpty
+  The required "description" is empty.
+  Give "description" a value.
+113:13 error DynamicExtensionDefinitionNotAllowedInParameter
+  "x-ms-dynamic-values" may not stand in the parameter itself.
+  Move it into the "schema" of the parameter.
+113:13 error DynamicExtensionDefinitionNotAllowedInParameter
+  "x-ms-dynamic-list" may not stand in the parameter itself.
+  Move it into the "schema" of the parameter.
+113:13 error DynamicExtensionDefinitionNotAllowedInParameter
+  "x-ms-dynamic-tree" may not stand in the parameter itself.
+  Move it into the "schema" of the parameter.
+351:13 error PathParameterMustBeRequired
+  A path parameter has to be required.
+  Write "required": true.
+387:11 error PatternShouldBeValidRegularExpression
+  The pattern "(?:a" is not a regular expression.
+  Close every bracket, and escape the signs that are meant as text.
+319:21 error NotificationUrlNotRequired
+  The notification URL, or an object above it, is not required.
+  List each step to it in "required".
+128:11 error ParameterReferenceNotFound
+  The reference "#/parameters/Id" leads nowhere.
+  Add it to "parameters", or point to an entry that is there.
+229:13 error ParameterReferenceNotFound
+  The reference "#/parameters/Kind" leads nowhere.
+  Add it to "parameters", or point to an entry that is there.
+208:13 error ResponseReferenceNotFound
+  The reference "#/responses/Depots" leads nowhere.
+  Add it to "responses", or point to an entry that is there.
+311:13 error ParameterReferenceNotFound
+  The reference "#/parameters/Hook" leads nowhere.
+  Add it to "parameters", or point to an entry that is there.
+35:11 error ArrayDuplicateValue
+  A value stands twice in this list.
+  Remove the second one.
+20:5 error ArrayDuplicateValue
+  A value stands twice in this list.
+  Remove the second one.
+130:9 error BodyOrFormDataParameterInFetchOperationNotAllowed
+  A GET operation cannot have a body or form data.
+  Move the values into the query, or use POST.
+451:7 error ConnectionIdParameterNotAllowed
+  A parameter may not be called "connectionId".
+  Give the parameter another name.
+388:7 error DuplicateOperationPath
+  The path "/a/{y}/b" is the same as an earlier one with this method.
+  Remove one of the two, or make the paths differ in a fixed segment.
+173:19 error DynamicListExtensionRequiredForNonParameterReferences
+  "fields/sort" is not a parameter but a property of the body.
+  Add "x-ms-dynamic-list" beside this, and give the full path there.
+395:13 error InvalidEnumValue
+  This value of the "enum" is of type null, but the type here is number.
+  Write a value of type number.
+70:17 error InvalidEnumValuesExtensionValue
+  The value "Open" of "x-ms-enum-values" is not in the "enum".
+  Use a value of the "enum", or add this one to it.
+271:13 error InvalidFormDataParameterName
+  The formData name "標籤" holds characters that are not plain ASCII.
+  Use only ASCII letters, digits and signs.
+398:13 error InvokedOperationShouldProduceArray
+  "ListDepots" does not return a list here.
+  Set "itemsPath" to the path of the list in the answer.
+175:17 error InvokedOperationShouldProduceProperty
+  The answer of "GetFields" has no property "form".
+  Name a property that "GetFields" returns.
+187:17 error InvokedOperationShouldProduceProperty
+  The answer of "GetFields" has no property "form".
+  Name a property that "GetFields" returns.
+142:9 error OperationFamilyHasManyActiveOperations
+  The family "GetParcel" has more than two operations that are not deprecated.
+  Deprecate the older ones.
+102:7 warning OperationHasManyResponsesWithSchema
+  More than one answer has a schema, and the designer uses only one.
+  Keep the schema of the answer for success.
+134:7 warning OperationHasManyResponsesWithSchema
+  More than one answer has a schema, and the designer uses only one.
+  Keep the schema of the answer for success.
+394:15 error OperationIdNotFound
+  There is no operation with the id "ListFolders".
+  Name an operation of this file.
+344:9 error OperationIdNotUnique
+  The operation id "UploadLabel" is used before.
+  Give this operation an id of its own.
+366:7 error OperationMissingPathParameter
+  The path names "y", but "One" has no such path parameter.
+  Add a parameter "y" with "in": "path".
+43:13 error OperationMissingRequiredProperty
+  "ListDepots" requires "country", which is not handed over.
+  Add "country" to "parameters".
+55:17 error OperationParameterNameNotFound
+  "ListParcels" has no parameter "State".
+  Write "state".
+82:11 error OperationParametersContainDuplicateParameter
+  The parameter "tenant" in "header" stands twice in this list.
+  Remove one of the two.
+183:19 error OperationParameterStaticTypeMismatch
+  The fixed value is of type number, but the parameter is of type "integer".
+  Write a value of type "integer".
+173:19 error OperationParameterTypeMismatch
+  A value of type "array" is handed to a parameter of type "string".
+  Make the two types the same.
+183:19 error OperationParameterTypeMismatch
+  A value of type "array" is handed to a parameter of type "string".
+  Make the two types the same.
+365:5 error OperationPathMayNotContainQueryOrFragment
+  The path "/find#top" holds a query or a fragment.
+  Describe query values as parameters, or encode the sign.
+365:5 error OperationPathTemplateNotValid
+  The path "/stock/{a/b}" has a "{" or "}" that does not enclose a variable.
+  Close each variable within its segment, or encode the sign.
+343:7 warning OperationShouldHaveSuccessfulResponse
+  The operation has no answer for success.
+  Add a "200" or another 2xx answer.
+31:9 warning OperationSummaryTooLong
+  The summary has 300 characters.
+  Keep it below 120, and put the rest into "description".
+379:7 warning PartialDuplicateOperationPath
+  The path "/hooks/{hook}/{day}" can match the same request as "/hooks/all/today".
+  Make the paths differ in a fixed segment.
+446:7 error PathParameterMustBeRequired
+  A path parameter has to be required.
+  Write "required": true.
+347:11 error PathParameterNotDefinedInTemplate
+  The path parameter "Hook" is not in the path.
+  Add "{Hook}" to the path, or change "in".
+365:5 error PathRedefined
+  The path "/parcels/{ID}" differs from an earlier one only in capitals.
+  Keep one of the two paths.
+83:13 error ArrayHasNoItems
+  This is of type array, but has no "items".
+  Add "items" that describe one element.
+101:9 error SchemesArrayEmpty
+  The list "schemes" is empty.
+  Write ["https"], or remove "schemes".
+263:7 error ParameterListContainsFormDataAndBody
+  This operation has both a body parameter and formData.
+  Keep one of the two kinds.
+128:11 error ParameterReferenceNotFound
+  The reference "#/parameters/parcelId" leads nowhere.
+  Write "#/parameters/ParcelId", or add the missing entry.
+184:25 error SourcePropertyInternal
+  "fields/inner/sort" is internal, so its value is not known where it is used.
+  Make it visible, or hand over a fixed "value".
+129:11 error AdditionalPropertyNotAllowedAdjacentToRef
+  Nothing may stand beside "$ref", but "x-ms-summary" does.
+  Remove "x-ms-summary", or write it where the reference points.
+17:3 error BasePathNotValid
+  The base path "https://api.parcels.example/v1" does not start with a slash.
+  Write "/https://api.parcels.example/v1".
+113:13 error BodyParameterPropertyNotValid
+  A body parameter cannot have "default".
+  Move it into the "schema" of the parameter, or remove it.
+10:7 error ContactEmailNotValid
+  The contact address "hilfe@pakete@example.org" is not an email address.
+  Write an address such as "help@example.com".
+10:7 error ContactEmailNotValid
+  The contact address "grüße@parcels.example" is not an email address.
+  Write an address such as "help@example.com".
+423:11 error DefaultValueMustMatchType
+  The default is of type string, but the type here is array.
+  Write a default of type array, or remove it.
+489:3 error ExtensionNameNotValid
+  OpenAPI 2.0 has no key "components" here.
+  Remove it, or write it as an extension, "x-components".
+124:7 error ExtensionNameNotValid
+  OpenAPI 2.0 has no key "fetch" here.
+  Remove it, or write it as an extension, "x-fetch".
+16:3 error HostNameNotValid
+  The host "api parcels.example" is not a host name.
+  Write the name alone, such as "api.example.com", without scheme or path.
+16:3 error HostNameNotValid
+  The host "" is not a host name.
+  Write the name alone, such as "api.example.com", without scheme or path.
+426:11 error InvalidStringBinaryProperty
+  A property of a request body cannot be a binary string.
+  Use "format": "byte", or send the file as the whole body or in "formData".
+424:9 error JsonTypeIncorrect
+  "more" has to be an object, not null.
+  Write an object here.
+97:11 error JsonTypeIncorrect
+  "404" has to be an object, not of type string.
+  Write an object here.
+410:11 error JsonTypeIncorrect
+  "maxLength" has to be a whole number, not of type string.
+  Write a whole number here.
+479:3 error JsonTypeIncorrect
+  "tags" has to be a list, not of type object.
+  Write a list here.
+464:7 error JsonValueNotInEnum
+  The value "authorizationCode" is not allowed for "flow".
+  Write one of "implicit", "password", "application" or "accessCode".
+408:11 error JsonValueNotInEnum
+  The value "text" is not allowed for "type".
+  Write one of "string", "number", "integer", "boolean", "array", "object", "null" or "file".
+103:11 error MimeTypeNotValid
+  The MIME type "application json/x" is not of the form "type/subtype".
+  Write a type such as "application/json".
+392:11 error MultipleOfMustBeGreaterThanZero
+  The "multipleOf" is not greater than zero.
+  Write a number above zero.
+318:17 error RequiredPropertyDefinitionMissing
+  The required property "Events" is not described.
+  Add "Events" to "properties", or remove it from "required".
+480:5 error RequiredPropertyMissing
+  The required "name" is missing here.
+  Add "name" to this object.
+87:15 error RequiredPropertyMissing
+  The required "type" is missing here.
+  Add "type" to this object.
+432:9 error RequiredReadOnlyPropertyNotAllowedAsInput
+  The property "id" is read only and required, but it is part of a request.
+  Remove it from "required", or remove "readOnly".
+102:11 error SchemeNotValid
+  The scheme "HTTPS" is not one of OpenAPI 2.0.
+  Write "https".
+473:7 error SecuritySchemePropertyNotValid
+  A security definition of type "basic" cannot have "name".
+  Remove "name".
+462:5 error SecuritySchemePropertyRequired
+  This security definition of type "oauth2" has no "flow".
+  Add "flow".
+17:7 error UrlNotValid
+  The address "/licence" is not a full URL.
+  Write the whole address, such as "https://example.com/help".
+490:5 error UrlNotValid
+  The address "https://par cels.example" is not a full URL.
+  Write the whole address, such as "https://example.com/help".
+443:7 error InvalidCustomEditorExtensionDictionaryValue
+  The dictionary editor needs an object that takes further properties.
+  Use "type": "object" with "additionalProperties", or remove "x-ms-editor".
+100:11 error ResponseMustBeDefaultOrHttpStatusCode
+  The response "ok" is neither "default" nor an HTTP status code.
+  Write a code such as "200", or "default".
+102:7 warning SchemaDefinitionSetIncorrectly
+  No "200" or "201" answer has a schema, so the designer shows no output.
+  Add a "schema" to the answer for success.
+302:11 error SchemaReferenceNotFound
+  The reference "#/definitions/Move" leads nowhere.
+  Add it to "definitions", or point to an entry that is there.
+111:15 error SchemaTypeFileNotValid
+  Only the whole schema of an answer may be of type file.
+  Use "type": "string" with a "format" here.
+102:11 error SchemeNotSupported
+  The scheme "ws" is not supported.
+  Write "https".
+465:7 error SecurityRequirementMustBeDefined
+  The security "login" is not defined.
+  Use "key", or add it to "securityDefinitions".
+437:11 error NotificationUrlNotAllowedInThisPosition
+  The notification URL may only stand in the body of a request.
+  Remove "x-ms-notification-url" here.
+324:21 error NotificationUrlNotRequired
+  The notification URL, or an object above it, is not required.
+  List each step to it in "required".
+439:7 error DiscriminatorMustBeARequiredStringProperty
+  The discriminator "kind" is not a required property of type string.
+  Describe "kind" as a string and list it in "required".
+83:13 error ExclusiveMinimumRequiresMinimum
+  There is an "exclusiveMinimum" here, but no "minimum".
+  Add "minimum", or remove "exclusiveMinimum".
+442:7 error MinimumShouldBeLessThanOrEqualToMaximum
+  The "minimum" of 0.2 is greater than the "maximum" of 0.1.
+  Lower "minimum" or raise "maximum".
+50:13 error PatternShouldBeValidRegularExpression
+  The pattern "[z-a]" is not a regular expression.
+  Close every bracket, and escape the signs that are meant as text.
+72:13 error RequiredValueEmpty
+  The required "name" is empty.
+  Give "name" a value.

@@ -74,7 +74,7 @@ function checkProperty({ schema, required, internal }: Marked, report: Report): 
   }
 }
 
-function checkWebhook({ node }: Operation, kind: Webhook, report: Report): void {
+function checkWebhook({ node, complete }: Operation, kind: Webhook, report: Report): void {
   if (!kind.webhook) return;
   if (!kind.content) {
     report(
@@ -84,7 +84,7 @@ function checkWebhook({ node }: Operation, kind: Webhook, report: Report): void 
       'Add "x-ms-notification-content" with a "schema" to the path.',
     );
   }
-  if (!kind.urls) {
+  if (!kind.urls && complete) {
     report(
       'WebhookOperationsMissingNotificationUrlProperty',
       node,

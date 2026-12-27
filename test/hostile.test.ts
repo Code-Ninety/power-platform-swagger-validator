@@ -270,4 +270,17 @@ describe('work that multiplies', () => {
   ])('%s: the check ends and says so', (_, make) => {
     expect(quick(file(make()))).toContain('too-large');
   });
+
+  test('the answer stands at the top, beside what was found before', () => {
+    const answers = list(4000, (index) => [
+      `${index}`,
+      { description: 'a', schema: { properties: { a: wide } } },
+    ]);
+    const paths = operations(1, () => ({ responses: answers }));
+    const info = { title: '', version: '1' };
+    const [first, second] = check(file({ info, paths, definitions: properties(1000) }));
+    expect(first).toMatchObject({ rule: 'too-large', level: 'error', pointer: '', line: 1 });
+    expect(first?.message).toContain('not every rule was checked');
+    expect(second?.rule).toBe('RequiredValueEmpty');
+  });
 });

@@ -582,5 +582,97 @@
         "$ref": "#/definitions/100%"
       }
     }
+  },
+  {
+    "why": "additional properties may be true, empty or a schema",
+    "set": {
+      "/definitions/A": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "/definitions/B": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "/definitions/C": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/definitions/Depot"
+        },
+        "x-ms-editor": "dictionary"
+      }
+    }
+  },
+  {
+    "why": "mixed enum without a type",
+    "set": {
+      "/definitions/E": {
+        "enum": [1, "1", true, null]
+      }
+    }
+  },
+  {
+    "why": "items of a list as path",
+    "set": {
+      "/definitions/L": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/L"
+          }
+        }
+      }
+    }
+  },
+  {
+    "why": "a response reference with a schema counts as described",
+    "set": {
+      "/responses/Done": {
+        "description": "Done.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "/paths/~1hooks~1{hook}/delete/responses": {
+        "200": {
+          "$ref": "#/responses/Done"
+        }
+      }
+    }
+  },
+  {
+    "why": "status codes of 1xx to 5xx",
+    "set": {
+      "/paths/~1parcels/get/responses/100": {
+        "description": "a"
+      },
+      "/paths/~1parcels/get/responses/599": {
+        "description": "a"
+      }
+    }
+  },
+  {
+    "why": "enum values of the extension without an enum",
+    "set": {
+      "/paths/~1parcels/get/parameters/1": {
+        "name": "state",
+        "in": "query",
+        "type": "string",
+        "x-ms-enum-values": [
+          {
+            "value": "a",
+            "displayName": "A"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "why": "same tag used by many",
+    "set": {
+      "/paths/~1parcels/post/tags": ["Parcels"],
+      "/paths/~1depots/get/tags": ["Else"]
+    }
   }
 ]

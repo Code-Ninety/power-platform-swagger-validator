@@ -5,13 +5,7 @@ import type { Report } from './report.ts';
 import { type Level, RULES, RULES_PAGE } from './rules.ts';
 
 /** The findings that are not rules of Microsoft. */
-const OWN: ReadonlyMap<string, Level> = new Map([
-  ['json-syntax', 'error'],
-  ['too-deep', 'error'],
-  ['not-a-connector', 'error'],
-  ['too-large', 'error'],
-  ['duplicate-key', 'warning'],
-]);
+const OWN = new Set(['json-syntax', 'too-deep', 'too-large', 'not-a-connector', 'duplicate-key']);
 const LISTED = new Map(RULES.map((rule) => [rule.name, rule]));
 
 export function isRuleName(name: string): boolean {
@@ -27,8 +21,7 @@ export interface Problem {
   node?: JsonNode;
 }
 
-const inOrder = (a: Problem, b: Problem) =>
-  a.offset - b.offset || (a.rule < b.rule ? -1 : Number(a.rule > b.rule));
+const inOrder = (a: Problem, b: Problem) => a.offset - b.offset || (a.rule < b.rule ? -1 : 1);
 
 /** Keeps the first `limit` problems in the order of the file, however many are reported. */
 export class Problems {
@@ -59,7 +52,7 @@ export class Problems {
   #drop(): void {
     const all = [...this.#kept].sort(([, a], [, b]) => inOrder(a, b));
     for (const [key] of all.slice(this.#limit)) this.#kept.delete(key);
-    this.#last = all[this.#limit - 1]?.[1].offset ?? this.#last;
+    this.#last = all[this.#limit - 1]?.[1].offset ?? 0;
   }
 
   findings(text: string): Finding[] {
@@ -69,11 +62,16 @@ export class Problems {
   }
 }
 
+function levelOf(rule: string): Level {
+  const listed = LISTED.get(rule);
+  if (listed !== undefined && 'level' in listed) return listed.level;
+  return rule === 'duplicate-key' ? 'warning' : 'error';
+}
+
 function toFinding(problem: Problem, at: ReturnType<typeof lineCounter>): Finding {
   const { rule, message, fix, offset, node } = problem;
   const listed = LISTED.get(rule);
-  const level =
-    OWN.get(rule) ?? (listed !== undefined && 'level' in listed ? listed.level : 'error');
+  const level = levelOf(rule);
   const pointer = node === undefined ? '' : pointerOf(node);
   const finding: Finding = { rule, level, message, fix, pointer, ...at(offset) };
   if (listed !== undefined) finding.source = `${RULES_PAGE}#${listed.section}`;
